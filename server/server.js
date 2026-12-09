@@ -38,7 +38,7 @@ app.get('/api/health', (req, res) => {
     status: 'online',
     service: 'KS Chartered Engineers, Valuers & Technical Services API',
     headquarters: 'Jaipur, Rajasthan',
-    founder: 'Mukesh Singh, CEng (India) MIE, IIT Roorkee',
+    founder: 'Er. KS, CEng (India) MIE, IIT Roorkee',
     contact: '+91 91586 58885',
     timestamp: new Date().toISOString()
   });
@@ -127,6 +127,246 @@ app.post('/api/dpdp/retention/run', requireAdminAuth, dpdpController.triggerRete
 
 // Route Meta for Dynamic SEO & Social Sharing Crawlers
 const ROUTE_META = {
+  '/': {
+    title: 'Chartered Engineer in Jaipur & India | KS Chartered Engineers, Valuers & Technical Services',
+    description: 'KS Chartered Engineers, Valuers & Technical Services (IIT Roorkee): Certified Chartered Engineer in Jaipur & Pan-India. Plant & Machinery Valuation, MSME Subsidies & Grants, Bank Loan Appraisals, Capital Gains 50C, DGFT & CEIG Solar. Call +91 91586 58885.',
+    canonical: 'https://www.mscharteredengineer.com/',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/services': {
+    title: 'Services We Offer | Chartered Engineer, Valuation & Audits | KS Chartered Engineers',
+    description: 'Explore 23+ engineering, Registered Valuer, CEIG electrical safety, structural audit, AutoCAD drafting, and statutory certification services across India by IIT Roorkee Chartered Engineers.',
+    canonical: 'https://www.mscharteredengineer.com/services',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/chartered-engineer': {
+    title: 'Chartered Engineer in Jaipur & India | DGFT, Customs & Machinery | KS Chartered Engineers',
+    description: 'Government recognized Chartered Engineer (CEng India MIE) certificates for DGFT Advance Authorisation (Appendix 4K), EPCG Nexus (Appendix 5B), Customs secondhand machinery import appraisal, and Ministry of MSME / MoFPI grants.',
+    canonical: 'https://www.mscharteredengineer.com/chartered-engineer',
+    ogImage: 'https://www.mscharteredengineer.com/seo/chartered-engineer-certificate-statutory.jpg'
+  },
+  '/property-valuation': {
+    title: 'Property & Land Valuation Services in Jaipur & India | KS Chartered Engineers',
+    description: 'Registered Valuer residential, commercial, and industrial property & land valuation reports per CPWD Plinth Area rates, State DLC / Circle Rates & IBBI standards.',
+    canonical: 'https://www.mscharteredengineer.com/property-valuation',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/bank-valuation': {
+    title: 'Bank Loan & Mortgage Valuation (FMV & FSV) | KS Chartered Engineers',
+    description: 'Bank-accepted Fair Market Value (FMV), Realizable Value, and Forced Sale Value (FSV) appraisals for mortgage lending, LAP, consortium finance & SARFAESI compliance.',
+    canonical: 'https://www.mscharteredengineer.com/bank-valuation',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/tax-valuation': {
+    title: 'Capital Gains 50C & 2001 Fair Market Valuation | KS Chartered Engineers',
+    description: 'Section 34 AB Income Tax Registered Valuer reports for Capital Gains Tax Section 50C, 54, 54EC, and Fair Market Value as on 01-04-2001 indexation defense.',
+    canonical: 'https://www.mscharteredengineer.com/tax-valuation',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/ibc-valuation': {
+    title: 'IBC 2016 & NCLT Asset Valuation | IBBI Registered Valuer | KS Chartered Engineers',
+    description: 'Independent Fair Value and Liquidation Value reports under Insolvency and Bankruptcy Code (IBC 2016) for Resolution Professionals (RPs), CoC & NCLT filings.',
+    canonical: 'https://www.mscharteredengineer.com/ibc-valuation',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/machinery-valuation': {
+    title: 'Plant & Machinery Valuation | DRC & Balance Useful Life | KS Chartered Engineers',
+    description: 'Technical Plant & Machinery valuation using Depreciated Replacement Cost (DRC), IndAS 16 componentization & RUL assessment for banks, customs & audits.',
+    canonical: 'https://www.mscharteredengineer.com/machinery-valuation',
+    ogImage: 'https://www.mscharteredengineer.com/seo/plant-machinery-asset-valuation-india.jpg'
+  },
+  '/safety-energy-audits': {
+    title: 'Industrial Safety, CESE & BEE Energy Audits | KS Chartered Engineers',
+    description: 'Chartered Electrical Safety Engineer (CESE) audits under CEA Regulations 2023, BEE Energy Audits, Factories Act Form 8/9/10 competency testing & NSCI safety audits.',
+    canonical: 'https://www.mscharteredengineer.com/safety-energy-audits',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/fssai': {
+    title: 'FSSAI Compliance, License Renewal & Hygiene Audits | KS Chartered Engineers',
+    description: 'FSSAI Central & State license registration, annual returns (Form D1/D2), hygiene audits, and suspension revocation advisory across Jaipur & India.',
+    canonical: 'https://www.mscharteredengineer.com/fssai',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/advisory': {
+    title: 'Technical Advisory & IndAS 16 Componentization | KS Chartered Engineers',
+    description: 'IndAS 16 fixed asset componentization, impairment testing (IndAS 36), OEE benchmarking, and industrial process audits by IIT Roorkee Chartered Engineers.',
+    canonical: 'https://www.mscharteredengineer.com/advisory',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/third-party-inspection': {
+    title: 'Third-Party Audit & Inspection Services (PDI, CLS, DUPRO) | KS Chartered Engineers',
+    description: 'Independent pre-dispatch inspection (PDI), DUPRO, container loading supervision, and technical quality audits with geo-tagged verification across India.',
+    canonical: 'https://www.mscharteredengineer.com/third-party-inspection',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/electrical-services': {
+    title: 'High Voltage Testing, Transformer Services & Substation Engineering | KS Chartered Engineers',
+    description: 'Turnkey 11kV to 132kV Substation Erection, High Voltage Breaker Testing, Power Transformer Overhauling, High-Vacuum Oil Filtration, Cable Jointing and CEA Safety Audits.',
+    canonical: 'https://www.mscharteredengineer.com/electrical-services',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/fabrication-services': {
+    title: 'Industrial Fabrication, PEB Shed & Iron Work Services | KS Group (IIT Roorkee)',
+    description: 'Turnkey Industrial Chimney Fabrication, Flue Gas Ducting, Heavy Iron & Mild Steel Structural Works, Factory PEB Sheds, and Architectural Glass Works.',
+    canonical: 'https://www.mscharteredengineer.com/fabrication-services',
+    ogImage: 'https://www.mscharteredengineer.com/fabrication/industrial-chimney-stack-fabrication.jpg'
+  },
+  '/purpose-selector': {
+    title: 'Valuation Purpose Selector & Document Checklist Tool | KS Chartered Engineers',
+    description: 'Interactive purpose discovery wizard to identify the exact valuation methodology, required documents, turnaround time, and instant fee quote.',
+    canonical: 'https://www.mscharteredengineer.com/purpose-selector',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/who-we-serve': {
+    title: 'Who We Serve | Banks, CAs, Advocates, Exporters & MSMEs | KS Chartered Engineers',
+    description: 'Tailored Chartered Engineer certifications and Registered Valuer reports for Commercial Banks, Chartered Accountants, Legal Advocates, Builders & Exporters.',
+    canonical: 'https://www.mscharteredengineer.com/who-we-serve',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/process': {
+    title: '8-Step Auditable Valuation & Certification Process | KS Chartered Engineers',
+    description: 'Transparent 8-step engineering workflow from scrutiny and physical site inspection to peer audit and stamped final report dispatch in 24–48 hours.',
+    canonical: 'https://www.mscharteredengineer.com/process',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/tools': {
+    title: 'Interactive Engineering & Valuation Tools | KS Chartered Engineers',
+    description: 'Free smart engineering calculators: Plant & Machinery Depreciation Calculator, Solar CEIG Compliance Checker, and DPDP Self-Assessment Audit.',
+    canonical: 'https://www.mscharteredengineer.com/tools',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/calculator': {
+    title: 'Plant & Machinery Valuation Calculator | KS Chartered Engineers',
+    description: 'Compute Remaining Useful Life (RUL), Straight-Line (SLM) & Written-Down Value (WDV) depreciation and Fair Market Value online.',
+    canonical: 'https://www.mscharteredengineer.com/calculator',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/solar-checker': {
+    title: 'Solar CEIG Compliance Checker | KS Chartered Engineers',
+    description: 'Instant regulatory clearance check for rooftop & MW-scale solar power plants under CEA Safety Regulations & Rajasthan CEIG norms.',
+    canonical: 'https://www.mscharteredengineer.com/solar-checker',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/credentials': {
+    title: 'Statutory Credentials & IEI Recognition | KS Chartered Engineers',
+    description: 'Institution of Engineers (India) Corporate Member CEng MIE, Section 34 AB Wealth Tax Approved Valuer, and IIT Roorkee academic heritage.',
+    canonical: 'https://www.mscharteredengineer.com/credentials',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/founder': {
+    title: 'Core Team & Leadership — IIT Roorkee | KS Chartered Engineers',
+    description: 'Led by Er. KS (B.Tech Mechanical Engineering, IIT Roorkee; CEng India MIE). 15+ years delivering statutory valuations and certifications across India.',
+    canonical: 'https://www.mscharteredengineer.com/founder',
+    ogImage: 'https://www.mscharteredengineer.com/mukesh-singh-founder.webp'
+  },
+  '/contact': {
+    title: 'Contact Us — Jaipur Head Office & Pan-India Desk | KS Chartered Engineers',
+    description: 'Reach KS Chartered Engineers in Jaipur (PIN 302019). Phone & WhatsApp: +91 91586 58885 | Email: ms.charteredengineer@gmail.com.',
+    canonical: 'https://www.mscharteredengineer.com/contact',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/projects': {
+    title: 'Projects & Engineering Gallery | KS Chartered Engineers',
+    description: 'Explore completed industrial plant valuations, solar CEIG projects, heavy fabrication installations, and architectural inspections across India.',
+    canonical: 'https://www.mscharteredengineer.com/projects',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/ks-group': {
+    title: 'KS Group | Integrated Engineering Consultancy & Departments',
+    description: 'Explore KS Group divisions: Valuation & Registered Valuers, Chartered Engineering Certifications, Solar & Electrical, Fabrication & KS Tech Labs.',
+    canonical: 'https://www.mscharteredengineer.com/ks-group',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/blog': {
+    title: 'Technical Insights, Regulatory Guides & Blog | KS Chartered Engineers',
+    description: 'Authoritative engineering guides on DGFT Appendix 4K, Plant & Machinery DRC valuation, CESE electrical audits, Factories Act 1948, and CEIG Solar clearances.',
+    canonical: 'https://www.mscharteredengineer.com/blog',
+    ogImage: 'https://www.mscharteredengineer.com/blog/dgft-engineer.webp'
+  },
+  '/blog/dgft-advance-authorisation-guide': {
+    title: 'DGFT Advance Authorisation & EPCG: Chartered Engineer Guide | KS Chartered Engineers',
+    description: 'Step-by-step statutory process for exporters to obtain duty-free raw material import licenses, Appendix 4K certification, and EPCG nexus verification under FTP 2023.',
+    canonical: 'https://www.mscharteredengineer.com/blog/dgft-advance-authorisation-guide',
+    ogImage: 'https://www.mscharteredengineer.com/blog/dgft-engineer.webp'
+  },
+  '/blog/plant-machinery-valuation-bank-loans': {
+    title: 'Plant & Machinery Valuation for Bank Finance & IndAS 16 | KS Chartered Engineers',
+    description: 'Detailed analysis of DRC, Market, and DCF valuation methodologies used for Consortium Bank Loans, Impairment testing, and IndAS 16 Asset Componentization.',
+    canonical: 'https://www.mscharteredengineer.com/blog/plant-machinery-valuation-bank-loans',
+    ogImage: 'https://www.mscharteredengineer.com/blog/valuation-machinery.webp'
+  },
+  '/blog/chartered-electrical-safety-engineer-cese-audits': {
+    title: 'Chartered Electrical Safety Engineer (CESE) & BEE Energy Audits | KS Chartered Engineers',
+    description: 'Mandatory statutory electrical inspections, CEA Regulations compliance, infrared thermography, and BEE energy conservation protocols for industrial facilities.',
+    canonical: 'https://www.mscharteredengineer.com/blog/chartered-electrical-safety-engineer-cese-audits',
+    ogImage: 'https://www.mscharteredengineer.com/blog/electrical-cese.webp'
+  },
+  '/blog/factories-act-1948-boilers-competent-person-certification': {
+    title: 'Factories Act 1948: Competent Person Certification for Boilers & Cranes | KS Chartered Engineers',
+    description: 'Statutory compliance requirements under Section 28, 29, and 31 of the Factories Act 1948 for industrial cranes, hoists, pressure vessels, and Form 8/9/10 certificates.',
+    canonical: 'https://www.mscharteredengineer.com/blog/factories-act-1948-boilers-competent-person-certification',
+    ogImage: 'https://www.mscharteredengineer.com/blog/boilers-inspection.webp'
+  },
+  '/blog/solar-ceig-drawing-approval-guide': {
+    title: 'Solar CEIG Compliance & Drawing Approval Checklist | KS Chartered Engineers',
+    description: 'Statutory pathway to secure Chief Electrical Inspector to Government (CEIG) electrical stability approvals, SLD validation, and grid clearances for solar plants.',
+    canonical: 'https://www.mscharteredengineer.com/blog/solar-ceig-drawing-approval-guide',
+    ogImage: 'https://www.mscharteredengineer.com/blog/solar-ceig.webp'
+  },
+  '/faq': {
+    title: 'Frequently Asked Questions (FAQ) | Chartered Engineer & Valuers | KS Chartered Engineers',
+    description: 'Authoritative answers on DGFT Appendix 4K, Plant & Machinery Valuation, Capital Gains 50C, Bank FSV, CEIG Solar Approvals, and FSSAI licensing.',
+    canonical: 'https://www.mscharteredengineer.com/faq',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/pan-india': {
+    title: 'Chartered Engineer Pan-India Corridors & Industrial Hubs | KS Chartered Engineers',
+    description: 'Pan-India Chartered Engineer & Registered Valuer coverage across Delhi-NCR, Mumbai-Pune, Ahmedabad-Gujarat, Jaipur-Rajasthan, Bengaluru-Chennai, and Indore.',
+    canonical: 'https://www.mscharteredengineer.com/pan-india',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/chartered-engineer-delhi': {
+    title: 'Chartered Engineer Delhi NCR, Gurgaon & Noida | DGFT & Customs Valuer',
+    description: 'Government Approved Chartered Engineer & Registered Valuer in Delhi-NCR led by Er. KS (IIT Roorkee). DGFT Advance Authorisation, ICD Customs & NCLT Asset Valuation.',
+    canonical: 'https://www.mscharteredengineer.com/chartered-engineer-delhi',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/chartered-engineer-mumbai': {
+    title: 'Chartered Engineer Mumbai & Pune | JNPT Customs, EPCG & Plant Valuation',
+    description: 'Certified Chartered Engineer & Registered Valuer for Mumbai MMR & Pune. JNPT Port Customs second-hand machinery appraisals, MIDC Chakan valuation & NCLT reports.',
+    canonical: 'https://www.mscharteredengineer.com/chartered-engineer-mumbai',
+    ogImage: 'https://www.mscharteredengineer.com/corridors/mumbai_pune_hero.jpg'
+  },
+  '/chartered-engineer-ahmedabad': {
+    title: 'Chartered Engineer Ahmedabad, Gujarat & Surat | GIDC Industrial Valuer',
+    description: 'Certified Chartered Engineer in Ahmedabad, Surat & Vadodara. Mundra & Kandla Port Customs clearance, chemical/textile plant appraisals & GIDC valuations.',
+    canonical: 'https://www.mscharteredengineer.com/chartered-engineer-ahmedabad',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/chartered-engineer-jaipur': {
+    title: 'Chartered Engineer Jaipur & Rajasthan | IIT Roorkee HQ | RIICO Approved',
+    description: 'Best Chartered Engineer in Jaipur & Rajasthan (PIN 302019). Er. KS (IIT Roorkee). Plant Valuation, CEIG Solar Approvals, Capital Gains 50C, DGFT & Bank Reports.',
+    canonical: 'https://www.mscharteredengineer.com/chartered-engineer-jaipur',
+    ogImage: 'https://www.mscharteredengineer.com/corridors/jaipur_hq_hero.jpg'
+  },
+  '/chartered-engineer-bangalore': {
+    title: 'Chartered Engineer Bangalore, Chennai & Hyderabad | Tech & Industrial SEZ Valuer',
+    description: 'Certified Chartered Engineer in Bengaluru, Chennai & Hyderabad. High-tech manufacturing appraisal, DGFT EPCG exports, STPI/SEZ certifications & machinery valuation.',
+    canonical: 'https://www.mscharteredengineer.com/chartered-engineer-bangalore',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/chartered-engineer-indore': {
+    title: 'Chartered Engineer Indore, Pithampur & Central India | Industrial Valuer',
+    description: 'Chartered Engineer & Registered Valuer serving Indore, Pithampur Auto SEZ, Bhopal & MP industrial corridors for bank appraisals, RUL & DGFT certifications.',
+    canonical: 'https://www.mscharteredengineer.com/chartered-engineer-indore',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
+  '/admin': {
+    title: 'Admin Control Center | KS Chartered Engineers',
+    description: 'Internal Lead Management & DPDP Statutory Registers Console.',
+    noindex: true,
+    canonical: 'https://www.mscharteredengineer.com/admin'
+  },
   '/tech-products': {
     title: 'KS Tech Labs — AI Solutions, Mobile Apps & Enterprise Software Products | KS Group',
     description: 'Explore proprietary AI agents, RAG chatbots, native Android & iOS mobile applications, custom ERP software, and cloud SaaS products developed by KS Tech Labs (IIT Roorkee alumni). Call +91 91586 58885.',
@@ -284,14 +524,42 @@ const ROUTE_META = {
 };
 
 // Serve static client build in production if built
+// index: false ensures "/" also goes through app.get('*') for SEO meta, JSON-LD, and crawler pre-rendering
 const clientDist = path.join(__dirname, '..', 'client', 'dist');
 if (fs.existsSync(clientDist)) {
-  app.use(express.static(clientDist));
+  app.use(express.static(clientDist, { index: false }));
   app.get('*', (req, res, next) => {
     if (req.url.startsWith('/api')) return next();
     if (req.path.startsWith('/assets/')) return res.status(404).send('Asset not found');
     const cleanPath = req.path.replace(/\/$/, '') || '/';
-    let meta = ROUTE_META[cleanPath];
+    const aliasCanonicalMap = {
+      '/assets-valuation': '/valuation',
+      '/registered-valuer': '/registered-valuers',
+      '/valuation-services': '/registered-valuers',
+      '/autocad-electrical-drafting': '/autocad-drafting',
+      '/faqs': '/faq',
+      '/insights': '/blog',
+      '/valuation-calculator': '/calculator',
+      '/subsidies': '/government-subsidies',
+      '/business-loan': '/business-loans',
+      '/loans': '/business-loans',
+      '/fabrication': '/fabrication-services',
+      '/tin-shed-fabrication': '/fabrication-services',
+      '/iron-fabrication': '/fabrication-services',
+      '/substation-services': '/electrical-services',
+      '/pipeline-stress-analysis': '/oil-gas-pipeline-stress-analysis',
+      '/inspection-services': '/third-party-inspection',
+      '/tech': '/tech-products',
+      '/software-products': '/tech-products',
+      '/it-solutions': '/tech-products',
+      '/ms-group': '/ks-group',
+      '/texel-group': '/ks-group',
+      '/departments': '/ks-group',
+      '/terms': '/terms-and-conditions',
+      '/architectural-projects': '/projects',
+    };
+    const canonicalClean = aliasCanonicalMap[cleanPath] || cleanPath;
+    let meta = ROUTE_META[cleanPath] || ROUTE_META[canonicalClean];
     if (!meta && cleanPath.startsWith('/services/')) {
       const slug = cleanPath.replace('/services/', '').replace(/\/$/, '');
       const titleWords = slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
@@ -308,6 +576,9 @@ if (fs.existsSync(clientDist)) {
       fs.readFile(path.join(clientDist, 'index.html'), 'utf8', (err, html) => {
         if (err) return res.sendFile(path.join(clientDist, 'index.html'));
         let modifiedHtml = html;
+        if (meta && meta.noindex) {
+          modifiedHtml = modifiedHtml.replace(/<meta name="robots" content=".*?" \/>/i, `<meta name="robots" content="noindex, nofollow" />`);
+        }
         if (meta && meta.title) {
           modifiedHtml = modifiedHtml.replace(/<title>.*?<\/title>/i, `<title>${meta.title}</title>`);
           modifiedHtml = modifiedHtml.replace(/<meta name="title" content=".*?" \/>/i, `<meta name="title" content="${meta.title}" />`);
@@ -320,15 +591,7 @@ if (fs.existsSync(clientDist)) {
         }
 
         // Canonical URL resolution for all indexable pages & aliases
-        const aliasCanonicalMap = {
-          '/assets-valuation': '/valuation',
-          '/autocad-electrical-drafting': '/autocad-drafting',
-          '/faqs': '/faq',
-          '/insights': '/blog',
-          '/valuation-calculator': '/calculator',
-        };
-        const targetClean = aliasCanonicalMap[cleanPath] || cleanPath;
-        const pageCanonical = (meta && meta.canonical) || (targetClean === '/' ? 'https://www.mscharteredengineer.com/' : `https://www.mscharteredengineer.com${targetClean}`);
+        const pageCanonical = (meta && meta.canonical) || (canonicalClean === '/' ? 'https://www.mscharteredengineer.com/' : `https://www.mscharteredengineer.com${canonicalClean}`);
         modifiedHtml = modifiedHtml.replace(/<link rel="canonical" href=".*?" \/>/i, `<link rel="canonical" href="${pageCanonical}" />`);
         modifiedHtml = modifiedHtml.replace(/<meta property="og:url" content=".*?" \/>/i, `<meta property="og:url" content="${pageCanonical}" />`);
 
@@ -351,14 +614,14 @@ if (fs.existsSync(clientDist)) {
         const userAgent = req.headers['user-agent'] || '';
         const isBot = prerenderService.isBot(userAgent) || req.query.bot === '1' || req.query.prerender === '1';
 
-        // 1. Inject Rich Schema.org JSON-LD
-        const jsonLd = prerenderService.generateJsonLd(cleanPath, meta);
+        // 1. Inject Route-Specific WebPage & BreadcrumbList Schema.org JSON-LD
+        const jsonLd = prerenderService.generateJsonLd(canonicalClean, meta);
         modifiedHtml = modifiedHtml.replace('</head>', `${jsonLd}\n</head>`);
 
         // 2. If crawler detected, inject rich semantic pre-rendered HTML into #root
         if (isBot) {
-          const prerenderedBody = prerenderService.getPrerenderedHtml(cleanPath, meta);
-          modifiedHtml = modifiedHtml.replace('<div id="root"></div>', `<div id="root">${prerenderedBody}</div>`);
+          const prerenderedBody = prerenderService.getPrerenderedHtml(canonicalClean, meta);
+          modifiedHtml = modifiedHtml.replace(/<div id="root">\s*<\/div>/i, `<div id="root">${prerenderedBody}</div>`);
           res.setHeader('X-Prerendered', 'true');
         }
 

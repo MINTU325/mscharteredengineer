@@ -2010,7 +2010,7 @@ export default function TechSolutionsPage({ onOpenQuote, onNavigateHome }) {
               <ArrowRight size={16} />
             </button>
             <a
-              href="https://wa.me/919158658885?text=Hello%20MS%20Chartered%20Engineers,%20I%20want%20to%20discuss%20an%20AI%20or%20Software%20development%20project."
+              href="https://wa.me/919158658885?text=Hello%20KS%20Chartered%20Engineers,%20I%20want%20to%20discuss%20an%20AI%20or%20Software%20development%20project."
               target="_blank"
               rel="noreferrer"
               className="btn btn-whatsapp"

@@ -1,4 +1,4 @@
-import{j as e,L as n}from"./index-CIZGGEUG.js";import{a0 as t,A as o,q as i,P as a,b as s}from"./icons-B5Dpqh0e.js";import"./react-vendor-COG-0FLR.js";function x({onOpenQuote:r}){return e.jsxs("section",{id:"founder",style:{padding:"48px 0",background:"#edf2f7",borderBottom:"1px solid #cbd5e1"},children:[e.jsx("style",{children:`
+import{j as e,L as n}from"./index-Df-L2DVp.js";import{a0 as t,A as o,q as i,P as a,b as s}from"./icons-B5Dpqh0e.js";import"./react-vendor-COG-0FLR.js";function x({onOpenQuote:r}){return e.jsxs("section",{id:"founder",style:{padding:"48px 0",background:"#edf2f7",borderBottom:"1px solid #cbd5e1"},children:[e.jsx("style",{children:`
         .founder-grid-responsive {
           display: grid;
           grid-template-columns: 280px 1fr;

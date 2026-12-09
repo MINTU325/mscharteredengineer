@@ -140,7 +140,7 @@ export default function Hero({ onOpenQuote }) {
               </a>
 
               <a 
-                href="https://wa.me/919158658885?text=Hello%20MS%20Chartered%20Engineers,%20I%20need%20technical%20consultancy%20or%20valuation%20services."
+                href="https://wa.me/919158658885?text=Hello%20KS%20Chartered%20Engineers,%20I%20need%20technical%20consultancy%20or%20valuation%20services."
                 target="_blank"
                 rel="noreferrer"
                 className="hs-cta-secondary hs-whatsapp-btn"

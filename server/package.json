@@ -1,7 +1,7 @@
 {
   "name": "ms-chartered-engineers-server",
   "version": "1.0.0",
-  "description": "Backend API for MS Chartered Engineers, Valuers & Technical Consultancy Services",
+  "description": "Backend API for KS Chartered Engineers, Valuers & Technical Consultancy Services",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

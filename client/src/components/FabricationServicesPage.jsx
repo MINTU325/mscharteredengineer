@@ -1478,7 +1478,7 @@ export default function FabricationServicesPage({ onOpenQuote, onNavigateHome })
                   <Wrench size={15} /> Request Official Quote
                 </button>
                 <a
-                  href="https://wa.me/919158658885?text=Hello%20MS%20Chartered%20Engineers,%20I%20want%20to%20discuss%20an%20industrial%20fabrication%20or%20tin%20shed%20project."
+                  href="https://wa.me/919158658885?text=Hello%20KS%20Chartered%20Engineers,%20I%20want%20to%20discuss%20an%20industrial%20fabrication%20or%20tin%20shed%20project."
                   target="_blank"
                   rel="noreferrer"
                   className="btn btn-whatsapp"

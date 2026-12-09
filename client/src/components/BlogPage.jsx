@@ -683,7 +683,7 @@ export default function BlogPage({ initialSlug, onOpenQuote, onNavigateHome }) {
                       Request Quotation
                     </button>
                     <a
-                      href={`https://wa.me/919158658885?text=Hello%20MS%20Chartered%20Engineers,%20I%20am%20inquiring%20about%20${encodeURIComponent(activeArticle.title)}.`}
+                      href={`https://wa.me/919158658885?text=Hello%20KS%20Chartered%20Engineers,%20I%20am%20inquiring%20about%20${encodeURIComponent(activeArticle.title)}.`}
                       target="_blank"
                       rel="noreferrer"
                       className="btn btn-whatsapp article-cta-btn article-cta-whatsapp"

@@ -9,7 +9,7 @@
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://www.mscharteredengineer.com/seo/chartered-engineer-jaipur.jpg</image:loc>
-      <image:title>Chartered Engineer in Jaipur - MS Chartered Engineers (IIT Roorkee)</image:title>
+      <image:title>Chartered Engineer in Jaipur - KS Chartered Engineers (IIT Roorkee)</image:title>
       <image:caption>Leading Chartered Engineer in Jaipur &amp; India - Asset Valuation, DGFT and Bank Certifications</image:caption>
     </image:image>
     <image:image>
@@ -57,13 +57,13 @@
   </url>
   <url>
     <loc>https://www.mscharteredengineer.com/registered-valuers</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
-      <image:loc>https://www.mscharteredengineer.com/slides/slide1.webp</image:loc>
-      <image:title>Registered Valuers - Section 34 AB Wealth Tax &amp; IBBI Companies Act 2013</image:title>
-      <image:caption>Statutory Independent &amp; Compliant Valuation Reports across 13 Practice Areas by Master of Valuation &amp; Chartered Engineers</image:caption>
+      <image:loc>https://www.mscharteredengineer.com/seo/plant-machinery-asset-valuation-india.jpg</image:loc>
+      <image:title>Registered Valuers - Section 34 AB Wealth Tax &amp; IBBI Companies Act 2013 | KS Chartered Engineers</image:title>
+      <image:caption>Statutory Independent &amp; Compliant Valuation Reports across 13 Practice Areas by Registered Valuers &amp; Chartered Engineers</image:caption>
     </image:image>
   </url>
   <url>
@@ -110,15 +110,15 @@
     </image:image>
   </url>
 
-  <!-- 2.C MS Tech Labs (AI Solutions, Mobile Apps, Web SaaS & Custom Software) -->
+  <!-- 2.C KS Tech Labs (AI Solutions, Mobile Apps, Web SaaS & Custom Software) -->
   <url>
     <loc>https://www.mscharteredengineer.com/tech-products</loc>
-    <lastmod>2026-10-15</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
       <image:loc>https://www.mscharteredengineer.com/og-image-ks.png</image:loc>
-      <image:title>MS Tech Labs - AI Integrations, Intelligent Chatbots &amp; Mobile Software Apps</image:title>
+      <image:title>KS Tech Labs - AI Integrations, Intelligent Chatbots &amp; Mobile Software Apps</image:title>
       <image:caption>Enterprise AI Chatbots, Android/iOS Mobile Apps &amp; Custom Business ERP Software Development</image:caption>
     </image:image>
   </url>
@@ -255,6 +255,68 @@
     <lastmod>2026-10-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
+  </url>
+
+  <!-- 6.2 Solar Structural Analysis, CEIG & Statutory Clearances -->
+  <url>
+    <loc>https://www.mscharteredengineer.com/solar-structural-analysis</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://www.mscharteredengineer.com/ceig-approval</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.mscharteredengineer.com/electrical-contractor-license</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.mscharteredengineer.com/ht-consumer-grievance</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.mscharteredengineer.com/fire-safety-audit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://www.mscharteredengineer.com/power-quality-analysis</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.mscharteredengineer.com/plant-capacity-certificate</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://www.mscharteredengineer.com/solar-consultancy</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.mscharteredengineer.com/projects</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.mscharteredengineer.com/ks-group</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
 
   <!-- 7. Technical Advisory & Componentization -->

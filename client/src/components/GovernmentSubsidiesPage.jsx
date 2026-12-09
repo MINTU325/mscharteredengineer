@@ -843,7 +843,7 @@ export default function GovernmentSubsidiesPage({ onOpenQuote, onNavigateHome })
               Request Subsidy Audit
             </button>
             <a
-              href="https://wa.me/919158658885?text=Hello%20MS%20Group,%20I%20am%20interested%20in%20Government%20Subsidy%20Advisory%20(RIPS/PMEGP)."
+              href="https://wa.me/919158658885?text=Hello%20KS%20Group,%20I%20am%20interested%20in%20Government%20Subsidy%20Advisory%20(RIPS/PMEGP)."
               target="_blank"
               rel="noopener noreferrer"
               style={{

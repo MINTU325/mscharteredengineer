@@ -289,9 +289,42 @@ const ROUTE_CONFIG = {
   },
 };
 
+const ALIAS_CANONICAL_MAP = {
+  '/assets-valuation': '/valuation',
+  '/registered-valuer': '/registered-valuers',
+  '/valuation-services': '/registered-valuers',
+  '/autocad-electrical-drafting': '/autocad-drafting',
+  '/faqs': '/faq',
+  '/insights': '/blog',
+  '/valuation-calculator': '/calculator',
+  '/subsidies': '/government-subsidies',
+  '/business-loan': '/business-loans',
+  '/loans': '/business-loans',
+  '/fabrication': '/fabrication-services',
+  '/substation-services': '/electrical-services',
+  '/pipeline-stress-analysis': '/oil-gas-pipeline-stress-analysis',
+  '/inspection-services': '/third-party-inspection',
+  '/tech': '/tech-products',
+  '/software-products': '/tech-products',
+  '/it-solutions': '/tech-products',
+  '/ms-group': '/ks-group',
+  '/texel-group': '/ks-group',
+  '/departments': '/ks-group',
+  '/terms': '/terms-and-conditions',
+  '/architectural-projects': '/projects',
+};
+
 const updateSeoMeta = (config, pathname) => {
   if (!config) return;
-  if (config.title) document.title = config.title;
+  if (config.title) {
+    document.title = config.title;
+    const metaTitle = document.querySelector('meta[name="title"]');
+    if (metaTitle) metaTitle.setAttribute('content', config.title);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', config.title);
+    const twTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twTitle) twTitle.setAttribute('content', config.title);
+  }
 
   if (config.description) {
     let metaDesc = document.querySelector('meta[name="description"]');
@@ -302,12 +335,14 @@ const updateSeoMeta = (config, pathname) => {
     }
     metaDesc.setAttribute('content', config.description);
 
-    let ogDesc = document.querySelector('meta[property="og:description"]');
+    const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', config.description);
+    const twDesc = document.querySelector('meta[name="twitter:description"]');
+    if (twDesc) twDesc.setAttribute('content', config.description);
   }
 
-  let ogTitle = document.querySelector('meta[property="og:title"]');
-  if (ogTitle && config.title) ogTitle.setAttribute('content', config.title);
+  const targetPath = ALIAS_CANONICAL_MAP[pathname] || pathname;
+  const canonicalUrl = `https://www.mscharteredengineer.com${targetPath === '/' ? '/' : targetPath}`;
 
   let canonical = document.querySelector('link[rel="canonical"]');
   if (!canonical) {
@@ -315,7 +350,10 @@ const updateSeoMeta = (config, pathname) => {
     canonical.setAttribute('rel', 'canonical');
     document.head.appendChild(canonical);
   }
-  canonical.setAttribute('href', `https://www.mscharteredengineer.com${pathname === '/' ? '' : pathname}`);
+  canonical.setAttribute('href', canonicalUrl);
+
+  const ogUrl = document.querySelector('meta[property="og:url"]');
+  if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
 };
 
 const FULL_PAGE_IDS = new Set([
@@ -342,14 +380,6 @@ const SERVICES_ROUTES = new Set([
 const TOOLS_ROUTES = new Set([
   '/tools', '/calculator', '/valuation-calculator', '/solar-checker'
 ]);
-
-const ALIAS_CANONICAL_MAP = {
-  '/assets-valuation': '/valuation',
-  '/autocad-electrical-drafting': '/autocad-drafting',
-  '/faqs': '/faq',
-  '/insights': '/blog',
-  '/valuation-calculator': '/calculator',
-};
 
 const scrollToRouteTarget = (config) => {
   if (!config) return;
@@ -758,7 +788,7 @@ export default function App() {
 
       {/* Floating Action Button: Official WhatsApp Icon Only (No Circular Border Wrapper) */}
       <a 
-        href="https://wa.me/919158658885?text=Hello%20MS%20Chartered%20Engineers,%20I%20would%20like%20to%20consult%20regarding%20Chartered%20Engineer%20services."
+        href="https://wa.me/919158658885?text=Hello%20KS%20Chartered%20Engineers,%20I%20would%20like%20to%20consult%20regarding%20Chartered%20Engineer%20services."
         target="_blank"
         rel="noreferrer"
         className="floating-whatsapp-btn"
