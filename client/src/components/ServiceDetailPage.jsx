@@ -192,25 +192,22 @@ export default function ServiceDetailPage({
   if (!service) {
     return (
       <div style={{ minHeight: '70vh', background: '#f5f7fa', color: '#111827', padding: '96px 24px', textAlign: 'center' }}>
-        <div style={{ maxWidth: '520px', margin: '0 auto', background: '#ffffff', border: '1px solid rgba(17, 24, 39, 0.08)', borderRadius: '16px', padding: '32px' }}>
-          <div style={{ width: '40px', height: '40px', borderRadius: '8px', background: '#eceff4', border: '1px solid rgba(17, 24, 39, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
-            <FileText size={18} strokeWidth={1.5} color="#4b5565" />
-          </div>
-          <h1 style={{ fontSize: '24px', fontWeight: 500, marginBottom: '8px', letterSpacing: '-0.015em' }}>Service Not Found</h1>
-          <p style={{ color: '#4b5565', fontSize: '14px', marginBottom: '24px', lineHeight: 1.6 }}>
+        <div style={{ maxWidth: '520px', margin: '0 auto' }}>
+          <h1 style={{ fontSize: '26px', fontWeight: 600, marginBottom: '8px', letterSpacing: '-0.02em' }}>Service Not Found</h1>
+          <p style={{ color: '#4b5565', fontSize: '15px', marginBottom: '24px', lineHeight: 1.6 }}>
             The requested engineering service page could not be located.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <button
               onClick={(e) => navigateTo('/services', e)}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 16px', borderRadius: '8px', background: '#111827', color: '#ffffff', border: 'none', fontSize: '14px', fontWeight: 500, cursor: 'pointer' }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 18px', borderRadius: '8px', background: '#111827', color: '#ffffff', border: 'none', fontSize: '14px', fontWeight: 500, cursor: 'pointer' }}
             >
               <ArrowLeft size={16} strokeWidth={1.5} />
               <span>View All Services</span>
             </button>
             <button
               onClick={onNavigateHome}
-              style={{ padding: '10px 16px', borderRadius: '8px', background: '#eceff4', color: '#111827', border: '1px solid rgba(17, 24, 39, 0.08)', fontSize: '14px', fontWeight: 500, cursor: 'pointer' }}
+              style={{ padding: '10px 18px', borderRadius: '8px', background: '#e2e6ee', color: '#111827', border: 'none', fontSize: '14px', fontWeight: 500, cursor: 'pointer' }}
             >
               Back to Home
             </button>
@@ -227,19 +224,20 @@ export default function ServiceDetailPage({
     <div className="sd-page">
       <style>{`
         .sd-page {
-          --sd-bg: #f5f7fa;
-          --sd-card: #ffffff;
-          --sd-raised: #eceff4;
+          --sd-navy: #0b1324;
+          --sd-navy-soft: #131f38;
+          --sd-white: #ffffff;
+          --sd-tint: #f4f6f9;
           --sd-ink: #111827;
-          --sd-secondary: #4b5565;
-          --sd-muted: #6b7487;
-          --sd-accent: #b45309;
-          --sd-accent-soft: rgba(180, 83, 9, 0.08);
-          --sd-hairline: rgba(17, 24, 39, 0.08);
-          --sd-hairline-strong: rgba(17, 24, 39, 0.16);
+          --sd-secondary: #475569;
+          --sd-muted: #64748b;
+          --sd-accent: #d97706;
+          --sd-accent-bright: #f59e0b;
+          --sd-hairline: rgba(17, 24, 39, 0.1);
+          --sd-hairline-dark: rgba(255, 255, 255, 0.14);
           --sd-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-          background: var(--sd-bg);
+          background: var(--sd-white);
           color: var(--sd-ink);
           min-height: 100vh;
           font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
@@ -247,7 +245,7 @@ export default function ServiceDetailPage({
         }
 
         .sd-wrap {
-          max-width: 1120px;
+          max-width: 1140px;
           margin: 0 auto;
           padding-left: 24px;
           padding-right: 24px;
@@ -258,9 +256,10 @@ export default function ServiceDetailPage({
           font-variant-numeric: tabular-nums;
         }
 
+        /* Quiet Top Breadcrumb Bar */
         .sd-topbar {
-          background: var(--sd-card);
-          border-bottom: 1px solid var(--sd-hairline);
+          background: var(--sd-navy);
+          border-bottom: 1px solid var(--sd-hairline-dark);
           padding: 12px 0;
         }
 
@@ -269,7 +268,7 @@ export default function ServiceDetailPage({
           align-items: center;
           justify-content: space-between;
           flex-wrap: wrap;
-          gap: 12px;
+          gap: 10px;
         }
 
         .sd-breadcrumb {
@@ -277,17 +276,17 @@ export default function ServiceDetailPage({
           align-items: center;
           gap: 8px;
           font-size: 13px;
-          color: var(--sd-muted);
+          color: #94a3b8;
         }
 
         .sd-breadcrumb a {
-          color: var(--sd-secondary);
+          color: #cbd5e1;
           text-decoration: none;
           transition: color 160ms var(--sd-ease);
         }
 
         .sd-breadcrumb a:hover {
-          color: var(--sd-ink);
+          color: #ffffff;
         }
 
         .sd-topbar-actions {
@@ -296,51 +295,54 @@ export default function ServiceDetailPage({
           gap: 8px;
         }
 
-        .sd-btn-quiet {
+        .sd-btn-top {
           display: inline-flex;
           align-items: center;
-          gap: 8px;
+          gap: 6px;
           height: 32px;
           padding: 0 12px;
-          background: var(--sd-raised);
-          border: 1px solid var(--sd-hairline);
-          border-radius: 8px;
-          color: var(--sd-ink);
-          font-size: 13px;
+          background: rgba(255, 255, 255, 0.08);
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          border-radius: 6px;
+          color: #f8fafc;
+          font-size: 12px;
           font-weight: 500;
           text-decoration: none;
           cursor: pointer;
-          transition: background-color 160ms var(--sd-ease), border-color 160ms var(--sd-ease);
+          transition: background-color 160ms var(--sd-ease);
         }
 
-        .sd-btn-quiet:hover {
-          background: #e2e6ee;
-          border-color: var(--sd-hairline-strong);
+        .sd-btn-top:hover {
+          background: rgba(255, 255, 255, 0.16);
         }
 
-        .sd-btn-quiet:focus-visible,
-        .sd-btn-primary:focus-visible,
-        .sd-btn-secondary:focus-visible {
-          outline: 2px solid var(--sd-ink);
-          outline-offset: 2px;
-        }
-
-        /* Hero */
+        /* 1. Full-Bleed Architectural Hero (Dark Navy + Integrated Photo, zero outer card) */
         .sd-hero {
-          background: var(--sd-card);
-          border-bottom: 1px solid var(--sd-hairline);
-          padding: 48px 0;
+          position: relative;
+          background: var(--sd-navy);
+          color: #f8fafc;
+          overflow: hidden;
         }
 
         .sd-hero-grid {
           display: grid;
           grid-template-columns: 1.05fr 0.95fr;
-          gap: 40px;
-          align-items: center;
+          align-items: stretch;
+          min-height: 440px;
         }
 
-        .sd-hero-single {
-          max-width: 760px;
+        .sd-hero-copy {
+          padding: 52px 40px 52px 0;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          position: relative;
+          z-index: 2;
+        }
+
+        .sd-hero-copy--solo {
+          max-width: 780px;
+          padding: 56px 0;
         }
 
         .sd-eyebrow {
@@ -349,34 +351,34 @@ export default function ServiceDetailPage({
           gap: 8px;
           font-size: 13px;
           font-weight: 500;
-          color: var(--sd-accent);
-          margin-bottom: 16px;
+          color: var(--sd-accent-bright);
+          margin-bottom: 14px;
         }
 
         .sd-eyebrow-dot {
           width: 6px;
           height: 6px;
           border-radius: 50%;
-          background: var(--sd-accent);
+          background: var(--sd-accent-bright);
           flex-shrink: 0;
         }
 
         .sd-hero-title {
           font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-          font-size: clamp(32px, 4vw, 48px);
+          font-size: clamp(30px, 3.8vw, 46px);
           font-weight: 500;
           letter-spacing: -0.025em;
           line-height: 1.08;
-          color: var(--sd-ink);
+          color: #ffffff;
           margin: 0 0 16px 0;
         }
 
         .sd-hero-sub {
           font-size: 16px;
           line-height: 1.6;
-          color: var(--sd-secondary);
-          max-width: 56ch;
-          margin: 0 0 24px 0;
+          color: #cbd5e1;
+          max-width: 54ch;
+          margin: 0 0 28px 0;
         }
 
         .sd-hero-actions {
@@ -386,109 +388,110 @@ export default function ServiceDetailPage({
           flex-wrap: wrap;
         }
 
-        .sd-btn-primary {
+        .sd-btn-amber {
           display: inline-flex;
           align-items: center;
           justify-content: center;
           gap: 8px;
           height: 44px;
           padding: 0 20px;
-          background: var(--sd-ink);
-          color: #ffffff;
-          border: 1px solid var(--sd-ink);
+          background: var(--sd-accent-bright);
+          color: #0b1324;
+          border: none;
           border-radius: 8px;
           font-size: 14px;
-          font-weight: 500;
+          font-weight: 600;
           cursor: pointer;
           text-decoration: none;
-          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
           transition: background-color 160ms var(--sd-ease), transform 140ms var(--sd-ease);
         }
 
-        .sd-btn-primary:hover {
-          background: #1f2937;
+        .sd-btn-amber:hover {
+          background: #fbbf24;
         }
 
-        .sd-btn-primary:active {
+        .sd-btn-amber:active {
           transform: scale(0.98);
         }
 
-        .sd-btn-secondary {
+        .sd-btn-ghost-dark {
           display: inline-flex;
           align-items: center;
           justify-content: center;
           gap: 8px;
           height: 44px;
           padding: 0 16px;
-          background: var(--sd-raised);
-          color: var(--sd-ink);
-          border: 1px solid var(--sd-hairline);
+          background: rgba(255, 255, 255, 0.08);
+          color: #ffffff;
+          border: 1px solid rgba(255, 255, 255, 0.18);
           border-radius: 8px;
           font-size: 14px;
           font-weight: 500;
           text-decoration: none;
           cursor: pointer;
-          transition: background-color 160ms var(--sd-ease), border-color 160ms var(--sd-ease), transform 140ms var(--sd-ease);
+          transition: background-color 160ms var(--sd-ease), transform 140ms var(--sd-ease);
         }
 
-        .sd-btn-secondary:hover {
-          background: #e2e6ee;
-          border-color: var(--sd-hairline-strong);
-        }
-
-        .sd-btn-secondary:active {
-          transform: scale(0.98);
+        .sd-btn-ghost-dark:hover {
+          background: rgba(255, 255, 255, 0.14);
         }
 
         .sd-hero-meta {
           display: flex;
           flex-wrap: wrap;
-          gap: 24px;
-          margin-top: 24px;
+          gap: 28px;
+          margin-top: 28px;
           padding-top: 20px;
-          border-top: 1px solid var(--sd-hairline);
+          border-top: 1px solid var(--sd-hairline-dark);
         }
 
-        .sd-meta-item {
-          display: flex;
-          flex-direction: column;
-          gap: 4px;
-        }
-
-        .sd-meta-label {
+        .sd-hero-meta-label {
+          display: block;
           font-size: 12px;
-          color: var(--sd-muted);
+          color: #94a3b8;
+          margin-bottom: 2px;
         }
 
-        .sd-meta-value {
+        .sd-hero-meta-val {
           font-size: 14px;
           font-weight: 500;
-          color: var(--sd-ink);
+          color: #f8fafc;
         }
 
-        .sd-hero-media {
+        .sd-hero-photo {
           position: relative;
-          border-radius: 16px;
+          min-height: 360px;
           overflow: hidden;
-          border: 1px solid var(--sd-hairline);
-          background: var(--sd-raised);
-          box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
         }
 
-        .sd-hero-media img {
-          display: block;
+        .sd-hero-photo img {
+          position: absolute;
+          inset: 0;
           width: 100%;
-          aspect-ratio: 16 / 10;
+          height: 100%;
           object-fit: cover;
+          display: block;
         }
 
-        /* Main body rhythm */
-        .sd-main {
-          padding-top: 48px;
-          padding-bottom: 64px;
-          display: flex;
-          flex-direction: column;
-          gap: 48px;
+        .sd-hero-photo::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(90deg, var(--sd-navy) 0%, rgba(11, 19, 36, 0.32) 28%, rgba(11, 19, 36, 0.08) 100%);
+          pointer-events: none;
+        }
+
+        /* Alternating Full-Width Editorial Bands (No repetitive card wrappers!) */
+        .sd-band-white {
+          background: var(--sd-white);
+          padding: 56px 0;
+          border-bottom: 1px solid var(--sd-hairline);
+        }
+
+        .sd-band-tint {
+          background: var(--sd-tint);
+          padding: 56px 0;
+          border-bottom: 1px solid var(--sd-hairline);
         }
 
         .sd-section-head {
@@ -497,14 +500,22 @@ export default function ServiceDetailPage({
           justify-content: space-between;
           gap: 16px;
           flex-wrap: wrap;
-          margin-bottom: 20px;
+          margin-bottom: 28px;
+        }
+
+        .sd-section-kicker {
+          display: block;
+          font-size: 12px;
+          font-weight: 500;
+          color: var(--sd-accent);
+          margin-bottom: 6px;
         }
 
         .sd-section-title {
           font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-          font-size: clamp(22px, 2.4vw, 28px);
+          font-size: clamp(22px, 2.5vw, 30px);
           font-weight: 500;
-          letter-spacing: -0.015em;
+          letter-spacing: -0.02em;
           line-height: 1.2;
           color: var(--sd-ink);
           margin: 0;
@@ -516,31 +527,17 @@ export default function ServiceDetailPage({
           margin: 0;
         }
 
-        /* Overview Band */
-        .sd-overview {
+        /* 2. Open Architectural Overview (Pure prose + thin left spec hairline, zero box!) */
+        .sd-overview-split {
           display: grid;
-          grid-template-columns: 1.4fr 0.85fr;
-          gap: 32px;
+          grid-template-columns: 1.45fr 0.85fr;
+          gap: 48px;
           align-items: start;
-          background: var(--sd-card);
-          border: 1px solid var(--sd-hairline);
-          border-radius: 16px;
-          padding: 32px;
-        }
-
-        .sd-overview h2 {
-          font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-          font-size: 24px;
-          font-weight: 500;
-          letter-spacing: -0.015em;
-          line-height: 1.25;
-          margin: 0 0 12px 0;
-          color: var(--sd-ink);
         }
 
         .sd-prose {
           font-size: 15px;
-          line-height: 1.65;
+          line-height: 1.72;
           color: var(--sd-secondary);
           max-width: 64ch;
           margin: 0 0 16px 0;
@@ -550,21 +547,16 @@ export default function ServiceDetailPage({
           margin-bottom: 0;
         }
 
-        .sd-spec-rail {
-          background: var(--sd-raised);
-          border: 1px solid var(--sd-hairline);
-          border-radius: 12px;
-          padding: 20px;
+        .sd-spec-column {
+          border-left: 2px solid var(--sd-accent);
+          padding-left: 24px;
           display: flex;
           flex-direction: column;
-          gap: 16px;
+          gap: 18px;
         }
 
         .sd-spec-row {
-          display: flex;
-          flex-direction: column;
-          gap: 4px;
-          padding-bottom: 12px;
+          padding-bottom: 14px;
           border-bottom: 1px solid var(--sd-hairline);
         }
 
@@ -573,190 +565,208 @@ export default function ServiceDetailPage({
           border-bottom: none;
         }
 
-        /* Photo-backed Service Cards (2x2 editorial showcase) */
-        .sd-photo-grid {
+        .sd-spec-label {
+          display: block;
+          font-size: 12px;
+          color: var(--sd-muted);
+          margin-bottom: 4px;
+        }
+
+        .sd-spec-val {
+          font-size: 14px;
+          font-weight: 500;
+          color: var(--sd-ink);
+        }
+
+        /* 3. PESO Photo Showcase (Editorial photo rows on desktop, horizontal swipe on mobile!) */
+        .sd-showcase-grid {
           display: grid;
           grid-template-columns: repeat(2, 1fr);
-          gap: 20px;
+          gap: 28px 32px;
         }
 
-        .sd-photo-card {
-          background: var(--sd-card);
-          border: 1px solid var(--sd-hairline);
-          border-radius: 16px;
-          overflow: hidden;
+        .sd-showcase-item {
           display: flex;
           flex-direction: column;
-          transition: border-color 160ms var(--sd-ease), box-shadow 160ms var(--sd-ease);
+          gap: 14px;
         }
 
-        .sd-photo-card:hover {
-          border-color: var(--sd-hairline-strong);
-          box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
-        }
-
-        .sd-photo-frame {
+        .sd-showcase-img {
           position: relative;
-          background: var(--sd-raised);
-          border-bottom: 1px solid var(--sd-hairline);
+          border-radius: 12px;
           overflow: hidden;
-        }
-
-        .sd-photo-frame img {
-          display: block;
-          width: 100%;
+          background: #e2e8f0;
           aspect-ratio: 16 / 10;
+        }
+
+        .sd-showcase-img img {
+          width: 100%;
+          height: 100%;
           object-fit: cover;
+          display: block;
+          transition: transform 360ms var(--sd-ease);
         }
 
-        .sd-photo-body {
-          padding: 20px 24px 24px;
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
-          flex: 1;
+        .sd-showcase-item:hover .sd-showcase-img img {
+          transform: scale(1.02);
         }
 
-        .sd-photo-head {
+        .sd-showcase-meta {
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 12px;
+          font-size: 12px;
         }
 
-        .sd-card-meta {
-          font-size: 12px;
+        .sd-showcase-rule {
           color: var(--sd-accent);
           font-weight: 500;
         }
 
-        .sd-card-title {
-          font-size: 17px;
+        .sd-showcase-idx {
+          color: var(--sd-muted);
+        }
+
+        .sd-showcase-title {
+          font-size: 18px;
           font-weight: 500;
           color: var(--sd-ink);
           line-height: 1.3;
           margin: 0;
         }
 
-        .sd-card-desc {
+        .sd-showcase-desc {
           font-size: 14px;
+          line-height: 1.58;
+          color: var(--sd-secondary);
+          margin: 0;
+        }
+
+        /* Mobile swipe hint */
+        .sd-swipe-hint {
+          display: none;
+          font-size: 12px;
+          color: var(--sd-muted);
+        }
+
+        /* Allied Services: Borderless 4-column hairline strip (NOT boxed cards!) */
+        .sd-allied-strip {
+          margin-top: 36px;
+          padding-top: 28px;
+          border-top: 1px solid var(--sd-hairline);
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 24px;
+        }
+
+        .sd-allied-col h3 {
+          font-size: 15px;
+          font-weight: 500;
+          color: var(--sd-ink);
+          margin: 0 0 6px 0;
+        }
+
+        .sd-allied-col p {
+          font-size: 13px;
           line-height: 1.55;
           color: var(--sd-secondary);
           margin: 0;
         }
 
-        /* Auxiliary 4-item strip under photo services */
-        .sd-aux-grid {
+        /* Fallback flat hairline rows for non-photo services */
+        .sd-flat-grid {
           display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 16px;
-          margin-top: 16px;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 0 40px;
+          border-top: 1px solid var(--sd-hairline);
         }
 
-        .sd-aux-card {
-          background: var(--sd-card);
-          border: 1px solid var(--sd-hairline);
-          border-radius: 12px;
-          padding: 16px 20px;
+        .sd-flat-row {
+          padding: 18px 0;
+          border-bottom: 1px solid var(--sd-hairline);
           display: flex;
-          flex-direction: column;
-          gap: 4px;
+          align-items: flex-start;
+          gap: 14px;
         }
 
-        .sd-aux-card h3 {
-          font-size: 14px;
-          font-weight: 500;
-          color: var(--sd-ink);
-          margin: 0;
-        }
-
-        .sd-aux-card p {
-          font-size: 13px;
-          line-height: 1.5;
-          color: var(--sd-secondary);
-          margin: 0;
-        }
-
-        /* Core Technical Lifecycle Grid (3x2 clean left-aligned hairline matrix) */
-        .sd-matrix-3 {
+        /* 4. Lifecycle Process Stepper (Clean Timeline — ZERO card boxes!) */
+        .sd-steps-grid {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
-          gap: 16px;
+          gap: 32px 36px;
         }
 
-        .sd-matrix-4 {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 16px;
+        .sd-step-item {
+          position: relative;
+          padding-top: 16px;
+          border-top: 2px solid var(--sd-hairline);
+          transition: border-color 180ms var(--sd-ease);
         }
 
-        .sd-tech-card {
-          background: var(--sd-card);
-          border: 1px solid var(--sd-hairline);
-          border-radius: 12px;
-          padding: 20px;
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-          transition: border-color 160ms var(--sd-ease), background-color 160ms var(--sd-ease);
+        .sd-step-item:hover {
+          border-top-color: var(--sd-accent);
         }
 
-        .sd-tech-card:hover {
-          border-color: var(--sd-hairline-strong);
-        }
-
-        .sd-tech-top {
+        .sd-step-top {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 12px;
+          margin-bottom: 12px;
         }
 
-        .sd-icon-box {
-          width: 36px;
-          height: 36px;
-          border-radius: 8px;
-          background: var(--sd-raised);
-          border: 1px solid var(--sd-hairline);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex-shrink: 0;
+        .sd-step-num {
+          font-size: 13px;
+          font-weight: 600;
+          color: var(--sd-accent);
         }
 
-        .sd-index-num {
-          font-size: 12px;
-          color: var(--sd-muted);
+        .sd-step-title {
+          font-size: 16px;
           font-weight: 500;
+          color: var(--sd-ink);
+          line-height: 1.35;
+          margin: 0 0 6px 0;
         }
 
-        /* Deliverables 2-col checklist */
-        .sd-deliverables {
-          background: var(--sd-card);
-          border: 1px solid var(--sd-hairline);
-          border-radius: 16px;
-          padding: 24px 28px;
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 12px 32px;
-          list-style: none;
+        .sd-step-desc {
+          font-size: 14px;
+          line-height: 1.58;
+          color: var(--sd-secondary);
           margin: 0;
         }
 
-        .sd-deliverables li {
+        /* 5. Deliverables & Industries Open Split (No wrapper boxes!) */
+        .sd-deliv-split {
+          display: grid;
+          grid-template-columns: 1.35fr 0.9fr;
+          gap: 48px;
+          align-items: start;
+        }
+
+        .sd-checklist {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          border-top: 1px solid var(--sd-hairline);
+        }
+
+        .sd-checklist li {
           display: flex;
           align-items: flex-start;
           gap: 12px;
+          padding: 13px 0;
+          border-bottom: 1px solid var(--sd-hairline);
           font-size: 14px;
           line-height: 1.55;
           color: var(--sd-secondary);
         }
 
-        .sd-check-wrap {
+        .sd-check-icon {
           width: 20px;
           height: 20px;
-          border-radius: 6px;
-          background: rgba(22, 163, 74, 0.1);
+          border-radius: 50%;
+          background: rgba(22, 163, 74, 0.12);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -764,49 +774,42 @@ export default function ServiceDetailPage({
           margin-top: 2px;
         }
 
-        /* Industries Grid */
-        .sd-industry-grid {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 12px;
-        }
-
-        .sd-industry-row {
-          background: var(--sd-card);
-          border: 1px solid var(--sd-hairline);
-          border-radius: 12px;
-          padding: 16px;
+        .sd-chip-wrap {
           display: flex;
-          align-items: center;
-          gap: 12px;
+          flex-wrap: wrap;
+          gap: 10px;
         }
 
-        .sd-industry-name {
-          font-size: 14px;
+        .sd-industry-chip {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 9px 14px;
+          background: var(--sd-white);
+          border: 1px solid var(--sd-hairline);
+          border-radius: 8px;
+          font-size: 13px;
           font-weight: 500;
           color: var(--sd-ink);
-          line-height: 1.35;
         }
 
-        /* FAQ List */
-        .sd-faq-list {
-          background: var(--sd-card);
-          border: 1px solid var(--sd-hairline);
-          border-radius: 16px;
-          overflow: hidden;
+        /* 6. Minimal Open FAQ Accordion */
+        .sd-faq-wrap {
+          max-width: 820px;
         }
 
-        .sd-faq-item {
+        .sd-faq-row {
           border-bottom: 1px solid var(--sd-hairline);
         }
 
-        .sd-faq-item:last-child {
-          border-bottom: none;
+        .sd-faq-row:first-child {
+          border-top: 1px solid var(--sd-hairline);
         }
 
-        .sd-faq-btn {
+        .sd-faq-trigger {
           width: 100%;
-          padding: 20px 24px;
+          min-height: 56px;
+          padding: 16px 0;
           background: transparent;
           border: none;
           display: flex;
@@ -815,31 +818,32 @@ export default function ServiceDetailPage({
           gap: 16px;
           text-align: left;
           cursor: pointer;
-          color: var(--sd-ink);
-          font-size: 15px;
+          font-size: 16px;
           font-weight: 500;
           line-height: 1.4;
-          transition: background-color 160ms var(--sd-ease);
+          color: var(--sd-ink);
         }
 
-        .sd-faq-btn:hover {
-          background: #fafbfc;
+        .sd-faq-trigger:hover {
+          color: var(--sd-accent);
         }
 
-        .sd-faq-ans {
-          padding: 0 24px 20px;
+        .sd-faq-body {
+          padding: 0 0 18px 0;
           font-size: 14px;
-          line-height: 1.65;
+          line-height: 1.68;
           color: var(--sd-secondary);
-          max-width: 72ch;
+          max-width: 68ch;
         }
 
-        /* Quiet Editorial Consultation Box */
-        .sd-cta-box {
-          background: var(--sd-card);
-          border: 1px solid var(--sd-hairline);
-          border-radius: 16px;
-          padding: 32px;
+        /* 7. Full-Width Dark Navy Consultation Strip */
+        .sd-band-cta {
+          background: var(--sd-navy);
+          color: #ffffff;
+          padding: 48px 0;
+        }
+
+        .sd-cta-flex {
           display: flex;
           align-items: center;
           justify-content: space-between;
@@ -847,84 +851,76 @@ export default function ServiceDetailPage({
           flex-wrap: wrap;
         }
 
-        .sd-cta-copy {
-          max-width: 56ch;
+        .sd-cta-text {
+          max-width: 58ch;
         }
 
-        .sd-cta-copy h2 {
+        .sd-cta-text h2 {
           font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-          font-size: 24px;
+          font-size: clamp(22px, 2.5vw, 28px);
           font-weight: 500;
           letter-spacing: -0.015em;
-          color: var(--sd-ink);
+          color: #ffffff;
           margin: 0 0 8px 0;
         }
 
-        .sd-cta-copy p {
+        .sd-cta-text p {
           font-size: 15px;
           line-height: 1.6;
-          color: var(--sd-secondary);
+          color: #cbd5e1;
           margin: 0;
         }
 
-        /* Statutory Box */
-        .sd-reg-box {
-          background: var(--sd-raised);
-          border: 1px solid var(--sd-hairline);
-          border-left: 3px solid var(--sd-accent);
-          border-radius: 12px;
-          padding: 24px;
+        /* Statutory Note + Collapsible Directory Links */
+        .sd-reg-inline {
+          border-left: 2px solid var(--sd-accent);
+          padding-left: 20px;
+          margin-bottom: 44px;
         }
 
-        .sd-reg-head {
+        .sd-reg-inline-title {
           display: flex;
           align-items: center;
-          gap: 10px;
-          margin-bottom: 12px;
-        }
-
-        .sd-reg-head h3 {
+          gap: 8px;
           font-size: 16px;
           font-weight: 500;
           color: var(--sd-ink);
-          margin: 0;
+          margin: 0 0 14px 0;
         }
 
-        .sd-reg-list {
+        .sd-reg-cols {
+          list-style: none;
           margin: 0;
           padding: 0;
-          list-style: none;
           display: grid;
           grid-template-columns: repeat(2, 1fr);
-          gap: 12px 24px;
+          gap: 14px 32px;
         }
 
-        .sd-reg-list li {
+        .sd-reg-cols li {
           font-size: 14px;
           line-height: 1.55;
           color: var(--sd-secondary);
         }
 
-        .sd-reg-list strong {
+        .sd-reg-cols strong {
+          display: block;
           color: var(--sd-ink);
           font-weight: 500;
-          display: block;
           margin-bottom: 2px;
         }
 
-        /* Existing Service Page Links */
         .sd-links-grid {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
-          gap: 12px;
+          gap: 0 28px;
+          border-top: 1px solid var(--sd-hairline);
         }
 
         .sd-service-link-row {
-          background: var(--sd-card);
-          border: 1px solid var(--sd-hairline);
-          border-radius: 10px;
-          padding: 12px 16px;
-          min-height: 44px;
+          padding: 14px 4px;
+          min-height: 46px;
+          border-bottom: 1px solid var(--sd-hairline);
           text-decoration: none;
           display: flex;
           align-items: center;
@@ -933,18 +929,32 @@ export default function ServiceDetailPage({
           color: var(--sd-ink);
           font-size: 14px;
           font-weight: 500;
-          line-height: 1.35;
-          transition: border-color 160ms var(--sd-ease), background-color 160ms var(--sd-ease);
+          transition: color 160ms var(--sd-ease), padding-left 160ms var(--sd-ease);
         }
 
         .sd-service-link-row:hover {
-          border-color: var(--sd-hairline-strong);
-          background: var(--sd-raised);
+          color: var(--sd-accent);
+          padding-left: 4px;
         }
 
-        .sd-service-link-row:focus-visible {
-          outline: 2px solid var(--sd-ink);
-          outline-offset: 2px;
+        .sd-btn-light {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          height: 40px;
+          padding: 0 16px;
+          background: #ffffff;
+          color: var(--sd-ink);
+          border: 1px solid var(--sd-hairline);
+          border-radius: 8px;
+          font-size: 13px;
+          font-weight: 500;
+          cursor: pointer;
+          transition: background-color 160ms var(--sd-ease), border-color 160ms var(--sd-ease);
+        }
+
+        .sd-btn-light:hover {
+          background: #eceff4;
         }
 
         .sd-all-services-link {
@@ -961,18 +971,31 @@ export default function ServiceDetailPage({
           text-decoration: underline;
         }
 
+        /* Responsive Mobile & Tablet Design */
         @media (max-width: 960px) {
-          .sd-hero-grid,
-          .sd-overview {
+          .sd-hero-grid {
             grid-template-columns: 1fr;
-            gap: 24px;
           }
-          .sd-matrix-4,
-          .sd-aux-grid,
-          .sd-industry-grid {
+          .sd-hero-copy {
+            padding: 36px 0 28px;
+          }
+          .sd-hero-photo {
+            min-height: 240px;
+            order: -1;
+            margin: 0 -24px;
+          }
+          .sd-hero-photo::after {
+            background: linear-gradient(180deg, rgba(11, 19, 36, 0.1) 0%, rgba(11, 19, 36, 0.55) 75%, var(--sd-navy) 100%);
+          }
+          .sd-overview-split,
+          .sd-deliv-split {
+            grid-template-columns: 1fr;
+            gap: 28px;
+          }
+          .sd-steps-grid {
             grid-template-columns: repeat(2, 1fr);
           }
-          .sd-matrix-3,
+          .sd-allied-strip,
           .sd-links-grid {
             grid-template-columns: repeat(2, 1fr);
           }
@@ -983,34 +1006,101 @@ export default function ServiceDetailPage({
             padding-left: 16px;
             padding-right: 16px;
           }
-          .sd-hero {
-            padding: 32px 0;
+          .sd-hero-photo {
+            min-height: 210px;
+            margin: 0 -16px;
           }
-          .sd-main {
-            padding-top: 32px;
-            padding-bottom: 56px;
-            gap: 32px;
+          .sd-hero-copy {
+            padding: 20px 0 32px;
           }
-          .sd-overview {
-            padding: 20px;
+          .sd-hero-actions {
+            flex-direction: column;
+            align-items: stretch;
           }
-          .sd-photo-grid,
-          .sd-matrix-3,
-          .sd-matrix-4,
-          .sd-aux-grid,
-          .sd-deliverables,
-          .sd-industry-grid,
-          .sd-reg-list,
+          .sd-btn-amber,
+          .sd-btn-ghost-dark {
+            width: 100%;
+          }
+          .sd-hero-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+          }
+          .sd-band-white,
+          .sd-band-tint {
+            padding: 36px 0;
+          }
+          .sd-spec-column {
+            border-left: none;
+            border-top: 2px solid var(--sd-accent);
+            padding-left: 0;
+            padding-top: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+          }
+          .sd-spec-row {
+            border-bottom: none;
+            padding-bottom: 0;
+          }
+
+          /* Mobile Horizontal Snap Carousel for Photo Services (avoids boring card stack!) */
+          .sd-swipe-hint {
+            display: inline-block;
+          }
+          .sd-showcase-grid {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 16px;
+            padding-bottom: 8px;
+            margin-right: -16px;
+            padding-right: 16px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+          }
+          .sd-showcase-grid::-webkit-scrollbar {
+            display: none;
+          }
+          .sd-showcase-item {
+            flex: 0 0 82vw;
+            scroll-snap-align: start;
+          }
+
+          .sd-allied-strip {
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 24px;
+            padding-top: 20px;
+          }
+          .sd-steps-grid,
+          .sd-flat-grid,
+          .sd-reg-cols,
           .sd-links-grid {
             grid-template-columns: 1fr;
+            gap: 20px;
           }
-          .sd-cta-box {
-            padding: 24px 20px;
+          .sd-links-grid {
+            gap: 0;
+          }
+          .sd-step-item {
+            padding-top: 0;
+            padding-left: 20px;
+            border-top: none;
+            border-left: 2px solid var(--sd-hairline);
+          }
+          .sd-step-item:hover {
+            border-top-color: transparent;
+            border-left-color: var(--sd-accent);
+          }
+          .sd-cta-flex {
+            flex-direction: column;
+            align-items: stretch;
           }
         }
       `}</style>
 
-      {/* Quiet Top Breadcrumb & Actions */}
+      {/* Quiet Top Breadcrumb Bar */}
       <div className="sd-topbar">
         <div className="sd-wrap sd-topbar-inner">
           <nav className="sd-breadcrumb" aria-label="Breadcrumb">
@@ -1018,27 +1108,27 @@ export default function ServiceDetailPage({
             <span>/</span>
             <a href="/services" onClick={(e) => navigateTo('/services', e)}>Services</a>
             <span>/</span>
-            <span style={{ color: 'var(--sd-ink)', fontWeight: 500 }}>{service.heroTitle}</span>
+            <span style={{ color: '#ffffff', fontWeight: 500 }}>{service.heroTitle}</span>
           </nav>
 
           <div className="sd-topbar-actions">
-            <button onClick={handleShare} className="sd-btn-quiet" type="button">
-              <Share2 size={14} strokeWidth={1.5} color="#4b5565" />
-              <span>{copiedLink ? 'Link Copied' : 'Share'}</span>
+            <button onClick={handleShare} className="sd-btn-top" type="button">
+              <Share2 size={13} strokeWidth={1.5} />
+              <span>{copiedLink ? 'Copied' : 'Share'}</span>
             </button>
-            <a href="/services" onClick={(e) => navigateTo('/services', e)} className="sd-btn-quiet">
-              <ArrowLeft size={14} strokeWidth={1.5} color="#4b5565" />
+            <a href="/services" onClick={(e) => navigateTo('/services', e)} className="sd-btn-top">
+              <ArrowLeft size={13} strokeWidth={1.5} />
               <span>All Services</span>
             </a>
           </div>
         </div>
       </div>
 
-      {/* Asymmetric Split Hero (with Visual when present) */}
+      {/* 1. Full-Bleed Architectural Hero */}
       <section className="sd-hero">
         <div className="sd-wrap">
-          <div className={service.heroImage ? 'sd-hero-grid' : 'sd-hero-single'}>
-            <div>
+          <div className={service.heroImage ? 'sd-hero-grid' : ''}>
+            <div className={service.heroImage ? 'sd-hero-copy' : 'sd-hero-copy sd-hero-copy--solo'}>
               <div className="sd-eyebrow">
                 <span className="sd-eyebrow-dot" aria-hidden="true" />
                 <span>{service.categoryTag}</span>
@@ -1051,43 +1141,43 @@ export default function ServiceDetailPage({
                 <button
                   type="button"
                   onClick={() => onOpenQuote(service.heroTitle, { category: service.categoryTag })}
-                  className="sd-btn-primary"
+                  className="sd-btn-amber"
                 >
                   <span>Request Consultation</span>
-                  <ArrowRight size={16} strokeWidth={1.5} />
+                  <ArrowRight size={16} strokeWidth={1.75} />
                 </button>
 
                 <a
                   href={`https://wa.me/919158658885?text=Hello%20Er.%20KS,%20I%20am%20interested%20in%20${encodeURIComponent(service.heroTitle)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="sd-btn-secondary"
+                  className="sd-btn-ghost-dark"
                 >
-                  <MessageSquare size={16} strokeWidth={1.5} color="#4b5565" />
+                  <MessageSquare size={16} strokeWidth={1.5} />
                   <span>WhatsApp Expert</span>
                 </a>
               </div>
 
               <div className="sd-hero-meta">
-                <div className="sd-meta-item">
-                  <span className="sd-meta-label">Jurisdiction</span>
-                  <span className="sd-meta-value">{service.jurisdiction || 'Jaipur HQ & Pan-India'}</span>
+                <div>
+                  <span className="sd-hero-meta-label">Jurisdiction</span>
+                  <span className="sd-hero-meta-val">{service.jurisdiction || 'Jaipur HQ & Pan-India'}</span>
                 </div>
                 {service.turnaround && (
-                  <div className="sd-meta-item">
-                    <span className="sd-meta-label">Typical Timeline</span>
-                    <span className="sd-meta-value sd-mono">{service.turnaround}</span>
+                  <div>
+                    <span className="sd-hero-meta-label">Typical Timeline</span>
+                    <span className="sd-hero-meta-val sd-mono">{service.turnaround}</span>
                   </div>
                 )}
-                <div className="sd-meta-item">
-                  <span className="sd-meta-label">Direct Desk</span>
-                  <span className="sd-meta-value sd-mono">+91 91586 58885</span>
+                <div>
+                  <span className="sd-hero-meta-label">Direct Desk</span>
+                  <span className="sd-hero-meta-val sd-mono">+91 91586 58885</span>
                 </div>
               </div>
             </div>
 
             {service.heroImage && (
-              <div className="sd-hero-media">
+              <div className="sd-hero-photo">
                 <img
                   src={service.heroImage}
                   alt={service.heroImageAlt || service.heroTitle}
@@ -1102,56 +1192,66 @@ export default function ServiceDetailPage({
         </div>
       </section>
 
-      {/* Main Content */}
-      <main className="sd-wrap sd-main">
+      {/* 2. Open White Editorial Overview (No Cards) */}
+      <section className="sd-band-white">
+        <div className="sd-wrap">
+          <div className="sd-overview-split">
+            <div>
+              <span className="sd-section-kicker">{service.whatIsHeading}</span>
+              <h2 className="sd-section-title" style={{ marginBottom: '18px' }}>{service.fullTitle}</h2>
+              <p className="sd-prose">{service.lead}</p>
+              <p className="sd-prose">{service.whatIs}</p>
+            </div>
 
-        {/* Overview & Engineering Spec Rail */}
-        <section className="sd-overview">
-          <div>
-            <h2>{service.fullTitle}</h2>
-            <p className="sd-prose">{service.lead}</p>
-            <p className="sd-prose">{service.whatIs}</p>
+            <aside className="sd-spec-column" aria-label="Consultancy Overview">
+              <div className="sd-spec-row">
+                <span className="sd-spec-label">Principal Engineer</span>
+                <span className="sd-spec-val">Er. KS, B.Tech (IIT Roorkee), CEng (India) MIE</span>
+              </div>
+              <div className="sd-spec-row">
+                <span className="sd-spec-label">Statutory Scope</span>
+                <span className="sd-spec-val">{service.categoryTag}</span>
+              </div>
+              <div className="sd-spec-row">
+                <span className="sd-spec-label">Documentation</span>
+                <span className="sd-spec-val sd-mono">
+                  {service.deliverables ? `${service.deliverables.length} Deliverables` : 'End-to-End Dossier'}
+                </span>
+              </div>
+              <div className="sd-spec-row">
+                <span className="sd-spec-label">Direct Line</span>
+                <a href="tel:+919158658885" className="sd-spec-val sd-mono" style={{ color: 'var(--sd-accent)', textDecoration: 'none' }}>
+                  +91 91586 58885
+                </a>
+              </div>
+            </aside>
           </div>
+        </div>
+      </section>
 
-          <aside className="sd-spec-rail" aria-label="Consultancy Overview">
-            <div className="sd-spec-row">
-              <span className="sd-meta-label">Lead Consultant</span>
-              <span className="sd-meta-value">Er. KS, B.Tech (IIT Roorkee), CEng (India) MIE</span>
-            </div>
-            <div className="sd-spec-row">
-              <span className="sd-meta-label">Scope Focus</span>
-              <span className="sd-meta-value">{service.whatIsHeading}</span>
-            </div>
-            <div className="sd-spec-row">
-              <span className="sd-meta-label">Deliverables Included</span>
-              <span className="sd-meta-value sd-mono">
-                {service.deliverables ? `${service.deliverables.length} Statutory Items` : 'Full Documentation'}
-              </span>
-            </div>
-            <div className="sd-spec-row">
-              <span className="sd-meta-label">Direct Contact</span>
-              <a href="tel:+919158658885" style={{ fontSize: '14px', fontWeight: 500, color: 'var(--sd-accent)', textDecoration: 'none' }} className="sd-mono">
-                +91 91586 58885
-              </a>
-            </div>
-          </aside>
-        </section>
-
-        {/* Visual Service Cards Section (e.g. Four Primary PESO Services with Photos) */}
-        {service.grid4ACards && service.grid4ACards.length > 0 && (
-          <section>
+      {/* 3. Visual Service Showcase / Statutory Frameworks (Swipeable on Mobile, Clean Editorial Grid on Desktop) */}
+      {service.grid4ACards && service.grid4ACards.length > 0 && (
+        <section className="sd-band-tint">
+          <div className="sd-wrap">
             <div className="sd-section-head">
-              <h2 className="sd-section-title">{service.grid4AHeading}</h2>
-              <p className="sd-section-note sd-mono">{`${formatIndex(service.grid4ACards.length - 1)} Core Categories`}</p>
+              <div>
+                <span className="sd-section-kicker sd-mono">
+                  {`${formatIndex(service.grid4ACards.length - 1)} Regulatory Categories`}
+                </span>
+                <h2 className="sd-section-title">{service.grid4AHeading}</h2>
+              </div>
+              {hasPhotoServices && (
+                <span className="sd-swipe-hint">Swipe to explore &rarr;</span>
+              )}
             </div>
 
             {hasPhotoServices ? (
               <>
-                <div className="sd-photo-grid">
+                <div className="sd-showcase-grid">
                   {service.grid4ACards.map((c, i) => (
-                    <article key={i} className="sd-photo-card">
+                    <article key={i} className="sd-showcase-item">
                       {c.image && (
-                        <div className="sd-photo-frame">
+                        <div className="sd-showcase-img">
                           <img
                             src={c.image}
                             alt={c.imageAlt || c.title}
@@ -1161,23 +1261,20 @@ export default function ServiceDetailPage({
                           />
                         </div>
                       )}
-                      <div className="sd-photo-body">
-                        <div className="sd-photo-head">
-                          <span className="sd-card-meta sd-mono">{c.meta || service.categoryTag}</span>
-                          <span className="sd-index-num sd-mono">{formatIndex(i)}</span>
-                        </div>
-                        <h3 className="sd-card-title">{c.title}</h3>
-                        <p className="sd-card-desc">{c.desc}</p>
+                      <div className="sd-showcase-meta">
+                        <span className="sd-showcase-rule sd-mono">{c.meta || service.categoryTag}</span>
+                        <span className="sd-showcase-idx sd-mono">{formatIndex(i)}</span>
                       </div>
+                      <h3 className="sd-showcase-title">{c.title}</h3>
+                      <p className="sd-showcase-desc">{c.desc}</p>
                     </article>
                   ))}
                 </div>
 
                 {service.auxiliaryServices && service.auxiliaryServices.length > 0 && (
-                  <div className="sd-aux-grid">
+                  <div className="sd-allied-strip">
                     {service.auxiliaryServices.map((aux, i) => (
-                      <div key={i} className="sd-aux-card">
-                        <span className="sd-index-num sd-mono">{formatIndex(service.grid4ACards.length + i)}</span>
+                      <div key={i} className="sd-allied-col">
                         <h3>{aux.title}</h3>
                         <p>{aux.desc}</p>
                       </div>
@@ -1186,158 +1283,181 @@ export default function ServiceDetailPage({
                 )}
               </>
             ) : (
-              <div className="sd-matrix-4">
+              <div className="sd-flat-grid">
                 {service.grid4ACards.map((c, i) => (
-                  <div key={i} className="sd-tech-card">
-                    <div className="sd-tech-top">
-                      <div className="sd-icon-box">{renderIcon(c.icon, 18, '#4b5565')}</div>
-                      <span className="sd-index-num sd-mono">{formatIndex(i)}</span>
+                  <div key={i} className="sd-flat-row">
+                    <span className="sd-step-num sd-mono" style={{ paddingTop: '2px' }}>{formatIndex(i)}</span>
+                    <div>
+                      <h3 className="sd-step-title">{c.title}</h3>
+                      <p className="sd-step-desc">{c.desc}</p>
                     </div>
-                    <h3 className="sd-card-title">{c.title}</h3>
-                    <p className="sd-card-desc">{c.desc}</p>
                   </div>
                 ))}
               </div>
             )}
-          </section>
-        )}
+          </div>
+        </section>
+      )}
 
-        {/* Lifecycle Services Architectural Grid */}
-        {service.grid3Cards && service.grid3Cards.length > 0 && (
-          <section>
+      {/* 4. Lifecycle Services Stepper Timeline (Open White Canvas, NO Card Boxes) */}
+      {service.grid3Cards && service.grid3Cards.length > 0 && (
+        <section className="sd-band-white">
+          <div className="sd-wrap">
             <div className="sd-section-head">
-              <h2 className="sd-section-title">{service.grid3Heading}</h2>
-              <p className="sd-section-note">End-to-end approval lifecycle support</p>
+              <div>
+                <span className="sd-section-kicker">Workflow &amp; Scope</span>
+                <h2 className="sd-section-title">{service.grid3Heading}</h2>
+              </div>
+              <p className="sd-section-note">End-to-end statutory support</p>
             </div>
-            <div className="sd-matrix-3">
+
+            <div className="sd-steps-grid">
               {service.grid3Cards.map((c, i) => (
-                <div key={i} className="sd-tech-card">
-                  <div className="sd-tech-top">
-                    <div className="sd-icon-box">{renderIcon(c.icon, 18, '#4b5565')}</div>
-                    <span className="sd-index-num sd-mono">{formatIndex(i)}</span>
+                <div key={i} className="sd-step-item">
+                  <div className="sd-step-top">
+                    <span className="sd-step-num sd-mono">{formatIndex(i)}</span>
+                    {renderIcon(c.icon, 18, '#64748b')}
                   </div>
-                  <h3 className="sd-card-title">{c.title}</h3>
-                  <p className="sd-card-desc">{c.desc}</p>
+                  <h3 className="sd-step-title">{c.title}</h3>
+                  <p className="sd-step-desc">{c.desc}</p>
                 </div>
               ))}
             </div>
-          </section>
-        )}
+          </div>
+        </section>
+      )}
 
-        {/* Optional Secondary Grids (only rendered for services that still define grid4BCards / grid4CCards) */}
-        {service.grid4BCards && service.grid4BCards.length > 0 && (
-          <section>
+      {/* Optional Secondary Rows for Non-PESO Services */}
+      {service.grid4BCards && service.grid4BCards.length > 0 && (
+        <section className="sd-band-tint">
+          <div className="sd-wrap">
             <div className="sd-section-head">
               <h2 className="sd-section-title">{service.grid4BHeading}</h2>
             </div>
-            <div className="sd-matrix-4">
+            <div className="sd-flat-grid">
               {service.grid4BCards.map((c, i) => (
-                <div key={i} className="sd-tech-card">
-                  <div className="sd-tech-top">
-                    <div className="sd-icon-box">{renderIcon(c.icon, 18, '#4b5565')}</div>
-                    <span className="sd-index-num sd-mono">{formatIndex(i)}</span>
+                <div key={i} className="sd-flat-row">
+                  <span className="sd-step-num sd-mono" style={{ paddingTop: '2px' }}>{formatIndex(i)}</span>
+                  <div>
+                    <h3 className="sd-step-title">{c.title}</h3>
+                    <p className="sd-step-desc">{c.desc}</p>
                   </div>
-                  <h3 className="sd-card-title">{c.title}</h3>
-                  <p className="sd-card-desc">{c.desc}</p>
                 </div>
               ))}
             </div>
-          </section>
-        )}
+          </div>
+        </section>
+      )}
 
-        {service.grid4CCards && service.grid4CCards.length > 0 && (
-          <section>
+      {service.grid4CCards && service.grid4CCards.length > 0 && (
+        <section className="sd-band-white">
+          <div className="sd-wrap">
             <div className="sd-section-head">
-              <h2 className="sd-section-title">{service.grid4CHeading}</h2>
-              {service.grid4CSubtitle && <p className="sd-section-note">{service.grid4CSubtitle}</p>}
+              <div>
+                <h2 className="sd-section-title">{service.grid4CHeading}</h2>
+                {service.grid4CSubtitle && <p className="sd-section-note" style={{ marginTop: '6px' }}>{service.grid4CSubtitle}</p>}
+              </div>
             </div>
-            <div className="sd-matrix-4">
+            <div className="sd-flat-grid">
               {service.grid4CCards.map((c, i) => (
-                <div key={i} className="sd-tech-card">
-                  <div className="sd-tech-top">
-                    <div className="sd-icon-box">{renderIcon(c.icon, 18, '#4b5565')}</div>
-                    <span className="sd-index-num sd-mono">{formatIndex(i)}</span>
+                <div key={i} className="sd-flat-row">
+                  <span className="sd-step-num sd-mono" style={{ paddingTop: '2px' }}>{formatIndex(i)}</span>
+                  <div>
+                    <h3 className="sd-step-title">{c.title}</h3>
+                    <p className="sd-step-desc">{c.desc}</p>
                   </div>
-                  <h3 className="sd-card-title">{c.title}</h3>
-                  <p className="sd-card-desc">{c.desc}</p>
                 </div>
               ))}
             </div>
-          </section>
-        )}
+          </div>
+        </section>
+      )}
 
-        {/* Deliverables Checklist */}
-        {service.deliverables && service.deliverables.length > 0 && (
-          <section>
-            <div className="sd-section-head">
-              <h2 className="sd-section-title">{service.heroTitle} Deliverables</h2>
-              <p className="sd-section-note sd-mono">{`${service.deliverables.length} included items`}</p>
-            </div>
-            <ul className="sd-deliverables">
-              {service.deliverables.map((item, i) => (
-                <li key={i}>
-                  <span className="sd-check-wrap" aria-hidden="true">
-                    <Check size={14} strokeWidth={2} color="#16a34a" />
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {/* Industries We Serve */}
-        {service.industries && service.industries.length > 0 && (
-          <section>
-            <div className="sd-section-head">
-              <h2 className="sd-section-title">Industries We Serve</h2>
-            </div>
-            <div className="sd-industry-grid">
-              {service.industries.map((ind, i) => (
-                <div key={i} className="sd-industry-row">
-                  <div className="sd-icon-box">{renderIcon(ind.icon, 18, '#4b5565')}</div>
-                  <span className="sd-industry-name">{ind.name}</span>
+      {/* 5. Deliverables Checklist + Compact Industry Chips (Split Tinted Band) */}
+      {((service.deliverables && service.deliverables.length > 0) || (service.industries && service.industries.length > 0)) && (
+        <section className="sd-band-tint">
+          <div className="sd-wrap">
+            <div className="sd-deliv-split">
+              {service.deliverables && service.deliverables.length > 0 && (
+                <div>
+                  <span className="sd-section-kicker sd-mono">{`${service.deliverables.length} Included Deliverables`}</span>
+                  <h2 className="sd-section-title" style={{ marginBottom: '20px' }}>{service.heroTitle} Deliverables</h2>
+                  <ul className="sd-checklist">
+                    {service.deliverables.map((item, i) => (
+                      <li key={i}>
+                        <span className="sd-check-icon" aria-hidden="true">
+                          <Check size={13} strokeWidth={2} color="#16a34a" />
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              ))}
-            </div>
-          </section>
-        )}
+              )}
 
-        {/* FAQs */}
-        {service.faqs && service.faqs.length > 0 && (
-          <section>
-            <div className="sd-section-head">
-              <h2 className="sd-section-title">Frequently Asked Questions</h2>
-            </div>
-            <div className="sd-faq-list">
-              {service.faqs.map((faq, idx) => {
-                const isOpen = openFaqIdx === idx;
-                return (
-                  <div key={idx} className="sd-faq-item">
-                    <button
-                      type="button"
-                      className="sd-faq-btn"
-                      onClick={() => toggleFaq(idx)}
-                      aria-expanded={isOpen}
-                    >
-                      <span>{faq.q}</span>
-                      {isOpen ? (
-                        <ChevronUp size={18} strokeWidth={1.5} color="#4b5565" style={{ flexShrink: 0 }} />
-                      ) : (
-                        <ChevronDown size={18} strokeWidth={1.5} color="#6b7487" style={{ flexShrink: 0 }} />
-                      )}
-                    </button>
-                    {isOpen && <div className="sd-faq-ans">{faq.a}</div>}
+              {service.industries && service.industries.length > 0 && (
+                <div>
+                  <span className="sd-section-kicker">Sectors &amp; Facilities</span>
+                  <h2 className="sd-section-title" style={{ marginBottom: '20px' }}>Industries We Serve</h2>
+                  <div className="sd-chip-wrap">
+                    {service.industries.map((ind, i) => (
+                      <span key={i} className="sd-industry-chip">
+                        {renderIcon(ind.icon, 16, '#475569')}
+                        <span>{ind.name}</span>
+                      </span>
+                    ))}
                   </div>
-                );
-              })}
+                </div>
+              )}
             </div>
-          </section>
-        )}
+          </div>
+        </section>
+      )}
 
-        {/* Editorial Consultation Callout */}
-        <section className="sd-cta-box">
-          <div className="sd-cta-copy">
+      {/* 6. Minimal Auto-Hide FAQs (White Band, All Collapsed Initially) */}
+      {service.faqs && service.faqs.length > 0 && (
+        <section className="sd-band-white">
+          <div className="sd-wrap">
+            <div className="sd-faq-wrap">
+              <div className="sd-section-head" style={{ marginBottom: '20px' }}>
+                <div>
+                  <span className="sd-section-kicker">Clarifications</span>
+                  <h2 className="sd-section-title">Frequently Asked Questions</h2>
+                </div>
+              </div>
+
+              <div>
+                {service.faqs.map((faq, idx) => {
+                  const isOpen = openFaqIdx === idx;
+                  return (
+                    <div key={idx} className="sd-faq-row">
+                      <button
+                        type="button"
+                        className="sd-faq-trigger"
+                        onClick={() => toggleFaq(idx)}
+                        aria-expanded={isOpen}
+                      >
+                        <span>{faq.q}</span>
+                        {isOpen ? (
+                          <ChevronUp size={18} strokeWidth={1.5} color="#d97706" style={{ flexShrink: 0 }} />
+                        ) : (
+                          <ChevronDown size={18} strokeWidth={1.5} color="#64748b" style={{ flexShrink: 0 }} />
+                        )}
+                      </button>
+                      {isOpen && <div className="sd-faq-body">{faq.a}</div>}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 7. Full-Bleed Dark Consultation Strip */}
+      <section className="sd-band-cta">
+        <div className="sd-wrap sd-cta-flex">
+          <div className="sd-cta-text">
             <h2>{service.ctaTitle}</h2>
             <p>{service.ctaDesc}</p>
           </div>
@@ -1346,91 +1466,95 @@ export default function ServiceDetailPage({
             <button
               type="button"
               onClick={() => onOpenQuote(service.heroTitle, { category: service.categoryTag })}
-              className="sd-btn-primary"
+              className="sd-btn-amber"
             >
               <span>Request Consultation</span>
-              <ArrowRight size={16} strokeWidth={1.5} />
+              <ArrowRight size={16} strokeWidth={1.75} />
             </button>
 
             <a
               href={`https://wa.me/919158658885?text=Hello%20Er.%20KS,%20I%20am%20interested%20in%20${encodeURIComponent(service.heroTitle)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="sd-btn-secondary"
+              className="sd-btn-ghost-dark"
             >
-              <PhoneCall size={16} strokeWidth={1.5} color="#4b5565" />
+              <PhoneCall size={16} strokeWidth={1.5} />
               <span className="sd-mono">+91 91586 58885</span>
             </a>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Statutory Regulatory Framework */}
-        {service.regulatoryActs && service.regulatoryActs.length > 0 && (
-          <section className="sd-reg-box">
-            <div className="sd-reg-head">
-              <Scale size={18} strokeWidth={1.5} color="#b45309" />
-              <h3>{service.regulatoryHeading || 'Applicable Acts & Statutory Standards'}</h3>
-            </div>
-            <ul className="sd-reg-list">
-              {service.regulatoryActs.map((act, i) => (
-                <li key={i}>
-                  <strong>{act.title}</strong>
-                  <span>{act.desc}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {/* Existing Service Pages Directory */}
-        <section>
-          <div className="sd-section-head">
-            <h2 className="sd-section-title">Explore All Existing Service Pages</h2>
-            <a
-              href="/services"
-              onClick={(e) => navigateTo('/services', e)}
-              className="sd-all-services-link"
-            >
-              <span>View all 24 services</span>
-              <ArrowRight size={15} strokeWidth={1.5} />
-            </a>
-          </div>
-          <div className="sd-links-grid">
-            {(showAllServiceLinks ? displayServiceLinks : displayServiceLinks.slice(0, 3)).map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="sd-service-link-row"
-              >
-                <span>{item.label}</span>
-                <ArrowRight size={15} strokeWidth={1.5} color="#6b7487" style={{ flexShrink: 0 }} />
-              </a>
-            ))}
-          </div>
-          {displayServiceLinks.length > 3 && (
-            <div style={{ marginTop: '16px', display: 'flex', justifyContent: 'flex-start' }}>
-              <button
-                type="button"
-                onClick={() => setShowAllServiceLinks((prev) => !prev)}
-                className="sd-btn-secondary"
-                aria-expanded={showAllServiceLinks}
-              >
-                <span>
-                  {showAllServiceLinks
-                    ? 'Show less'
-                    : `Show more (${displayServiceLinks.length - 3} more)`}
-                </span>
-                {showAllServiceLinks ? (
-                  <ChevronUp size={16} strokeWidth={1.5} color="#4b5565" />
-                ) : (
-                  <ChevronDown size={16} strokeWidth={1.5} color="#4b5565" />
-                )}
-              </button>
+      {/* 8. Statutory Acts + Collapsible Directory (3 visible + Show More) */}
+      <section className="sd-band-tint" style={{ borderBottom: 'none' }}>
+        <div className="sd-wrap">
+          {service.regulatoryActs && service.regulatoryActs.length > 0 && (
+            <div className="sd-reg-inline">
+              <h3 className="sd-reg-inline-title">
+                <Scale size={17} strokeWidth={1.5} color="#d97706" />
+                <span>{service.regulatoryHeading || 'Applicable Acts & Statutory Standards'}</span>
+              </h3>
+              <ul className="sd-reg-cols">
+                {service.regulatoryActs.map((act, i) => (
+                  <li key={i}>
+                    <strong>{act.title}</strong>
+                    <span>{act.desc}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
-        </section>
 
-      </main>
+          <div>
+            <div className="sd-section-head" style={{ marginBottom: '16px' }}>
+              <h2 className="sd-section-title" style={{ fontSize: '20px' }}>Explore All Existing Service Pages</h2>
+              <a
+                href="/services"
+                onClick={(e) => navigateTo('/services', e)}
+                className="sd-all-services-link"
+              >
+                <span>View all 24 services</span>
+                <ArrowRight size={15} strokeWidth={1.5} />
+              </a>
+            </div>
+
+            <div className="sd-links-grid">
+              {(showAllServiceLinks ? displayServiceLinks : displayServiceLinks.slice(0, 3)).map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="sd-service-link-row"
+                >
+                  <span>{item.label}</span>
+                  <ArrowRight size={15} strokeWidth={1.5} color="#64748b" style={{ flexShrink: 0 }} />
+                </a>
+              ))}
+            </div>
+
+            {displayServiceLinks.length > 3 && (
+              <div style={{ marginTop: '16px' }}>
+                <button
+                  type="button"
+                  onClick={() => setShowAllServiceLinks((prev) => !prev)}
+                  className="sd-btn-light"
+                  aria-expanded={showAllServiceLinks}
+                >
+                  <span>
+                    {showAllServiceLinks
+                      ? 'Show less'
+                      : `Show more (${displayServiceLinks.length - 3} more)`}
+                  </span>
+                  {showAllServiceLinks ? (
+                    <ChevronUp size={15} strokeWidth={1.5} color="#475569" />
+                  ) : (
+                    <ChevronDown size={15} strokeWidth={1.5} color="#475569" />
+                  )}
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
