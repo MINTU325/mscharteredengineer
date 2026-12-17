@@ -54,7 +54,7 @@ import {
   ChevronUp,
   ChevronDown
 } from 'lucide-react';
-import { getServiceDetails, SERVICES_DETAILS_DATA } from '../data/servicesDetailsData';
+import { getServiceDetails } from '../data/servicesDetailsData';
 
 const ICON_MAP = {
   Zap,
@@ -112,6 +112,29 @@ const ICON_MAP = {
   ChevronDown
 };
 
+const EXISTING_SERVICE_PAGES = [
+  { href: '/registered-valuers', code: 'registered-valuers', label: 'Registered Valuers (IBBI & Sec 34 AB)' },
+  { href: '/chartered-engineer', code: 'chartered-engineer-certification', label: 'Chartered Engineer Certification & DGFT' },
+  { href: '/electrical-services', code: 'electrical-services', label: 'Electrical & Substation Engineering' },
+  { href: '/fabrication-services', code: 'fabrication-services', label: 'Industrial Fabrication & PEB Sheds' },
+  { href: '/solar-structural-analysis', code: 'solar-structural-analysis', label: 'Solar Structural Analysis & MMS' },
+  { href: '/oil-gas-pipeline-stress-analysis', code: 'oil-gas-pipeline-stress-analysis', label: 'Oil & Gas Pipeline Stress Analysis' },
+  { href: '/ceig-approval', code: 'ceig-approval-consultancy', label: 'CEIG Approval & Electrical Inspection' },
+  { href: '/fire-safety-audit', code: 'fire-safety-audit', label: 'Fire Safety Audit & Fire NOC' },
+  { href: '/third-party-inspection', code: 'third-party-audit-inspection', label: 'Third-Party Audit & Inspection (TPI)' },
+  { href: '/autocad-drafting', code: 'autocad-electrical-drafting', label: 'AutoCAD 2D Electrical Drafting' },
+  { href: '/safety-energy-audits', code: 'safety-energy-audits', label: 'Industrial Safety & BEE Energy Audits' },
+  { href: '/plant-capacity-certificate', code: 'plant-capacity-certificate', label: 'Plant Production Capacity Certificate' },
+  { href: '/machinery-valuation', code: 'plant-machinery-valuation', label: 'Plant & Machinery Valuation' },
+  { href: '/property-valuation', code: 'property-land-valuation', label: 'Property & Land Valuation' },
+  { href: '/bank-valuation', code: 'bank-mortgage-valuation', label: 'Bank Loan & Mortgage Valuation' },
+  { href: '/tax-valuation', code: 'statutory-tax-valuation', label: 'Capital Gains Tax & 50C Valuation' },
+  { href: '/ibc-valuation', code: 'ibc-nclt-corporate-valuation', label: 'IBC 2016 & NCLT Asset Valuation' },
+  { href: '/fssai', code: 'fssai-compliance-services', label: 'FSSAI Regulatory Advisory' },
+  { href: '/government-subsidies', code: 'government-subsidies', label: 'MSME Subsidies & Government Grants' },
+  { href: '/business-loans', code: 'business-loans', label: 'Business & Machinery Loans (CGTMSE)' }
+];
+
 const formatIndex = (idx) => String(idx + 1).padStart(2, '0');
 
 export default function ServiceDetailPage({
@@ -121,22 +144,22 @@ export default function ServiceDetailPage({
   onNavigateService
 }) {
   const [copiedLink, setCopiedLink] = useState(false);
-  const [openFaqs, setOpenFaqs] = useState({ 0: true });
+  const [openFaqIdx, setOpenFaqIdx] = useState(null);
+  const [showAllServiceLinks, setShowAllServiceLinks] = useState(false);
 
   const service = getServiceDetails(slug);
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    setOpenFaqIdx(null);
+    setShowAllServiceLinks(false);
     if (service) {
       document.title = `${service.fullTitle || service.heroTitle} | KS Chartered Engineers`;
     }
   }, [slug, service]);
 
   const toggleFaq = (idx) => {
-    setOpenFaqs((prev) => ({
-      ...prev,
-      [idx]: prev[idx] === false
-    }));
+    setOpenFaqIdx((prev) => (prev === idx ? null : idx));
   };
 
   const handleShare = () => {
@@ -197,15 +220,7 @@ export default function ServiceDetailPage({
     );
   }
 
-  const relatedServices = (service.relatedSlugs || [])
-    .map((s) => SERVICES_DETAILS_DATA[s])
-    .filter(Boolean);
-
-  const fallbackRelated = Object.values(SERVICES_DETAILS_DATA)
-    .filter((s) => s.code !== service.code)
-    .slice(0, 4);
-
-  const displayRelated = relatedServices.length > 0 ? relatedServices : fallbackRelated;
+  const displayServiceLinks = EXISTING_SERVICE_PAGES.filter((item) => item.code !== service.code);
   const hasPhotoServices = Array.isArray(service.grid4ACards) && service.grid4ACards.some((c) => Boolean(c.image));
 
   return (
@@ -897,46 +912,53 @@ export default function ServiceDetailPage({
           margin-bottom: 2px;
         }
 
-        /* Related Services */
-        .sd-rel-grid {
+        /* Existing Service Page Links */
+        .sd-links-grid {
           display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 16px;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 12px;
         }
 
-        .sd-rel-card {
+        .sd-service-link-row {
           background: var(--sd-card);
           border: 1px solid var(--sd-hairline);
-          border-radius: 12px;
-          padding: 20px;
+          border-radius: 10px;
+          padding: 12px 16px;
+          min-height: 44px;
           text-decoration: none;
           display: flex;
-          flex-direction: column;
+          align-items: center;
           justify-content: space-between;
-          gap: 16px;
-          transition: border-color 160ms var(--sd-ease), box-shadow 160ms var(--sd-ease);
-        }
-
-        .sd-rel-card:hover {
-          border-color: var(--sd-hairline-strong);
-          box-shadow: 0 4px 12px rgba(17, 24, 39, 0.05);
-        }
-
-        .sd-rel-title {
-          font-size: 15px;
-          font-weight: 500;
+          gap: 12px;
           color: var(--sd-ink);
+          font-size: 14px;
+          font-weight: 500;
           line-height: 1.35;
-          margin: 0;
+          transition: border-color 160ms var(--sd-ease), background-color 160ms var(--sd-ease);
         }
 
-        .sd-rel-link {
-          font-size: 13px;
-          font-weight: 500;
-          color: var(--sd-accent);
+        .sd-service-link-row:hover {
+          border-color: var(--sd-hairline-strong);
+          background: var(--sd-raised);
+        }
+
+        .sd-service-link-row:focus-visible {
+          outline: 2px solid var(--sd-ink);
+          outline-offset: 2px;
+        }
+
+        .sd-all-services-link {
           display: inline-flex;
           align-items: center;
           gap: 6px;
+          font-size: 14px;
+          font-weight: 500;
+          color: var(--sd-accent);
+          text-decoration: none;
+        }
+
+        .sd-all-services-link:hover {
+          text-decoration: underline;
         }
 
         @media (max-width: 960px) {
@@ -947,11 +969,11 @@ export default function ServiceDetailPage({
           }
           .sd-matrix-4,
           .sd-aux-grid,
-          .sd-industry-grid,
-          .sd-rel-grid {
+          .sd-industry-grid {
             grid-template-columns: repeat(2, 1fr);
           }
-          .sd-matrix-3 {
+          .sd-matrix-3,
+          .sd-links-grid {
             grid-template-columns: repeat(2, 1fr);
           }
         }
@@ -979,7 +1001,7 @@ export default function ServiceDetailPage({
           .sd-deliverables,
           .sd-industry-grid,
           .sd-reg-list,
-          .sd-rel-grid {
+          .sd-links-grid {
             grid-template-columns: 1fr;
           }
           .sd-cta-box {
@@ -1289,7 +1311,7 @@ export default function ServiceDetailPage({
             </div>
             <div className="sd-faq-list">
               {service.faqs.map((faq, idx) => {
-                const isOpen = openFaqs[idx] !== false;
+                const isOpen = openFaqIdx === idx;
                 return (
                   <div key={idx} className="sd-faq-item">
                     <button
@@ -1360,32 +1382,52 @@ export default function ServiceDetailPage({
           </section>
         )}
 
-        {/* Related Services */}
+        {/* Existing Service Pages Directory */}
         <section>
           <div className="sd-section-head">
-            <h2 className="sd-section-title">Related Engineering Services</h2>
+            <h2 className="sd-section-title">Explore All Existing Service Pages</h2>
+            <a
+              href="/services"
+              onClick={(e) => navigateTo('/services', e)}
+              className="sd-all-services-link"
+            >
+              <span>View all 24 services</span>
+              <ArrowRight size={15} strokeWidth={1.5} />
+            </a>
           </div>
-          <div className="sd-rel-grid">
-            {displayRelated.map((rel) => (
+          <div className="sd-links-grid">
+            {(showAllServiceLinks ? displayServiceLinks : displayServiceLinks.slice(0, 3)).map((item) => (
               <a
-                key={rel.code}
-                href={`/services/${rel.code}`}
-                onClick={(e) => navigateTo(`/services/${rel.code}`, e)}
-                className="sd-rel-card"
+                key={item.href}
+                href={item.href}
+                className="sd-service-link-row"
               >
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                  <div className="sd-icon-box">
-                    <ShieldCheck size={18} strokeWidth={1.5} color="#4b5565" />
-                  </div>
-                  <h3 className="sd-rel-title">{rel.heroTitle || rel.title}</h3>
-                </div>
-                <span className="sd-rel-link">
-                  <span>Explore service</span>
-                  <ArrowRight size={14} strokeWidth={1.5} />
-                </span>
+                <span>{item.label}</span>
+                <ArrowRight size={15} strokeWidth={1.5} color="#6b7487" style={{ flexShrink: 0 }} />
               </a>
             ))}
           </div>
+          {displayServiceLinks.length > 3 && (
+            <div style={{ marginTop: '16px', display: 'flex', justifyContent: 'flex-start' }}>
+              <button
+                type="button"
+                onClick={() => setShowAllServiceLinks((prev) => !prev)}
+                className="sd-btn-secondary"
+                aria-expanded={showAllServiceLinks}
+              >
+                <span>
+                  {showAllServiceLinks
+                    ? 'Show less'
+                    : `Show more (${displayServiceLinks.length - 3} more)`}
+                </span>
+                {showAllServiceLinks ? (
+                  <ChevronUp size={16} strokeWidth={1.5} color="#4b5565" />
+                ) : (
+                  <ChevronDown size={16} strokeWidth={1.5} color="#4b5565" />
+                )}
+              </button>
+            </div>
+          )}
         </section>
 
       </main>

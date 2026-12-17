@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { 
-  HelpCircle, Search, ChevronDown, ChevronUp, ShieldCheck, 
-  Phone, MessageSquare, ArrowLeft, CheckCircle2, Award, 
+import {
+  HelpCircle, Search, ChevronDown, ChevronUp, ShieldCheck,
+  Phone, MessageSquare, ArrowLeft, CheckCircle2, Award,
   FileCheck2, Building2, Sun, Scale, ExternalLink
 } from 'lucide-react';
 
@@ -198,22 +198,14 @@ Our dedicated **[FSSAI Compliance Services](/fssai)** team handles new applicati
 export default function FAQPage({ onOpenQuote, onNavigateHome }) {
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [openIds, setOpenIds] = useState(() => new Set(['ce-01', 'ce-02']));
+  const [openIds, setOpenIds] = useState(() => new Set());
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, []);
 
   const toggleAccordion = (id) => {
-    setOpenIds(prev => {
-      const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
-      return next;
-    });
+    setOpenIds(prev => (prev.has(id) ? new Set() : new Set([id])));
   };
 
   const expandAll = () => {
@@ -228,8 +220,8 @@ export default function FAQPage({ onOpenQuote, onNavigateHome }) {
     return FAQ_ITEMS.filter(item => {
       const matchesCategory = activeCategory === 'all' || item.category === activeCategory;
       const q = searchQuery.toLowerCase().trim();
-      const matchesSearch = !q || 
-        item.question.toLowerCase().includes(q) || 
+      const matchesSearch = !q ||
+        item.question.toLowerCase().includes(q) ||
         item.answer.toLowerCase().includes(q);
       return matchesCategory && matchesSearch;
     });
