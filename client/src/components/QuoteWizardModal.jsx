@@ -31,7 +31,8 @@ export const ALL_STATUTORY_SERVICES = (servicesData && servicesData.length > 0)
       'Power Quality Analysis, Harmonics & APFC Optimization',
       'Plant Production Capacity Certification',
       'PM Surya Ghar & Solar Rooftop Net-Metering Consultancy',
-      'Oil & Gas Pipeline Stress Analysis'
+      'Oil & Gas Pipeline Stress Analysis',
+      'PESO License Consultancy (Petroleum, Explosives, Gas & SMPV)'
     ];
 
 export const ELECTRICAL_SERVICE_SUB_OPTIONS = [

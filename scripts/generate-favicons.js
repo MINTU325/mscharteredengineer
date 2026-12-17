@@ -89,14 +89,14 @@ function makeICO(pngBuffers) {
 }
 
 // Letter rendering bitmaps (5x7 standard font for high crispness at small sizes, scaled proportionally)
-// M:
-const M_BITMAP = [
+// K:
+const K_BITMAP = [
   [1, 0, 0, 0, 1],
-  [1, 1, 0, 1, 1],
-  [1, 0, 1, 0, 1],
-  [1, 0, 0, 0, 1],
-  [1, 0, 0, 0, 1],
-  [1, 0, 0, 0, 1],
+  [1, 0, 0, 1, 0],
+  [1, 0, 1, 0, 0],
+  [1, 1, 0, 0, 0],
+  [1, 0, 1, 0, 0],
+  [1, 0, 0, 1, 0],
   [1, 0, 0, 0, 1],
 ];
 // S:
@@ -145,20 +145,20 @@ function drawFaviconPixel(x, y, size) {
   // Main dark navy core
   const isDarkCore = dist < maxR * 0.72;
 
-  // Draw "MS" in the center
+  // Draw "KS" in the center
   // Center region: size 48 -> text box roughly 24x14
   const scale = (size * 0.42) / 7;
-  const mStartX = cx - scale * 5.6;
+  const kStartX = cx - scale * 5.6;
   const sStartX = cx + scale * 0.6;
   const textStartY = cy - (scale * 7) / 2;
 
-  // Check M
-  const mxRel = (x - mStartX) / scale;
-  const myRel = (y - textStartY) / scale;
-  if (mxRel >= 0 && mxRel < 5 && myRel >= 0 && myRel < 7) {
-    const col = Math.floor(mxRel);
-    const row = Math.floor(myRel);
-    if (M_BITMAP[row] && M_BITMAP[row][col]) {
+  // Check K
+  const kxRel = (x - kStartX) / scale;
+  const kyRel = (y - textStartY) / scale;
+  if (kxRel >= 0 && kxRel < 5 && kyRel >= 0 && kyRel < 7) {
+    const col = Math.floor(kxRel);
+    const row = Math.floor(kyRel);
+    if (K_BITMAP[row] && K_BITMAP[row][col]) {
       return [255, 255, 255, 255]; // Crisp white text
     }
   }

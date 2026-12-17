@@ -65,7 +65,7 @@ export default function ServicesTeaser({ onOpenQuote }) {
             marginBottom: '12px'
           }}>
             <ShieldCheck size={14} />
-            <span>23 Statutory &amp; Commercial Practice Areas</span>
+            <span>24 Statutory &amp; Commercial Practice Areas</span>
           </div>
 
           <h2 style={{

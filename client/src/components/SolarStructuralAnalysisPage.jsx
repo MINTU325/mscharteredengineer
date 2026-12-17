@@ -982,7 +982,7 @@ export default function SolarStructuralAnalysisPage({ onNavigateHome, onOpenQuot
             
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
               <img
-                src="/mukesh-singh-founder.webp"
+                src="/ks-founder.webp"
                 alt="Er. KS - IIT Roorkee"
                 style={{
                   width: '64px',

@@ -1,6 +1,6 @@
-# MS Chartered Engineers, Valuers & Technical Consultancy Services
+# KS Chartered Engineers, Valuers & Technical Consultancy Services
 
-A modern, high-performance **MERN Stack** (MongoDB/Express/React/Node.js) web application for **MS Chartered Engineers, Valuers & Technical Consultancy Services**, headed by **Mukesh Singh, CEng (India) MIE, B.Tech (Mechanical) IIT Roorkee**.
+A modern, high-performance **MERN Stack** (MongoDB/Express/React/Node.js) web application for **KS Chartered Engineers, Valuers & Technical Consultancy Services**, headed by **Er. KS, CEng (India) MIE, B.Tech (Mechanical) IIT Roorkee**.
 
 ---
 

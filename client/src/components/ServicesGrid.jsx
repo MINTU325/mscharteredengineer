@@ -30,6 +30,7 @@ import {
   Factory,
   Sun,
   Activity,
+  Flame,
 } from 'lucide-react';
 
 export const servicesData = [
@@ -652,10 +653,41 @@ export const servicesData = [
     highlight:
       'Comprehensive CAESAR II stress reports certified by IIT Roorkee alumni Chartered Engineers conforming strictly to ASME B31 series, PESO & PNGRB safety norms.',
   },
+  {
+    id: '24',
+    code: 'peso-license-consultancy',
+    title: 'PESO License Consultancy (Petroleum, Explosives, Gas & SMPV)',
+    category: 'Regulatory & Compliance',
+    icon: Flame,
+    badgeColor: '#f97316',
+    turnaround: '7–21 Working Days',
+    acceptedBy: 'PESO (Nagpur HQ & Circle Offices), District Magistrates & Oil/Gas Majors',
+    description:
+      'End-to-end PESO statutory licensing, AutoCAD safety layout drawings, and regulatory liaison for Petroleum (Class A/B/C), Explosives, Gas Cylinders, and SMPV Pressure Vessels across India — covering fresh approvals, renewals, amendments, transfers, and constitution changes.',
+    deliverables: [
+      'Petroleum License Consultancy under Petroleum Act 1934 & Petroleum Rules 2002 (Form 15, Form 16, Consumer Pumps & Tanker Approvals)',
+      'Explosive License Consultancy under Explosives Rules 2008 (Form LE-1 to LE-7 for Manufacturing, Magazine Storage, Use, Sale & Transport)',
+      'Gas Cylinder License Consultancy under Gas Cylinders Rules 2016 (Form A Filling, Form B Storage, Cascades & ISO Containers)',
+      'SMPV (Unfired) Rules 2016 Licensing for LPG/CNG/LNG/Hydrogen Bullets & Cryogenic Vessels (Form AS-1, AS-2 & AS-3)',
+      'Fresh Prior Approval, Final License Grant, Periodic Renewals & Capacity/Layout Alterations',
+      'License Transfer, Name Change & Change in Firm/Company Constitution Approvals',
+      'PESO-Compliant AutoCAD Site Plans, Safety Distance Diagrams & Risk Engineering Documentation',
+      'Direct PESO Circle Office Liaison, Inspection Readiness & Third-Party Pressure Vessel Testing Coordination',
+    ],
+    documents: [
+      'Company Incorporation / Partnership Deed, GST, PAN & Authorized Signatory KYC',
+      'Land Ownership / Registered Lease Agreement & Site Layout Plans (AutoCAD DWG)',
+      'Equipment Specifications, Tank / Vessel Design Drawings & Hydrotest Certificates',
+      'Previous License Copy, Existing NOCs & District Magistrate / Fire Clearance (for Renewal/Transfer)',
+    ],
+    highlight:
+      'Complete statutory lifecycle coverage across Petroleum, Explosives, Gas Cylinders & SMPV rules with IIT Roorkee AutoCAD & ASME piping stress engineering support.',
+  },
 ];
 
 // Quick search suggestion chips
 const QUICK_SUGGESTIONS = [
+  { label: 'PESO License', query: 'PESO' },
   { label: 'Oil & Gas Pipeline', query: 'Pipeline' },
   { label: 'CEIG Approval', query: 'CEIG' },
   { label: 'Electrical Contractor License', query: 'Contractor License' },
@@ -705,7 +737,8 @@ const CATEGORY_BADGES = {
   'power-quality-analysis': 'TESTING & INSPECTION',
   'plant-capacity-certificate': 'CERTIFICATION',
   'solar-consultancy-net-metering': 'SOLAR & RENEWABLE',
-  'oil-gas-pipeline-stress-analysis': 'PIPING & STRESS ANALYSIS'
+  'oil-gas-pipeline-stress-analysis': 'PIPING & STRESS ANALYSIS',
+  'peso-license-consultancy': 'LICENSING & COMPLIANCE'
 };
 
 export default function ServicesGrid({ onOpenQuote, onNavigateService }) {
@@ -813,7 +846,7 @@ export default function ServicesGrid({ onOpenQuote, onNavigateService }) {
             marginBottom: '12px'
           }}>
             <ShieldCheck size={14} />
-            <span>15 STATUTORY &amp; VALUATION VERTICALS</span>
+            <span>24 STATUTORY &amp; VALUATION VERTICALS</span>
           </div>
           <h2 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', fontWeight: 600, color: '#0f172a', margin: '0 0 10px 0', letterSpacing: '-0.02em' }}>
             Services <span style={{ color: '#0284c7' }}>We Offer</span>
@@ -843,10 +876,12 @@ export default function ServicesGrid({ onOpenQuote, onNavigateService }) {
             >
               <Search size={18} color="#38bdf8" style={{ flexShrink: 0, marginRight: '10px' }} />
               <input
+                id="services-search-input"
+                name="servicesSearch"
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search 23 services (e.g. Pipeline Stress, Solar MMS, AutoCAD, Property, Bank Loan, Capital Gains 50C, DGFT, Machinery)..."
+                placeholder="Search 24 services (e.g. PESO License, Pipeline Stress, Solar MMS, AutoCAD, Property, Bank Loan, DGFT, Machinery)..."
                 style={{
                   width: '100%',
                   background: 'transparent',

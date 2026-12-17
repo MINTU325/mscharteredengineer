@@ -29,7 +29,8 @@ import {
   Coins,
   Wrench,
   Sun,
-  Activity
+  Activity,
+  Flame
 } from 'lucide-react';
 import LinkedinIcon from './LinkedinIcon';
 import LanguageToggle from './LanguageToggle';
@@ -350,9 +351,20 @@ export default function Navbar({ onOpenQuote, onToggleAdmin, isAdminOpen }) {
                     </div>
                   </a>
 
+                  {/* 6. PESO License Consultancy */}
+                  <a href="/services/peso-license-consultancy" onClick={handleDropdownItemClick} className="nav-dropdown-item">
+                    <Flame size={16} color="#f97316" className="dropdown-item-icon" />
+                    <div>
+                      <div className="dropdown-item-title" style={{ color: '#f97316', fontWeight: 600 }}>
+                        <span>PESO License Consultancy</span>
+                      </div>
+                      <div className="dropdown-item-desc">Petroleum, Explosives, Gas Cylinders &amp; SMPV Rules</div>
+                    </div>
+                  </a>
+
                   <div className="dropdown-divider" />
                   <a href="/services" onClick={handleDropdownItemClick} className="nav-dropdown-footer-link">
-                    <span>Explore All 23 Engineering Services</span>
+                    <span>Explore All 24 Engineering Services</span>
                     <ArrowRight size={13} />
                   </a>
                 </div>
@@ -551,9 +563,14 @@ export default function Navbar({ onOpenQuote, onToggleAdmin, isAdminOpen }) {
             <span>Oil &amp; Gas Pipeline Stress Analysis</span>
             <span style={{ background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', fontSize: '0.62rem', padding: '1px 6px', borderRadius: '4px', fontWeight: 700, marginLeft: 'auto' }}>NEW</span>
           </a>
+          <a href="/services/peso-license-consultancy" onClick={() => setMobileMenuOpen(false)} className="mobile-drawer-link" style={{ color: '#f97316', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Flame size={16} color="#f97316" />
+            <span>PESO License Consultancy</span>
+            <span style={{ background: 'rgba(249, 115, 22, 0.15)', color: '#fb923c', fontSize: '0.62rem', padding: '1px 6px', borderRadius: '4px', fontWeight: 700, marginLeft: 'auto' }}>NEW</span>
+          </a>
           <a href="/services" onClick={() => setMobileMenuOpen(false)} className="mobile-drawer-link" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <ArrowRight size={15} color="#94a3b8" />
-            <span>All 23 Practice Areas</span>
+            <span>All 24 Practice Areas</span>
           </a>
 
           <div style={{ padding: '12px 14px 4px', fontSize: '0.72rem', fontWeight: 700, color: '#06b6d4', textTransform: 'uppercase', letterSpacing: '0.06em' }}>

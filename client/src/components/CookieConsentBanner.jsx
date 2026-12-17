@@ -92,27 +92,27 @@ export default function CookieConsentBanner({ onNavigate }) {
         aria-label="Privacy & Cookie Preferences"
         style={{
           position: 'fixed',
-          bottom: '18px',
-          left: '18px',
+          bottom: '12px',
+          left: '12px',
           zIndex: 9998,
-          background: 'rgba(11, 19, 43, 0.90)',
+          background: 'rgba(17, 24, 39, 0.88)',
           color: '#e2e8f0',
-          border: '1px solid rgba(245, 158, 11, 0.35)',
-          borderRadius: '50px',
-          padding: '7px 12px',
-          fontSize: '0.74rem',
-          fontWeight: 600,
+          border: '1px solid rgba(255, 255, 255, 0.12)',
+          borderRadius: '8px',
+          padding: '6px 10px',
+          fontSize: '0.72rem',
+          fontWeight: 500,
           cursor: 'pointer',
-          display: 'flex',
+          display: 'inline-flex',
           alignItems: 'center',
           gap: '6px',
-          boxShadow: '0 4px 14px rgba(0,0,0,0.3)',
+          boxShadow: '0 4px 12px rgba(0, 0, 0, 0.18)',
           backdropFilter: 'blur(8px)',
-          transition: 'all 0.2s ease'
+          transition: 'background-color 160ms ease, border-color 160ms ease'
         }}
       >
-        <Cookie size={13} style={{ color: '#f59e0b' }} />
-        <span>Cookie Preferences</span>
+        <Cookie size={13} strokeWidth={1.5} style={{ color: '#f59e0b' }} />
+        <span>Privacy</span>
       </button>
     );
   }

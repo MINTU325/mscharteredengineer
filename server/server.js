@@ -199,6 +199,13 @@ const ROUTE_META = {
     canonical: 'https://www.mscharteredengineer.com/third-party-inspection',
     ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
   },
+  '/services/peso-license-consultancy': {
+    title: 'PESO License Consultancy (Petroleum, Explosives, Gas & SMPV) | KS Chartered Engineers',
+    description: 'End-to-end PESO statutory licensing for Petroleum Rules 2002 (Form 15/16), Explosives Rules 2008 (LE-1 to LE-7), Gas Cylinders Rules 2016 (Form A/B) & SMPV Rules 2016 (AS-1/2/3). Fresh, Renewal, Amendment, Transfer & AutoCAD Layouts.',
+    keywords: 'PESO License Consultant, PESO Approval India, Petroleum License Form 15 16, SMPV License AS-1 AS-2 AS-3, Explosive License LE-1 LE-2 LE-3, Gas Cylinder Rules Form A Form B, PESO Jaipur Rajasthan',
+    canonical: 'https://www.mscharteredengineer.com/services/peso-license-consultancy',
+    ogImage: 'https://www.mscharteredengineer.com/og-image-ks.png?v=2'
+  },
   '/electrical-services': {
     title: 'High Voltage Testing, Transformer Services & Substation Engineering | KS Chartered Engineers',
     description: 'Turnkey 11kV to 132kV Substation Erection, High Voltage Breaker Testing, Power Transformer Overhauling, High-Vacuum Oil Filtration, Cable Jointing and CEA Safety Audits.',
@@ -257,7 +264,7 @@ const ROUTE_META = {
     title: 'Core Team & Leadership — IIT Roorkee | KS Chartered Engineers',
     description: 'Led by Er. KS (B.Tech Mechanical Engineering, IIT Roorkee; CEng India MIE). 15+ years delivering statutory valuations and certifications across India.',
     canonical: 'https://www.mscharteredengineer.com/founder',
-    ogImage: 'https://www.mscharteredengineer.com/mukesh-singh-founder.webp'
+    ogImage: 'https://www.mscharteredengineer.com/ks-founder.webp'
   },
   '/contact': {
     title: 'Contact Us — Jaipur Head Office & Pan-India Desk | KS Chartered Engineers',
@@ -548,6 +555,10 @@ if (fs.existsSync(clientDist)) {
       '/iron-fabrication': '/fabrication-services',
       '/substation-services': '/electrical-services',
       '/pipeline-stress-analysis': '/oil-gas-pipeline-stress-analysis',
+      '/peso-license-consultancy': '/services/peso-license-consultancy',
+      '/peso-license': '/services/peso-license-consultancy',
+      '/peso-license-consultant': '/services/peso-license-consultancy',
+      '/services-peso-license-consultant': '/services/peso-license-consultancy',
       '/inspection-services': '/third-party-inspection',
       '/tech': '/tech-products',
       '/software-products': '/tech-products',

@@ -468,7 +468,7 @@ export default function CityLandingPage({ cityData, onOpenQuote, onNavigateHome,
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
             <img
-              src="/mukesh-singh-founder.webp"
+              src="/ks-founder.webp"
               alt="Er. KS - IIT Roorkee Alumni"
               style={{
                 width: '62px',

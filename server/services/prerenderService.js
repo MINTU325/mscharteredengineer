@@ -163,6 +163,43 @@ class PrerenderService {
       `;
     }
 
+    if (cleanPath === '/services/peso-license-consultancy' || cleanPath === '/peso-license-consultancy' || cleanPath === '/peso-license' || cleanPath === '/peso-license-consultant') {
+      return `
+        <main class="prerendered-content" style="padding: 40px 20px; max-width: 1200px; margin: 0 auto; font-family: system-ui, -apple-system, sans-serif; color: #1e293b;">
+          <header style="margin-bottom: 30px;">
+            <p style="font-size: 0.85rem; color: #ea580c; font-weight: 700; text-transform: uppercase;">KS Chartered Engineers · PESO Statutory Licensing &amp; Engineering Drawings</p>
+            <h1 style="font-size: 2.2rem; font-weight: 800; color: #0f172a; margin-top: 8px;">PESO License Consultancy (Petroleum, Explosives, Gas Cylinders &amp; SMPV)</h1>
+            <p style="font-size: 1.1rem; line-height: 1.6; color: #475569;">${desc}</p>
+          </header>
+          <section style="margin-bottom: 35px;">
+            <h2 style="font-size: 1.5rem; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px;">PESO Statutory Frameworks &amp; License Forms</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 18px;">
+              <article style="border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px;">
+                <h3 style="font-size: 1.1rem; color: #0f172a;">1. Petroleum License (Petroleum Rules 2002)</h3>
+                <p style="font-size: 0.92rem; color: #475569;">Storage, handling &amp; transport of Class A, B &amp; C petroleum products (Form 15, Form 16, consumer pumps &amp; bulk tanker Form XI/XIV).</p>
+              </article>
+              <article style="border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px;">
+                <h3 style="font-size: 1.1rem; color: #0f172a;">2. Explosives License (Explosives Rules 2008)</h3>
+                <p style="font-size: 0.92rem; color: #475569;">Manufacturing, magazine storage, possession/use, sale &amp; transport clearances covering Form LE-1 through Form LE-7.</p>
+              </article>
+              <article style="border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px;">
+                <h3 style="font-size: 1.1rem; color: #0f172a;">3. Gas Cylinder License (Gas Cylinders Rules 2016)</h3>
+                <p style="font-size: 0.92rem; color: #475569;">Compressed gas cylinder filling (Form A), storage godowns (Form B), cascades, ISO containers &amp; import/export approvals.</p>
+              </article>
+              <article style="border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px;">
+                <h3 style="font-size: 1.1rem; color: #0f172a;">4. SMPV License (SMPV Unfired Rules 2016)</h3>
+                <p style="font-size: 0.92rem; color: #475569;">Static &amp; mobile pressure vessels for LPG, CNG, LNG, Hydrogen &amp; cryogenic gases (Form AS-1, AS-2 &amp; AS-3).</p>
+              </article>
+            </div>
+          </section>
+          <section style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 22px;">
+            <h2 style="font-size: 1.25rem; color: #0f172a; margin-top: 0;">Fresh Licenses, Renewals, Amendments, Transfers &amp; AutoCAD Drawings</h2>
+            <p style="font-size: 0.95rem; color: #475569; line-height: 1.6;">Complete lifecycle support including Prior Approval, AutoCAD safety distance layout drawings, license renewals, capacity alterations, transfers, change in constitution, Third-Party Inspection (TPI), and PESO Circle Office liaison across India. Contact: +91 91586 58885 | Lead Engineer: Er. KS (IIT Roorkee).</p>
+          </section>
+        </main>
+      `;
+    }
+
     if (cleanPath === '/dpdp-compliance' || cleanPath === '/privacy-policy' || cleanPath === '/cookie-policy' || cleanPath === '/data-privacy-rights' || cleanPath === '/privacy-grievance' || cleanPath === '/terms-and-conditions') {
       return `
         <main class="prerendered-content" style="padding: 40px 20px; max-width: 1000px; margin: 0 auto; font-family: system-ui, -apple-system, sans-serif; color: #1e293b;">

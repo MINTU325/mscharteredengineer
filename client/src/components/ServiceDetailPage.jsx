@@ -29,6 +29,7 @@ import {
   Volume2,
   Lock,
   CheckCircle,
+  Check,
   Calendar,
   Building,
   Building2,
@@ -85,6 +86,7 @@ const ICON_MAP = {
   Volume2,
   Lock,
   CheckCircle,
+  Check,
   Calendar,
   Building,
   Building2,
@@ -110,6 +112,8 @@ const ICON_MAP = {
   ChevronDown
 };
 
+const formatIndex = (idx) => String(idx + 1).padStart(2, '0');
+
 export default function ServiceDetailPage({
   slug,
   onOpenQuote,
@@ -117,7 +121,7 @@ export default function ServiceDetailPage({
   onNavigateService
 }) {
   const [copiedLink, setCopiedLink] = useState(false);
-  const [openFaqs, setOpenFaqs] = useState({});
+  const [openFaqs, setOpenFaqs] = useState({ 0: true });
 
   const service = getServiceDetails(slug);
 
@@ -129,9 +133,9 @@ export default function ServiceDetailPage({
   }, [slug, service]);
 
   const toggleFaq = (idx) => {
-    setOpenFaqs(prev => ({
+    setOpenFaqs((prev) => ({
       ...prev,
-      [idx]: !prev[idx]
+      [idx]: prev[idx] === false
     }));
   };
 
@@ -157,35 +161,33 @@ export default function ServiceDetailPage({
     window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
   };
 
-  const renderIcon = (name, size = 24, color = '#f5b81b') => {
-    if (!name) return <CheckCircle size={size} color={color} />;
-    const Component = ICON_MAP[name] || Award;
-    return <Component size={size} color={color} />;
+  const renderIcon = (name, size = 18, color = '#4b5565') => {
+    const Component = ICON_MAP[name] || FileCheck2;
+    return <Component size={size} strokeWidth={1.5} color={color} />;
   };
 
   if (!service) {
     return (
-      <div style={{ minHeight: '70vh', background: '#07080d', color: '#f1f5f9', padding: '100px 20px', textAlign: 'center' }}>
-        <div style={{ maxWidth: '600px', margin: '0 auto' }}>
-          <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'rgba(239, 68, 68, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px', color: '#ef4444' }}>
-            <FileText size={32} />
+      <div style={{ minHeight: '70vh', background: '#f5f7fa', color: '#111827', padding: '96px 24px', textAlign: 'center' }}>
+        <div style={{ maxWidth: '520px', margin: '0 auto', background: '#ffffff', border: '1px solid rgba(17, 24, 39, 0.08)', borderRadius: '16px', padding: '32px' }}>
+          <div style={{ width: '40px', height: '40px', borderRadius: '8px', background: '#eceff4', border: '1px solid rgba(17, 24, 39, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
+            <FileText size={18} strokeWidth={1.5} color="#4b5565" />
           </div>
-          <h1 style={{ fontSize: '1.8rem', fontWeight: 800, marginBottom: '12px' }}>Service Not Found</h1>
-          <p style={{ color: '#94a3b8', marginBottom: '28px', lineHeight: 1.6 }}>
-            The requested service documentation could not be found or may have been updated.
+          <h1 style={{ fontSize: '24px', fontWeight: 500, marginBottom: '8px', letterSpacing: '-0.015em' }}>Service Not Found</h1>
+          <p style={{ color: '#4b5565', fontSize: '14px', marginBottom: '24px', lineHeight: 1.6 }}>
+            The requested engineering service page could not be located.
           </p>
-          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
+          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <button
               onClick={(e) => navigateTo('/services', e)}
-              className="btn btn-primary"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 20px', borderRadius: '8px' }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 16px', borderRadius: '8px', background: '#111827', color: '#ffffff', border: 'none', fontSize: '14px', fontWeight: 500, cursor: 'pointer' }}
             >
-              <ArrowLeft size={16} /> View All Services
+              <ArrowLeft size={16} strokeWidth={1.5} />
+              <span>View All Services</span>
             </button>
             <button
               onClick={onNavigateHome}
-              className="btn btn-secondary"
-              style={{ padding: '10px 20px', borderRadius: '8px' }}
+              style={{ padding: '10px 16px', borderRadius: '8px', background: '#eceff4', color: '#111827', border: '1px solid rgba(17, 24, 39, 0.08)', fontSize: '14px', fontWeight: 500, cursor: 'pointer' }}
             >
               Back to Home
             </button>
@@ -195,682 +197,1198 @@ export default function ServiceDetailPage({
     );
   }
 
-  // Get related services
   const relatedServices = (service.relatedSlugs || [])
-    .map(s => SERVICES_DETAILS_DATA[s])
+    .map((s) => SERVICES_DETAILS_DATA[s])
     .filter(Boolean);
 
   const fallbackRelated = Object.values(SERVICES_DETAILS_DATA)
-    .filter(s => s.code !== service.code)
+    .filter((s) => s.code !== service.code)
     .slice(0, 4);
 
   const displayRelated = relatedServices.length > 0 ? relatedServices : fallbackRelated;
+  const hasPhotoServices = Array.isArray(service.grid4ACards) && service.grid4ACards.some((c) => Boolean(c.image));
 
   return (
-    <div className="ske-service-detail-page" style={{ background: '#edf2f7', color: '#0f172a', minHeight: '100vh', fontFamily: "'Inter', sans-serif" }}>
-      
-      {/* Scoped CSS Styles matching Shree Kalyan Layout & responsive grid */}
+    <div className="sd-page">
       <style>{`
-        .ske-top-breadcrumb {
-          background: #ffffff;
-          border-bottom: 1px solid #e2e8f0;
-          padding: 12px 20px;
-          font-size: 13px;
-          color: #94a3b8;
+        .sd-page {
+          --sd-bg: #f5f7fa;
+          --sd-card: #ffffff;
+          --sd-raised: #eceff4;
+          --sd-ink: #111827;
+          --sd-secondary: #4b5565;
+          --sd-muted: #6b7487;
+          --sd-accent: #b45309;
+          --sd-accent-soft: rgba(180, 83, 9, 0.08);
+          --sd-hairline: rgba(17, 24, 39, 0.08);
+          --sd-hairline-strong: rgba(17, 24, 39, 0.16);
+          --sd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+          background: var(--sd-bg);
+          color: var(--sd-ink);
+          min-height: 100vh;
+          font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+          font-feature-settings: "cv02", "cv03", "cv04", "cv11";
         }
-        .ske-service-hero {
-          background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-          border-bottom: 1px solid #e2e8f0;
-          padding: 48px 20px 42px;
-        }
-        .ske-category-tag {
-          display: inline-block;
-          font-size: 12px;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.08em;
-          color: #f5b81b;
-          background: rgba(245, 184, 27, 0.12);
-          border: 1px solid rgba(245, 184, 27, 0.3);
-          padding: 4px 12px;
-          border-radius: 999px;
-          margin-bottom: 14px;
-        }
-        .ske-hero-title {
-          font-size: clamp(2rem, 4.5vw, 2.9rem);
-          font-weight: 800;
-          color: #0f172a;
-          margin-bottom: 14px;
-          line-height: 1.22;
-        }
-        .ske-hero-subtitle {
-          font-size: 1.05rem;
-          line-height: 1.65;
-          color: #475569;
-          max-width: 880px;
-          margin: 0;
-        }
-        .ske-content-container {
-          max-width: 1040px;
+
+        .sd-wrap {
+          max-width: 1120px;
           margin: 0 auto;
-          padding: 45px 20px 70px;
+          padding-left: 24px;
+          padding-right: 24px;
         }
-        .ske-main-h1 {
-          font-size: clamp(1.6rem, 3.2vw, 2.2rem);
-          font-weight: 800;
-          color: #0f172a;
-          margin-bottom: 20px;
-          text-align: left;
-          border-bottom: 3px solid #d97706;
-          padding-bottom: 14px;
-          line-height: 1.3;
+
+        .sd-mono {
+          font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-variant-numeric: tabular-nums;
         }
-        .ske-lead-p {
-          font-size: 1.05rem;
-          line-height: 1.8;
-          color: #334155;
-          margin-bottom: 36px;
+
+        .sd-topbar {
+          background: var(--sd-card);
+          border-bottom: 1px solid var(--sd-hairline);
+          padding: 12px 0;
         }
-        .ske-section-h2 {
-          font-size: 1.45rem;
-          font-weight: 700;
-          color: #0f172a;
-          margin-top: 45px;
-          margin-bottom: 20px;
-          text-align: left;
-          border-left: 5px solid #d97706;
-          padding-left: 16px;
-          line-height: 1.35;
-        }
-        .ske-body-p {
-          font-size: 0.98rem;
-          line-height: 1.8;
-          color: #334155;
-          margin-bottom: 22px;
-        }
-        .ske-grid-3 {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 18px;
-          margin: 24px 0 35px;
-        }
-        .ske-grid-4 {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 16px;
-          margin: 24px 0 35px;
-        }
-        .ske-card {
-          background: #ffffff;
-          padding: 22px 18px;
-          border-radius: 12px;
-          text-align: center;
-          border: 1px solid #e2e8f0;
-          box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-          transition: all 0.25s ease;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justifyContent: center;
-        }
-        .ske-card:hover {
-          transform: translateY(-4px);
-          border-color: #f5b81b;
-          box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-        }
-        .ske-card-icon {
-          margin-bottom: 12px;
+
+        .sd-topbar-inner {
           display: flex;
           align-items: center;
-          justifyContent: center;
-          width: 48px;
-          height: 48px;
-          border-radius: 50%;
-          background: rgba(2, 132, 199, 0.08);
-        }
-        .ske-card h6 {
-          font-size: 0.94rem;
-          font-weight: 700;
-          color: #0f172a;
-          margin: 0 0 6px;
-          line-height: 1.35;
-        }
-        .ske-card p {
-          font-size: 0.82rem;
-          color: #64748b;
-          margin: 0;
-          line-height: 1.48;
-          text-align: center;
-        }
-        .ske-deliverable-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 12px 28px;
-          background: #ffffff;
-          padding: 28px 32px;
-          border-radius: 14px;
-          margin: 24px 0 35px;
-          border: 1px solid #e2e8f0;
-          box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-          list-style: none;
-        }
-        .ske-deliverable-grid li {
-          position: relative;
-          padding-left: 28px;
-          font-size: 0.94rem;
-          color: #334155;
-          line-height: 1.5;
-        }
-        .ske-deliverable-grid li::before {
-          content: "✓";
-          color: #059669;
-          font-weight: 800;
-          font-size: 1.1rem;
-          position: absolute;
-          left: 0;
-          top: -1px;
-        }
-        .ske-stats-grid {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 16px;
-          margin: 24px 0 35px;
-        }
-        .ske-stat-card {
-          background: #11141c;
-          padding: 24px 16px;
-          border-radius: 12px;
-          text-align: center;
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          transition: all 0.25s ease;
-        }
-        .ske-stat-card:hover {
-          transform: translateY(-3px);
-          border-color: #f5b81b;
-        }
-        .ske-stat-card .number {
-          font-size: 1.9rem;
-          font-weight: 800;
-          color: #38bdf8;
-          line-height: 1.2;
-          margin: 6px 0 4px;
-        }
-        .ske-stat-card .label {
-          font-size: 0.84rem;
-          color: #94a3b8;
-          font-weight: 600;
-        }
-        .ske-faq-item {
-          background: #ffffff;
-          border: 1px solid #e2e8f0;
-          box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-          border-radius: 10px;
-          padding: 18px 22px;
-          margin-bottom: 12px;
-          transition: all 0.2s ease;
-          cursor: pointer;
-        }
-        .ske-faq-item:hover {
-          border-color: #f5b81b;
-        }
-        .ske-faq-q {
-          display: flex;
           justify-content: space-between;
-          align-items: center;
-          font-size: 1.02rem;
-          font-weight: 700;
-          color: #0f172a;
+          flex-wrap: wrap;
+          gap: 12px;
         }
-        .ske-faq-a {
-          margin-top: 10px;
-          font-size: 0.92rem;
-          line-height: 1.65;
-          color: #475569;
-        }
-        .ske-cta-section {
-          background: linear-gradient(135deg, #0f2e5a 0%, #1e40af 100%);
-          border: 1px solid rgba(217, 119, 6, 0.35);
-          padding: 44px 36px;
-          border-radius: 16px;
-          text-align: center;
-          margin: 45px 0 35px;
-          box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
-        }
-        .ske-cta-section h2 {
-          font-size: clamp(1.4rem, 2.8vw, 1.9rem);
-          font-weight: 800;
-          color: #ffffff;
-          margin-bottom: 12px;
-        }
-        .ske-cta-section p {
-          font-size: 1.02rem;
-          color: #cbd5e1;
-          max-width: 750px;
-          margin: 0 auto 24px;
-          line-height: 1.65;
-        }
-        .ske-cta-buttons {
+
+        .sd-breadcrumb {
           display: flex;
-          gap: 14px;
-          justify-content: center;
+          align-items: center;
+          gap: 8px;
+          font-size: 13px;
+          color: var(--sd-muted);
+        }
+
+        .sd-breadcrumb a {
+          color: var(--sd-secondary);
+          text-decoration: none;
+          transition: color 160ms var(--sd-ease);
+        }
+
+        .sd-breadcrumb a:hover {
+          color: var(--sd-ink);
+        }
+
+        .sd-topbar-actions {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .sd-btn-quiet {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          height: 32px;
+          padding: 0 12px;
+          background: var(--sd-raised);
+          border: 1px solid var(--sd-hairline);
+          border-radius: 8px;
+          color: var(--sd-ink);
+          font-size: 13px;
+          font-weight: 500;
+          text-decoration: none;
+          cursor: pointer;
+          transition: background-color 160ms var(--sd-ease), border-color 160ms var(--sd-ease);
+        }
+
+        .sd-btn-quiet:hover {
+          background: #e2e6ee;
+          border-color: var(--sd-hairline-strong);
+        }
+
+        .sd-btn-quiet:focus-visible,
+        .sd-btn-primary:focus-visible,
+        .sd-btn-secondary:focus-visible {
+          outline: 2px solid var(--sd-ink);
+          outline-offset: 2px;
+        }
+
+        /* Hero */
+        .sd-hero {
+          background: var(--sd-card);
+          border-bottom: 1px solid var(--sd-hairline);
+          padding: 48px 0;
+        }
+
+        .sd-hero-grid {
+          display: grid;
+          grid-template-columns: 1.05fr 0.95fr;
+          gap: 40px;
+          align-items: center;
+        }
+
+        .sd-hero-single {
+          max-width: 760px;
+        }
+
+        .sd-eyebrow {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 13px;
+          font-weight: 500;
+          color: var(--sd-accent);
+          margin-bottom: 16px;
+        }
+
+        .sd-eyebrow-dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: var(--sd-accent);
+          flex-shrink: 0;
+        }
+
+        .sd-hero-title {
+          font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+          font-size: clamp(32px, 4vw, 48px);
+          font-weight: 500;
+          letter-spacing: -0.025em;
+          line-height: 1.08;
+          color: var(--sd-ink);
+          margin: 0 0 16px 0;
+        }
+
+        .sd-hero-sub {
+          font-size: 16px;
+          line-height: 1.6;
+          color: var(--sd-secondary);
+          max-width: 56ch;
+          margin: 0 0 24px 0;
+        }
+
+        .sd-hero-actions {
+          display: flex;
+          align-items: center;
+          gap: 12px;
           flex-wrap: wrap;
         }
-        .ske-btn-primary {
-          background: #f5b81b;
-          color: #07080d;
-          border: 2px solid #f5b81b;
-          border-radius: 999px;
-          padding: 12px 32px;
-          font-weight: 700;
-          font-size: 0.95rem;
-          cursor: pointer;
+
+        .sd-btn-primary {
           display: inline-flex;
           align-items: center;
+          justify-content: center;
           gap: 8px;
-          transition: all 0.2s ease;
-          text-decoration: none;
-        }
-        .ske-btn-primary:hover {
-          background: #e0a50b;
-          border-color: #e0a50b;
-          transform: translateY(-2px);
-          box-shadow: 0 6px 20px rgba(245, 184, 27, 0.35);
-        }
-        .ske-btn-whatsapp {
-          background: #25D366;
+          height: 44px;
+          padding: 0 20px;
+          background: var(--sd-ink);
           color: #ffffff;
-          border: 2px solid #25D366;
-          border-radius: 999px;
-          padding: 12px 30px;
-          font-weight: 700;
-          font-size: 0.95rem;
+          border: 1px solid var(--sd-ink);
+          border-radius: 8px;
+          font-size: 14px;
+          font-weight: 500;
           cursor: pointer;
+          text-decoration: none;
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+          transition: background-color 160ms var(--sd-ease), transform 140ms var(--sd-ease);
+        }
+
+        .sd-btn-primary:hover {
+          background: #1f2937;
+        }
+
+        .sd-btn-primary:active {
+          transform: scale(0.98);
+        }
+
+        .sd-btn-secondary {
           display: inline-flex;
           align-items: center;
+          justify-content: center;
           gap: 8px;
-          transition: all 0.2s ease;
+          height: 44px;
+          padding: 0 16px;
+          background: var(--sd-raised);
+          color: var(--sd-ink);
+          border: 1px solid var(--sd-hairline);
+          border-radius: 8px;
+          font-size: 14px;
+          font-weight: 500;
           text-decoration: none;
+          cursor: pointer;
+          transition: background-color 160ms var(--sd-ease), border-color 160ms var(--sd-ease), transform 140ms var(--sd-ease);
         }
-        .ske-btn-whatsapp:hover {
-          background: #1da851;
-          border-color: #1da851;
-          transform: translateY(-2px);
-          box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+
+        .sd-btn-secondary:hover {
+          background: #e2e6ee;
+          border-color: var(--sd-hairline-strong);
         }
-        .ske-regulatory-box {
-          background: #f1f5f9;
-          border-left: 5px solid #0284c7;
-          padding: 22px 28px;
-          margin: 35px 0;
-          border-radius: 0 10px 10px 0;
-          border-top: 1px solid rgba(255, 255, 255, 0.06);
-          border-right: 1px solid rgba(255, 255, 255, 0.06);
-          border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+        .sd-btn-secondary:active {
+          transform: scale(0.98);
         }
-        .ske-regulatory-box h4 {
-          font-size: 1.05rem;
-          font-weight: 700;
-          color: #0f172a;
-          margin-bottom: 12px;
+
+        .sd-hero-meta {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 24px;
+          margin-top: 24px;
+          padding-top: 20px;
+          border-top: 1px solid var(--sd-hairline);
+        }
+
+        .sd-meta-item {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+        }
+
+        .sd-meta-label {
+          font-size: 12px;
+          color: var(--sd-muted);
+        }
+
+        .sd-meta-value {
+          font-size: 14px;
+          font-weight: 500;
+          color: var(--sd-ink);
+        }
+
+        .sd-hero-media {
+          position: relative;
+          border-radius: 16px;
+          overflow: hidden;
+          border: 1px solid var(--sd-hairline);
+          background: var(--sd-raised);
+          box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+        }
+
+        .sd-hero-media img {
+          display: block;
+          width: 100%;
+          aspect-ratio: 16 / 10;
+          object-fit: cover;
+        }
+
+        /* Main body rhythm */
+        .sd-main {
+          padding-top: 48px;
+          padding-bottom: 64px;
+          display: flex;
+          flex-direction: column;
+          gap: 48px;
+        }
+
+        .sd-section-head {
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 16px;
+          flex-wrap: wrap;
+          margin-bottom: 20px;
+        }
+
+        .sd-section-title {
+          font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+          font-size: clamp(22px, 2.4vw, 28px);
+          font-weight: 500;
+          letter-spacing: -0.015em;
+          line-height: 1.2;
+          color: var(--sd-ink);
+          margin: 0;
+        }
+
+        .sd-section-note {
+          font-size: 13px;
+          color: var(--sd-muted);
+          margin: 0;
+        }
+
+        /* Overview Band */
+        .sd-overview {
+          display: grid;
+          grid-template-columns: 1.4fr 0.85fr;
+          gap: 32px;
+          align-items: start;
+          background: var(--sd-card);
+          border: 1px solid var(--sd-hairline);
+          border-radius: 16px;
+          padding: 32px;
+        }
+
+        .sd-overview h2 {
+          font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+          font-size: 24px;
+          font-weight: 500;
+          letter-spacing: -0.015em;
+          line-height: 1.25;
+          margin: 0 0 12px 0;
+          color: var(--sd-ink);
+        }
+
+        .sd-prose {
+          font-size: 15px;
+          line-height: 1.65;
+          color: var(--sd-secondary);
+          max-width: 64ch;
+          margin: 0 0 16px 0;
+        }
+
+        .sd-prose:last-child {
+          margin-bottom: 0;
+        }
+
+        .sd-spec-rail {
+          background: var(--sd-raised);
+          border: 1px solid var(--sd-hairline);
+          border-radius: 12px;
+          padding: 20px;
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        }
+
+        .sd-spec-row {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          padding-bottom: 12px;
+          border-bottom: 1px solid var(--sd-hairline);
+        }
+
+        .sd-spec-row:last-child {
+          padding-bottom: 0;
+          border-bottom: none;
+        }
+
+        /* Photo-backed Service Cards (2x2 editorial showcase) */
+        .sd-photo-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 20px;
+        }
+
+        .sd-photo-card {
+          background: var(--sd-card);
+          border: 1px solid var(--sd-hairline);
+          border-radius: 16px;
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          transition: border-color 160ms var(--sd-ease), box-shadow 160ms var(--sd-ease);
+        }
+
+        .sd-photo-card:hover {
+          border-color: var(--sd-hairline-strong);
+          box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+        }
+
+        .sd-photo-frame {
+          position: relative;
+          background: var(--sd-raised);
+          border-bottom: 1px solid var(--sd-hairline);
+          overflow: hidden;
+        }
+
+        .sd-photo-frame img {
+          display: block;
+          width: 100%;
+          aspect-ratio: 16 / 10;
+          object-fit: cover;
+        }
+
+        .sd-photo-body {
+          padding: 20px 24px 24px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          flex: 1;
+        }
+
+        .sd-photo-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+        }
+
+        .sd-card-meta {
+          font-size: 12px;
+          color: var(--sd-accent);
+          font-weight: 500;
+        }
+
+        .sd-card-title {
+          font-size: 17px;
+          font-weight: 500;
+          color: var(--sd-ink);
+          line-height: 1.3;
+          margin: 0;
+        }
+
+        .sd-card-desc {
+          font-size: 14px;
+          line-height: 1.55;
+          color: var(--sd-secondary);
+          margin: 0;
+        }
+
+        /* Auxiliary 4-item strip under photo services */
+        .sd-aux-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 16px;
+          margin-top: 16px;
+        }
+
+        .sd-aux-card {
+          background: var(--sd-card);
+          border: 1px solid var(--sd-hairline);
+          border-radius: 12px;
+          padding: 16px 20px;
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+        }
+
+        .sd-aux-card h3 {
+          font-size: 14px;
+          font-weight: 500;
+          color: var(--sd-ink);
+          margin: 0;
+        }
+
+        .sd-aux-card p {
+          font-size: 13px;
+          line-height: 1.5;
+          color: var(--sd-secondary);
+          margin: 0;
+        }
+
+        /* Core Technical Lifecycle Grid (3x2 clean left-aligned hairline matrix) */
+        .sd-matrix-3 {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px;
+        }
+
+        .sd-matrix-4 {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 16px;
+        }
+
+        .sd-tech-card {
+          background: var(--sd-card);
+          border: 1px solid var(--sd-hairline);
+          border-radius: 12px;
+          padding: 20px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          transition: border-color 160ms var(--sd-ease), background-color 160ms var(--sd-ease);
+        }
+
+        .sd-tech-card:hover {
+          border-color: var(--sd-hairline-strong);
+        }
+
+        .sd-tech-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+        }
+
+        .sd-icon-box {
+          width: 36px;
+          height: 36px;
+          border-radius: 8px;
+          background: var(--sd-raised);
+          border: 1px solid var(--sd-hairline);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
+
+        .sd-index-num {
+          font-size: 12px;
+          color: var(--sd-muted);
+          font-weight: 500;
+        }
+
+        /* Deliverables 2-col checklist */
+        .sd-deliverables {
+          background: var(--sd-card);
+          border: 1px solid var(--sd-hairline);
+          border-radius: 16px;
+          padding: 24px 28px;
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 12px 32px;
+          list-style: none;
+          margin: 0;
+        }
+
+        .sd-deliverables li {
+          display: flex;
+          align-items: flex-start;
+          gap: 12px;
+          font-size: 14px;
+          line-height: 1.55;
+          color: var(--sd-secondary);
+        }
+
+        .sd-check-wrap {
+          width: 20px;
+          height: 20px;
+          border-radius: 6px;
+          background: rgba(22, 163, 74, 0.1);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          margin-top: 2px;
+        }
+
+        /* Industries Grid */
+        .sd-industry-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 12px;
+        }
+
+        .sd-industry-row {
+          background: var(--sd-card);
+          border: 1px solid var(--sd-hairline);
+          border-radius: 12px;
+          padding: 16px;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+
+        .sd-industry-name {
+          font-size: 14px;
+          font-weight: 500;
+          color: var(--sd-ink);
+          line-height: 1.35;
+        }
+
+        /* FAQ List */
+        .sd-faq-list {
+          background: var(--sd-card);
+          border: 1px solid var(--sd-hairline);
+          border-radius: 16px;
+          overflow: hidden;
+        }
+
+        .sd-faq-item {
+          border-bottom: 1px solid var(--sd-hairline);
+        }
+
+        .sd-faq-item:last-child {
+          border-bottom: none;
+        }
+
+        .sd-faq-btn {
+          width: 100%;
+          padding: 20px 24px;
+          background: transparent;
+          border: none;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          text-align: left;
+          cursor: pointer;
+          color: var(--sd-ink);
+          font-size: 15px;
+          font-weight: 500;
+          line-height: 1.4;
+          transition: background-color 160ms var(--sd-ease);
+        }
+
+        .sd-faq-btn:hover {
+          background: #fafbfc;
+        }
+
+        .sd-faq-ans {
+          padding: 0 24px 20px;
+          font-size: 14px;
+          line-height: 1.65;
+          color: var(--sd-secondary);
+          max-width: 72ch;
+        }
+
+        /* Quiet Editorial Consultation Box */
+        .sd-cta-box {
+          background: var(--sd-card);
+          border: 1px solid var(--sd-hairline);
+          border-radius: 16px;
+          padding: 32px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 24px;
+          flex-wrap: wrap;
+        }
+
+        .sd-cta-copy {
+          max-width: 56ch;
+        }
+
+        .sd-cta-copy h2 {
+          font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+          font-size: 24px;
+          font-weight: 500;
+          letter-spacing: -0.015em;
+          color: var(--sd-ink);
+          margin: 0 0 8px 0;
+        }
+
+        .sd-cta-copy p {
+          font-size: 15px;
+          line-height: 1.6;
+          color: var(--sd-secondary);
+          margin: 0;
+        }
+
+        /* Statutory Box */
+        .sd-reg-box {
+          background: var(--sd-raised);
+          border: 1px solid var(--sd-hairline);
+          border-left: 3px solid var(--sd-accent);
+          border-radius: 12px;
+          padding: 24px;
+        }
+
+        .sd-reg-head {
           display: flex;
           align-items: center;
           gap: 10px;
+          margin-bottom: 12px;
         }
-        .ske-regulatory-box ul {
+
+        .sd-reg-head h3 {
+          font-size: 16px;
+          font-weight: 500;
+          color: var(--sd-ink);
           margin: 0;
-          padding-left: 20px;
-          font-size: 0.92rem;
-          line-height: 1.8;
-          color: #334155;
         }
-        .ske-regulatory-box li strong {
-          color: #38bdf8;
+
+        .sd-reg-list {
+          margin: 0;
+          padding: 0;
+          list-style: none;
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 12px 24px;
         }
-        .ske-related-grid {
+
+        .sd-reg-list li {
+          font-size: 14px;
+          line-height: 1.55;
+          color: var(--sd-secondary);
+        }
+
+        .sd-reg-list strong {
+          color: var(--sd-ink);
+          font-weight: 500;
+          display: block;
+          margin-bottom: 2px;
+        }
+
+        /* Related Services */
+        .sd-rel-grid {
           display: grid;
           grid-template-columns: repeat(4, 1fr);
           gap: 16px;
-          margin: 24px 0;
         }
-        .ske-rel-card {
-          background: #11141c;
-          padding: 20px 16px;
+
+        .sd-rel-card {
+          background: var(--sd-card);
+          border: 1px solid var(--sd-hairline);
           border-radius: 12px;
-          text-align: center;
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          transition: all 0.25s ease;
+          padding: 20px;
           text-decoration: none;
-          color: inherit;
           display: flex;
           flex-direction: column;
-          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          transition: border-color 160ms var(--sd-ease), box-shadow 160ms var(--sd-ease);
         }
-        .ske-rel-card:hover {
-          transform: translateY(-4px);
-          border-color: #f5b81b;
-          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+
+        .sd-rel-card:hover {
+          border-color: var(--sd-hairline-strong);
+          box-shadow: 0 4px 12px rgba(17, 24, 39, 0.05);
         }
-        .ske-rel-card h6 {
-          font-weight: 700;
-          color: #ffffff;
-          font-size: 0.92rem;
-          margin: 8px 0 6px;
-          min-height: 2.6em;
-          display: flex;
-          align-items: center;
-          justifyContent: center;
+
+        .sd-rel-title {
+          font-size: 15px;
+          font-weight: 500;
+          color: var(--sd-ink);
+          line-height: 1.35;
+          margin: 0;
         }
-        .ske-rel-card .learn-more {
-          font-size: 0.84rem;
-          color: #38bdf8;
-          font-weight: 600;
+
+        .sd-rel-link {
+          font-size: 13px;
+          font-weight: 500;
+          color: var(--sd-accent);
           display: inline-flex;
           align-items: center;
-          gap: 4px;
+          gap: 6px;
         }
-        @media (max-width: 992px) {
-          .ske-grid-3, .ske-grid-4, .ske-stats-grid, .ske-related-grid {
+
+        @media (max-width: 960px) {
+          .sd-hero-grid,
+          .sd-overview {
+            grid-template-columns: 1fr;
+            gap: 24px;
+          }
+          .sd-matrix-4,
+          .sd-aux-grid,
+          .sd-industry-grid,
+          .sd-rel-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+          .sd-matrix-3 {
             grid-template-columns: repeat(2, 1fr);
           }
         }
-        @media (max-width: 600px) {
-          .ske-grid-3, .ske-grid-4, .ske-stats-grid, .ske-related-grid, .ske-deliverable-grid {
+
+        @media (max-width: 640px) {
+          .sd-wrap {
+            padding-left: 16px;
+            padding-right: 16px;
+          }
+          .sd-hero {
+            padding: 32px 0;
+          }
+          .sd-main {
+            padding-top: 32px;
+            padding-bottom: 56px;
+            gap: 32px;
+          }
+          .sd-overview {
+            padding: 20px;
+          }
+          .sd-photo-grid,
+          .sd-matrix-3,
+          .sd-matrix-4,
+          .sd-aux-grid,
+          .sd-deliverables,
+          .sd-industry-grid,
+          .sd-reg-list,
+          .sd-rel-grid {
             grid-template-columns: 1fr;
           }
-          .ske-content-container {
-            padding: 30px 16px 50px;
-          }
-          .ske-cta-section {
-            padding: 30px 20px;
+          .sd-cta-box {
+            padding: 24px 20px;
           }
         }
       `}</style>
 
-      {/* Top Breadcrumb & Share Navigation */}
-      <div className="ske-top-breadcrumb">
-        <div style={{ maxWidth: '1040px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <a href="/" onClick={(e) => { e.preventDefault(); onNavigateHome(); }} style={{ color: '#94a3b8', textDecoration: 'none' }}>Home</a>
+      {/* Quiet Top Breadcrumb & Actions */}
+      <div className="sd-topbar">
+        <div className="sd-wrap sd-topbar-inner">
+          <nav className="sd-breadcrumb" aria-label="Breadcrumb">
+            <a href="/" onClick={(e) => { e.preventDefault(); onNavigateHome(); }}>Home</a>
             <span>/</span>
-            <a href="/services" onClick={(e) => navigateTo('/services', e)} style={{ color: '#94a3b8', textDecoration: 'none' }}>Services</a>
+            <a href="/services" onClick={(e) => navigateTo('/services', e)}>Services</a>
             <span>/</span>
-            <span style={{ color: '#f5b81b', fontWeight: 600 }}>{service.heroTitle}</span>
-          </div>
+            <span style={{ color: 'var(--sd-ink)', fontWeight: 500 }}>{service.heroTitle}</span>
+          </nav>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <button
-              onClick={handleShare}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                background: '#ffffff',
-                border: '1px solid #cbd5e1',
-                color: '#0f172a',
-                padding: '5px 12px',
-                borderRadius: '6px',
-                fontSize: '12px',
-                cursor: 'pointer'
-              }}
-            >
-              <Share2 size={12} />
-              <span>{copiedLink ? 'Link Copied!' : 'Share Page'}</span>
+          <div className="sd-topbar-actions">
+            <button onClick={handleShare} className="sd-btn-quiet" type="button">
+              <Share2 size={14} strokeWidth={1.5} color="#4b5565" />
+              <span>{copiedLink ? 'Link Copied' : 'Share'}</span>
             </button>
-
-            <a
-              href="/services"
-              onClick={(e) => navigateTo('/services', e)}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                background: '#ffffff',
-                border: '1px solid #cbd5e1',
-                color: '#0f172a',
-                padding: '5px 12px',
-                borderRadius: '6px',
-                fontSize: '12px',
-                textDecoration: 'none'
-              }}
-            >
-              <ArrowLeft size={12} /> Back to Services
+            <a href="/services" onClick={(e) => navigateTo('/services', e)} className="sd-btn-quiet">
+              <ArrowLeft size={14} strokeWidth={1.5} color="#4b5565" />
+              <span>All Services</span>
             </a>
           </div>
         </div>
       </div>
 
-      {/* Top Hero Header */}
-      <section className="ske-service-hero">
-        <div style={{ maxWidth: '1040px', margin: '0 auto' }}>
-          <span className="ske-category-tag">{service.categoryTag}</span>
-          <h1 className="ske-hero-title">{service.heroTitle}</h1>
-          <p className="ske-hero-subtitle">{service.heroSubtitle}</p>
+      {/* Asymmetric Split Hero (with Visual when present) */}
+      <section className="sd-hero">
+        <div className="sd-wrap">
+          <div className={service.heroImage ? 'sd-hero-grid' : 'sd-hero-single'}>
+            <div>
+              <div className="sd-eyebrow">
+                <span className="sd-eyebrow-dot" aria-hidden="true" />
+                <span>{service.categoryTag}</span>
+              </div>
+
+              <h1 className="sd-hero-title">{service.heroTitle}</h1>
+              <p className="sd-hero-sub">{service.heroSubtitle}</p>
+
+              <div className="sd-hero-actions">
+                <button
+                  type="button"
+                  onClick={() => onOpenQuote(service.heroTitle, { category: service.categoryTag })}
+                  className="sd-btn-primary"
+                >
+                  <span>Request Consultation</span>
+                  <ArrowRight size={16} strokeWidth={1.5} />
+                </button>
+
+                <a
+                  href={`https://wa.me/919158658885?text=Hello%20Er.%20KS,%20I%20am%20interested%20in%20${encodeURIComponent(service.heroTitle)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sd-btn-secondary"
+                >
+                  <MessageSquare size={16} strokeWidth={1.5} color="#4b5565" />
+                  <span>WhatsApp Expert</span>
+                </a>
+              </div>
+
+              <div className="sd-hero-meta">
+                <div className="sd-meta-item">
+                  <span className="sd-meta-label">Jurisdiction</span>
+                  <span className="sd-meta-value">{service.jurisdiction || 'Jaipur HQ & Pan-India'}</span>
+                </div>
+                {service.turnaround && (
+                  <div className="sd-meta-item">
+                    <span className="sd-meta-label">Typical Timeline</span>
+                    <span className="sd-meta-value sd-mono">{service.turnaround}</span>
+                  </div>
+                )}
+                <div className="sd-meta-item">
+                  <span className="sd-meta-label">Direct Desk</span>
+                  <span className="sd-meta-value sd-mono">+91 91586 58885</span>
+                </div>
+              </div>
+            </div>
+
+            {service.heroImage && (
+              <div className="sd-hero-media">
+                <img
+                  src={service.heroImage}
+                  alt={service.heroImageAlt || service.heroTitle}
+                  loading="eager"
+                  fetchPriority="high"
+                  width="1440"
+                  height="900"
+                />
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
-      {/* Main Content Body */}
-      <main className="ske-content-container">
-        
-        {/* Full Service Title */}
-        <h1 className="ske-main-h1">{service.fullTitle}</h1>
-        <p className="ske-lead-p">{service.lead}</p>
+      {/* Main Content */}
+      <main className="sd-wrap sd-main">
 
-        {/* Section 1: What is a [Service Title]? */}
-        <h2 className="ske-section-h2">{service.whatIsHeading}</h2>
-        <p className="ske-body-p">{service.whatIs}</p>
+        {/* Overview & Engineering Spec Rail */}
+        <section className="sd-overview">
+          <div>
+            <h2>{service.fullTitle}</h2>
+            <p className="sd-prose">{service.lead}</p>
+            <p className="sd-prose">{service.whatIs}</p>
+          </div>
 
-        {/* Section 2: Core Assessment Pillars (6 Cards - grid-3) */}
-        {service.grid3Cards && service.grid3Cards.length > 0 && (
-          <>
-            <h2 className="ske-section-h2">{service.grid3Heading}</h2>
-            <div className="ske-grid-3">
-              {service.grid3Cards.map((c, i) => (
-                <div key={i} className="ske-card">
-                  <div className="ske-card-icon">
-                    {renderIcon(c.icon, 24, '#f5b81b')}
-                  </div>
-                  <h6>{c.title}</h6>
-                  <p>{c.desc}</p>
-                </div>
-              ))}
+          <aside className="sd-spec-rail" aria-label="Consultancy Overview">
+            <div className="sd-spec-row">
+              <span className="sd-meta-label">Lead Consultant</span>
+              <span className="sd-meta-value">Er. KS, B.Tech (IIT Roorkee), CEng (India) MIE</span>
             </div>
-          </>
-        )}
+            <div className="sd-spec-row">
+              <span className="sd-meta-label">Scope Focus</span>
+              <span className="sd-meta-value">{service.whatIsHeading}</span>
+            </div>
+            <div className="sd-spec-row">
+              <span className="sd-meta-label">Deliverables Included</span>
+              <span className="sd-meta-value sd-mono">
+                {service.deliverables ? `${service.deliverables.length} Statutory Items` : 'Full Documentation'}
+              </span>
+            </div>
+            <div className="sd-spec-row">
+              <span className="sd-meta-label">Direct Contact</span>
+              <a href="tel:+919158658885" style={{ fontSize: '14px', fontWeight: 500, color: 'var(--sd-accent)', textDecoration: 'none' }} className="sd-mono">
+                +91 91586 58885
+              </a>
+            </div>
+          </aside>
+        </section>
 
-        {/* Section 3: Technical Hazards / Checks (8 Cards - grid-4) */}
+        {/* Visual Service Cards Section (e.g. Four Primary PESO Services with Photos) */}
         {service.grid4ACards && service.grid4ACards.length > 0 && (
-          <>
-            <h2 className="ske-section-h2">{service.grid4AHeading}</h2>
-            <div className="ske-grid-4">
-              {service.grid4ACards.map((c, i) => (
-                <div key={i} className="ske-card">
-                  <div className="ske-card-icon" style={{ background: 'rgba(56, 189, 248, 0.1)' }}>
-                    {renderIcon(c.icon, 22, '#38bdf8')}
+          <section>
+            <div className="sd-section-head">
+              <h2 className="sd-section-title">{service.grid4AHeading}</h2>
+              <p className="sd-section-note sd-mono">{`${formatIndex(service.grid4ACards.length - 1)} Core Categories`}</p>
+            </div>
+
+            {hasPhotoServices ? (
+              <>
+                <div className="sd-photo-grid">
+                  {service.grid4ACards.map((c, i) => (
+                    <article key={i} className="sd-photo-card">
+                      {c.image && (
+                        <div className="sd-photo-frame">
+                          <img
+                            src={c.image}
+                            alt={c.imageAlt || c.title}
+                            loading="lazy"
+                            width="960"
+                            height="600"
+                          />
+                        </div>
+                      )}
+                      <div className="sd-photo-body">
+                        <div className="sd-photo-head">
+                          <span className="sd-card-meta sd-mono">{c.meta || service.categoryTag}</span>
+                          <span className="sd-index-num sd-mono">{formatIndex(i)}</span>
+                        </div>
+                        <h3 className="sd-card-title">{c.title}</h3>
+                        <p className="sd-card-desc">{c.desc}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+
+                {service.auxiliaryServices && service.auxiliaryServices.length > 0 && (
+                  <div className="sd-aux-grid">
+                    {service.auxiliaryServices.map((aux, i) => (
+                      <div key={i} className="sd-aux-card">
+                        <span className="sd-index-num sd-mono">{formatIndex(service.grid4ACards.length + i)}</span>
+                        <h3>{aux.title}</h3>
+                        <p>{aux.desc}</p>
+                      </div>
+                    ))}
                   </div>
-                  <h6>{c.title}</h6>
-                  <p>{c.desc}</p>
+                )}
+              </>
+            ) : (
+              <div className="sd-matrix-4">
+                {service.grid4ACards.map((c, i) => (
+                  <div key={i} className="sd-tech-card">
+                    <div className="sd-tech-top">
+                      <div className="sd-icon-box">{renderIcon(c.icon, 18, '#4b5565')}</div>
+                      <span className="sd-index-num sd-mono">{formatIndex(i)}</span>
+                    </div>
+                    <h3 className="sd-card-title">{c.title}</h3>
+                    <p className="sd-card-desc">{c.desc}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* Lifecycle Services Architectural Grid */}
+        {service.grid3Cards && service.grid3Cards.length > 0 && (
+          <section>
+            <div className="sd-section-head">
+              <h2 className="sd-section-title">{service.grid3Heading}</h2>
+              <p className="sd-section-note">End-to-end approval lifecycle support</p>
+            </div>
+            <div className="sd-matrix-3">
+              {service.grid3Cards.map((c, i) => (
+                <div key={i} className="sd-tech-card">
+                  <div className="sd-tech-top">
+                    <div className="sd-icon-box">{renderIcon(c.icon, 18, '#4b5565')}</div>
+                    <span className="sd-index-num sd-mono">{formatIndex(i)}</span>
+                  </div>
+                  <h3 className="sd-card-title">{c.title}</h3>
+                  <p className="sd-card-desc">{c.desc}</p>
                 </div>
               ))}
             </div>
-          </>
+          </section>
         )}
 
-        {/* Section 4: Equipment / Systems Evaluated (8 Cards - grid-4) */}
+        {/* Optional Secondary Grids (only rendered for services that still define grid4BCards / grid4CCards) */}
         {service.grid4BCards && service.grid4BCards.length > 0 && (
-          <>
-            <h2 className="ske-section-h2">{service.grid4BHeading}</h2>
-            <div className="ske-grid-4">
+          <section>
+            <div className="sd-section-head">
+              <h2 className="sd-section-title">{service.grid4BHeading}</h2>
+            </div>
+            <div className="sd-matrix-4">
               {service.grid4BCards.map((c, i) => (
-                <div key={i} className="ske-card">
-                  <div className="ske-card-icon" style={{ background: 'rgba(16, 185, 129, 0.1)' }}>
-                    {renderIcon(c.icon, 22, '#10b981')}
+                <div key={i} className="sd-tech-card">
+                  <div className="sd-tech-top">
+                    <div className="sd-icon-box">{renderIcon(c.icon, 18, '#4b5565')}</div>
+                    <span className="sd-index-num sd-mono">{formatIndex(i)}</span>
                   </div>
-                  <h6>{c.title}</h6>
-                  <p>{c.desc}</p>
+                  <h3 className="sd-card-title">{c.title}</h3>
+                  <p className="sd-card-desc">{c.desc}</p>
                 </div>
               ))}
             </div>
-          </>
+          </section>
         )}
 
-        {/* Section 5: Diagnostic / Testing Methods (8 Cards - grid-4) */}
         {service.grid4CCards && service.grid4CCards.length > 0 && (
-          <>
-            <h2 className="ske-section-h2">{service.grid4CHeading}</h2>
-            {service.grid4CSubtitle && <p className="ske-body-p">{service.grid4CSubtitle}</p>}
-            <div className="ske-grid-4">
+          <section>
+            <div className="sd-section-head">
+              <h2 className="sd-section-title">{service.grid4CHeading}</h2>
+              {service.grid4CSubtitle && <p className="sd-section-note">{service.grid4CSubtitle}</p>}
+            </div>
+            <div className="sd-matrix-4">
               {service.grid4CCards.map((c, i) => (
-                <div key={i} className="ske-card">
-                  <div className="ske-card-icon" style={{ background: 'rgba(236, 72, 153, 0.1)' }}>
-                    {renderIcon(c.icon, 22, '#ec4899')}
+                <div key={i} className="sd-tech-card">
+                  <div className="sd-tech-top">
+                    <div className="sd-icon-box">{renderIcon(c.icon, 18, '#4b5565')}</div>
+                    <span className="sd-index-num sd-mono">{formatIndex(i)}</span>
                   </div>
-                  <h6>{c.title}</h6>
-                  <p>{c.desc}</p>
+                  <h3 className="sd-card-title">{c.title}</h3>
+                  <p className="sd-card-desc">{c.desc}</p>
                 </div>
               ))}
             </div>
-          </>
+          </section>
         )}
 
-        {/* Section 6: Deliverables (2-Column Checkmark Grid) */}
+        {/* Deliverables Checklist */}
         {service.deliverables && service.deliverables.length > 0 && (
-          <>
-            <h2 className="ske-section-h2">{service.heroTitle} Deliverables</h2>
-            <ul className="ske-deliverable-grid">
+          <section>
+            <div className="sd-section-head">
+              <h2 className="sd-section-title">{service.heroTitle} Deliverables</h2>
+              <p className="sd-section-note sd-mono">{`${service.deliverables.length} included items`}</p>
+            </div>
+            <ul className="sd-deliverables">
               {service.deliverables.map((item, i) => (
-                <li key={i}>{item}</li>
+                <li key={i}>
+                  <span className="sd-check-wrap" aria-hidden="true">
+                    <Check size={14} strokeWidth={2} color="#16a34a" />
+                  </span>
+                  <span>{item}</span>
+                </li>
               ))}
             </ul>
-          </>
+          </section>
         )}
 
-        {/* Section 7: Industries We Serve (8 Cards - grid-4) */}
+        {/* Industries We Serve */}
         {service.industries && service.industries.length > 0 && (
-          <>
-            <h2 className="ske-section-h2">Industries We Serve</h2>
-            <div className="ske-grid-4">
+          <section>
+            <div className="sd-section-head">
+              <h2 className="sd-section-title">Industries We Serve</h2>
+            </div>
+            <div className="sd-industry-grid">
               {service.industries.map((ind, i) => (
-                <div key={i} className="ske-card" style={{ padding: '16px 12px' }}>
-                  <div className="ske-card-icon" style={{ width: '42px', height: '42px', marginBottom: '8px' }}>
-                    {renderIcon(ind.icon, 20, '#f5b81b')}
-                  </div>
-                  <h6 style={{ fontSize: '0.88rem', margin: 0 }}>{ind.name}</h6>
+                <div key={i} className="sd-industry-row">
+                  <div className="sd-icon-box">{renderIcon(ind.icon, 18, '#4b5565')}</div>
+                  <span className="sd-industry-name">{ind.name}</span>
                 </div>
               ))}
             </div>
-          </>
+          </section>
         )}
 
-
-
-        {/* Section 9: Frequently Asked Questions */}
+        {/* FAQs */}
         {service.faqs && service.faqs.length > 0 && (
-          <>
-            <h2 className="ske-section-h2">Frequently Asked Questions</h2>
-            <div>
+          <section>
+            <div className="sd-section-head">
+              <h2 className="sd-section-title">Frequently Asked Questions</h2>
+            </div>
+            <div className="sd-faq-list">
               {service.faqs.map((faq, idx) => {
-                const isOpen = openFaqs[idx] !== false; // open by default or toggleable
+                const isOpen = openFaqs[idx] !== false;
                 return (
-                  <div key={idx} className="ske-faq-item" onClick={() => toggleFaq(idx)}>
-                    <div className="ske-faq-q">
+                  <div key={idx} className="sd-faq-item">
+                    <button
+                      type="button"
+                      className="sd-faq-btn"
+                      onClick={() => toggleFaq(idx)}
+                      aria-expanded={isOpen}
+                    >
                       <span>{faq.q}</span>
-                      {isOpen ? <ChevronUp size={18} color="#f5b81b" /> : <ChevronDown size={18} color="#94a3b8" />}
-                    </div>
-                    {isOpen && (
-                      <div className="ske-faq-a">
-                        {faq.a}
-                      </div>
-                    )}
+                      {isOpen ? (
+                        <ChevronUp size={18} strokeWidth={1.5} color="#4b5565" style={{ flexShrink: 0 }} />
+                      ) : (
+                        <ChevronDown size={18} strokeWidth={1.5} color="#6b7487" style={{ flexShrink: 0 }} />
+                      )}
+                    </button>
+                    {isOpen && <div className="sd-faq-ans">{faq.a}</div>}
                   </div>
                 );
               })}
             </div>
-          </>
+          </section>
         )}
 
-        {/* Section 10: High-Impact Call-to-Action Section */}
-        <div className="ske-cta-section">
-          <h2>{service.ctaTitle}</h2>
-          <p>{service.ctaDesc}</p>
-          <div className="ske-cta-buttons">
+        {/* Editorial Consultation Callout */}
+        <section className="sd-cta-box">
+          <div className="sd-cta-copy">
+            <h2>{service.ctaTitle}</h2>
+            <p>{service.ctaDesc}</p>
+          </div>
+
+          <div className="sd-hero-actions">
             <button
+              type="button"
               onClick={() => onOpenQuote(service.heroTitle, { category: service.categoryTag })}
-              className="ske-btn-primary"
+              className="sd-btn-primary"
             >
-              <FileText size={16} /> Request {service.heroTitle}
+              <span>Request Consultation</span>
+              <ArrowRight size={16} strokeWidth={1.5} />
             </button>
 
             <a
               href={`https://wa.me/919158658885?text=Hello%20Er.%20KS,%20I%20am%20interested%20in%20${encodeURIComponent(service.heroTitle)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="ske-btn-whatsapp"
+              className="sd-btn-secondary"
             >
-              <MessageSquare size={16} /> WhatsApp an Expert
-            </a>
-
-            <a
-              href="tel:+919158658885"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                color: '#ffffff',
-                border: '2px solid rgba(255, 255, 255, 0.25)',
-                borderRadius: '999px',
-                padding: '12px 28px',
-                fontWeight: 600,
-                fontSize: '0.95rem',
-                textDecoration: 'none',
-                background: 'rgba(255, 255, 255, 0.05)'
-              }}
-            >
-              <PhoneCall size={16} /> +91 91586 58885
+              <PhoneCall size={16} strokeWidth={1.5} color="#4b5565" />
+              <span className="sd-mono">+91 91586 58885</span>
             </a>
           </div>
-        </div>
+        </section>
 
-        {/* Section 11: Current Regulatory Framework Box */}
+        {/* Statutory Regulatory Framework */}
         {service.regulatoryActs && service.regulatoryActs.length > 0 && (
-          <div className="ske-regulatory-box">
-            <h4>
-              <Scale size={20} color="#38bdf8" />
-              <span>{service.regulatoryHeading || 'Current Regulatory Framework'}</span>
-            </h4>
-            <ul>
+          <section className="sd-reg-box">
+            <div className="sd-reg-head">
+              <Scale size={18} strokeWidth={1.5} color="#b45309" />
+              <h3>{service.regulatoryHeading || 'Applicable Acts & Statutory Standards'}</h3>
+            </div>
+            <ul className="sd-reg-list">
               {service.regulatoryActs.map((act, i) => (
                 <li key={i}>
-                  <strong>{act.title}</strong> {act.desc}
+                  <strong>{act.title}</strong>
+                  <span>{act.desc}</span>
                 </li>
               ))}
             </ul>
-          </div>
+          </section>
         )}
 
-        {/* Section 12: Related Services Grid (Clickable to switch page) */}
-        <h2 className="ske-section-h2">Related Services</h2>
-        <div className="ske-related-grid">
-          {displayRelated.map((rel) => (
-            <a
-              key={rel.code}
-              href={`/services/${rel.code}`}
-              onClick={(e) => navigateTo(`/services/${rel.code}`, e)}
-              className="ske-rel-card"
-            >
-              <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: 'rgba(56, 189, 248, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '8px' }}>
-                <ShieldCheck size={22} color="#38bdf8" />
-              </div>
-              <h6>{rel.heroTitle || rel.title}</h6>
-              <span className="learn-more">
-                <span>Learn More</span>
-                <ArrowRight size={13} />
-              </span>
-            </a>
-          ))}
-        </div>
+        {/* Related Services */}
+        <section>
+          <div className="sd-section-head">
+            <h2 className="sd-section-title">Related Engineering Services</h2>
+          </div>
+          <div className="sd-rel-grid">
+            {displayRelated.map((rel) => (
+              <a
+                key={rel.code}
+                href={`/services/${rel.code}`}
+                onClick={(e) => navigateTo(`/services/${rel.code}`, e)}
+                className="sd-rel-card"
+              >
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  <div className="sd-icon-box">
+                    <ShieldCheck size={18} strokeWidth={1.5} color="#4b5565" />
+                  </div>
+                  <h3 className="sd-rel-title">{rel.heroTitle || rel.title}</h3>
+                </div>
+                <span className="sd-rel-link">
+                  <span>Explore service</span>
+                  <ArrowRight size={14} strokeWidth={1.5} />
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
 
       </main>
-
     </div>
   );
 }

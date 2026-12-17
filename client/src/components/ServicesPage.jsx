@@ -139,7 +139,7 @@ export default function ServicesPage({ onOpenQuote, onNavigateHome, onNavigateSe
               marginBottom: '16px'
             }}>
               <ShieldCheck size={13} />
-              <span>23 COMPREHENSIVE STATUTORY &amp; ENGINEERING PRACTICE AREAS</span>
+              <span>24 COMPREHENSIVE STATUTORY &amp; ENGINEERING PRACTICE AREAS</span>
             </div>
 
             <h1 style={{

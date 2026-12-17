@@ -1,4 +1,4 @@
-// Comprehensive Data Dictionary for All 22 Statutory & Engineering Services
+// Comprehensive Data Dictionary for All 24 Statutory & Engineering Services
 // Styled exactly according to Shree Kalyan Enterprises multi-card information architecture
 // Powered by KS Chartered Engineers (IIT Roorkee Leadership)
 
@@ -6295,9 +6295,225 @@ export const SERVICES_DETAILS_DATA = {
         "chartered-engineer-certification",
         "third-party-audit-inspection",
         "safety-energy-audits",
-        "plant-capacity-certificate"
+        "peso-license-consultancy"
     ]
 },
+  'peso-license-consultancy': {
+    "slug": "peso-license-consultancy",
+    "code": "peso-license-consultancy",
+    "title": "PESO License Consultancy (Petroleum, Explosives, Gas & SMPV)",
+    "categoryTag": "PESO Statutory Licensing",
+    "heroTitle": "PESO License Consultancy Services",
+    "heroSubtitle": "Statutory approvals, AutoCAD safety layout drawings, and direct liaison for Petroleum, Explosives, Gas Cylinders, and SMPV Pressure Vessels across India.",
+    "heroImage": "/services/peso/peso-hero-plant.webp",
+    "heroImageAlt": "Industrial LPG and petroleum pressure vessel installation with stainless steel manifolds under calm daylight",
+    "turnaround": "7–21 Working Days",
+    "jurisdiction": "All PESO Circle Offices & Nagpur HQ",
+    "fullTitle": "PESO License Consultancy in Jaipur & Pan-India",
+    "lead": "End-to-end technical documentation, safety distance engineering, and regulatory liaison for hazardous storage depots, LPG/CNG/LNG facilities, gas cylinder filling stations, and chemical plants under DPIIT PESO rules.",
+    "whatIsHeading": "What is PESO License Consultancy",
+    "whatIs": "The Petroleum and Explosives Safety Organisation (PESO), under the Ministry of Commerce & Industry (DPIIT), governs the safe manufacture, import, transport, possession, and storage of petroleum fuels, compressed gases, unfired pressure vessels, and explosives across India. Facilities handling Class A, B, or C petroleum products, LPG/CNG/LNG bullets, gas cylinders, or explosive magazines must secure Prior Approval, approved site layout drawings, District Magistrate / Fire NOC clearances, and Final License Grant. KS Chartered Engineers pairs regulatory filing with IIT Roorkee AutoCAD safety layouts and ASME piping engineering.",
+    "grid3Heading": "Core PESO Licensing Lifecycle Services",
+    "grid3Cards": [
+        {
+            "title": "Fresh License & Prior Approval",
+            "desc": "End-to-end filing for Prior Approval and Final Grant across Petroleum, SMPV, Gas Cylinders, and Explosives.",
+            "icon": "FileCheck2"
+        },
+        {
+            "title": "Renewals, Amendments & Alterations",
+            "desc": "Timely validity renewals alongside capacity expansions, tank additions, and structural layout changes.",
+            "icon": "CheckCircle"
+        },
+        {
+            "title": "Transfers & Constitution Changes",
+            "desc": "Complete processing for license transfers, company name updates, and director or partner changes.",
+            "icon": "Users"
+        },
+        {
+            "title": "AutoCAD Safety Layout Plans",
+            "desc": "PESO-norm AutoCAD site plans, hazardous zone classifications, and safety distance diagrams.",
+            "icon": "Compass"
+        },
+        {
+            "title": "PESO Circle & HQ Liaison",
+            "desc": "Direct coordination and query follow-ups with PESO Nagpur HQ, Circle Offices, and inspectors.",
+            "icon": "Landmark"
+        },
+        {
+            "title": "TPI, Fire NOC & Auxiliary Permits",
+            "desc": "Inspection readiness, Third-Party Testing (TPI), ISO container endorsement, and Poison/Prohibition permits.",
+            "icon": "ShieldCheck"
+        }
+    ],
+    "grid4AHeading": "PESO Licensing Services",
+    "grid4ACards": [
+        {
+            "title": "Petroleum License (Rules 2002)",
+            "desc": "Storage, handling, consumer pumps, and road tanker approvals (Form 15, 16, XI, XIV) for Class A, B, and C petroleum.",
+            "icon": "Flame",
+            "image": "/services/peso/petroleum-storage.webp",
+            "imageAlt": "Above-ground white petroleum storage tanks within concrete containment dyke wall",
+            "meta": "Petroleum Act, 1934 • Form 15 / 16"
+        },
+        {
+            "title": "Explosives License (Rules 2008)",
+            "desc": "Manufacturing, magazine storage, possession, sale, and transport clearances (Form LE-1 to LE-7).",
+            "icon": "AlertTriangle",
+            "image": "/services/peso/explosives-magazine.webp",
+            "imageAlt": "Engineered concrete explosives safety bunker surrounded by earthen perimeter berms",
+            "meta": "Explosives Act, 1884 • LE-1 to LE-7"
+        },
+        {
+            "title": "Gas Cylinder Rules (2016)",
+            "desc": "Compressed gas filling plants, cylinder storage godowns, cascades, and ISO container approvals (Form A & B).",
+            "icon": "Boxes",
+            "image": "/services/peso/gas-cylinders.webp",
+            "imageAlt": "High-pressure industrial gas cylinder manifold bay and racked cylinders",
+            "meta": "Gas Cylinders Rules • Form A / B"
+        },
+        {
+            "title": "SMPV Pressure Vessels (2016)",
+            "desc": "Static and mobile unfired pressure vessels for LPG, CNG, LNG, Hydrogen, and cryogenic storage (Form AS-1, AS-2, AS-3).",
+            "icon": "Gauge",
+            "image": "/services/peso/smpv-vessels.webp",
+            "imageAlt": "Horizontal LPG and cryogenic SMPV pressure vessels mounted on concrete saddles",
+            "meta": "SMPV Rules, 2016 • AS-1 / AS-2 / AS-3"
+        }
+    ],
+    "auxiliaryHeading": "Allied PESO Installations & Permits",
+    "auxiliaryServices": [
+        {
+            "title": "Retail & Consumer Fuel Pumps",
+            "desc": "Captive consumer pumps, fleet fuel depots, and commercial petroleum dispensing installations."
+        },
+        {
+            "title": "Bulk Road Tanker Approvals",
+            "desc": "Petroleum and pressurized gas road tanker fabrication drawings and Form XI / XIV / AS endorsements."
+        },
+        {
+            "title": "ISO Tank Container Approvals",
+            "desc": "PESO endorsement and periodic inspection coordination for multimodal ISO tank containers and cryogenic skids."
+        },
+        {
+            "title": "Poison, Prohibition & DM NOC",
+            "desc": "Allied Poison/Prohibition permits, District Magistrate NOC dossier, and Fire Safety Audit integration."
+        }
+    ],
+    "deliverables": [
+        "PESO Prior Approval & Final License Application Dossier (NSWS / PESO Portal)",
+        "AutoCAD Site Plan, Piping Layout & Safety Distance Compliance Drawings",
+        "Form 15 / 16 (Petroleum), LE-1 to LE-7 (Explosives), Form A / B (GCR) & AS-1 / AS-2 / AS-3 (SMPV) Filing",
+        "License Renewal, Capacity Enhancement & Layout Amendment Submissions",
+        "License Transfer & Company Constitution / Ownership Modification Filings",
+        "Third-Party Inspection (TPI), Tank Calibration & Hydrotest Coordination",
+        "District Magistrate (DM) NOC & Fire Department NOC Technical Documentation",
+        "PESO Circle / Sub-Circle Office Query Resolution & Inspection Readiness Pack",
+        "Allied Poison License, Prohibition Permit & ISO Tank Container Endorsements",
+        "Chartered Engineer Certified Safety, Stress & Structural Compliance Certificates"
+    ],
+    "industries": [
+        {
+            "name": "Petroleum Depots & Consumer Pumps",
+            "icon": "Flame"
+        },
+        {
+            "name": "LPG / CNG / LNG & Hydrogen Plants",
+            "icon": "Gauge"
+        },
+        {
+            "name": "Chemical, Pharma & Solvent Units",
+            "icon": "Factory"
+        },
+        {
+            "name": "Industrial Gas Filling Plants",
+            "icon": "Boxes"
+        },
+        {
+            "name": "Mining, Quarrying & Explosives",
+            "icon": "AlertTriangle"
+        },
+        {
+            "name": "Cold Storage & Ammonia Refrigeration",
+            "icon": "Warehouse"
+        },
+        {
+            "name": "Tanker Fleet & Cryogenic Logistics",
+            "icon": "Activity"
+        },
+        {
+            "name": "RIICO, GIDC & MIDC Industrial Units",
+            "icon": "Building2"
+        }
+    ],
+    "stats": [
+        {
+            "number": "15+",
+            "label": "Years Engineering Experience",
+            "icon": "Award"
+        },
+        {
+            "number": "4 Rules",
+            "label": "Petroleum, SMPV, GCR & Explosives",
+            "icon": "ShieldCheck"
+        },
+        {
+            "number": "Pan-India",
+            "label": "All PESO Circle Offices",
+            "icon": "Landmark"
+        },
+        {
+            "number": "100%",
+            "label": "Code & Safety Compliance",
+            "icon": "CheckCircle"
+        }
+    ],
+    "faqs": [
+        {
+            "q": "Which industries and storage quantities require a PESO license in India?",
+            "a": "Factories, fuel depots, gas bottling plants, hospitals, chemical units, and logistics facilities storing flammable Class A/B/C petroleum beyond exempted limits (typically >2,500L Class B or >45,000L Class C, and small thresholds for Class A), compressed gas cylinders beyond exempted counts, unfired pressure vessels (LPG/CNG/LNG/Hydrogen/Cryogenics), or explosives require mandatory PESO prior approval and licensing."
+        },
+        {
+            "q": "What is the difference between Prior Approval and Final License Grant in PESO?",
+            "a": "Prior Approval is granted by PESO based on proposed AutoCAD site layout drawings and safety distances before construction or tank installation begins. Once fabrication, District Magistrate NOC, Fire NOC, and Third-Party Testing/commissioning are complete, PESO inspects and issues the Final License (e.g., Form 15, Form 16, Form A/B, or Form AS-1/AS-2)."
+        },
+        {
+            "q": "Do you handle PESO license renewals, amendments, and ownership transfers?",
+            "a": "Yes. KS Chartered Engineers manages full lifecycle compliance including timely renewals, amendments for tank capacity or layout alterations, license transfers, and changes in company/partnership constitution across all PESO circle offices."
+        },
+        {
+            "q": "Can KS Chartered Engineers also prepare AutoCAD drawings and piping stress checks for PESO?",
+            "a": "Yes. Unlike non-technical agents, our IIT Roorkee Chartered Engineers prepare compliant AutoCAD site layouts, safety distance tables, Fire/Electrical safety audits, and CAESAR II piping stress analysis reports (ASME B31.3/B31.4/B31.8) in-house."
+        }
+    ],
+    "regulatoryHeading": "Statutory Acts, Rules & PESO Regulations",
+    "regulatoryActs": [
+        {
+            "title": "Petroleum Act, 1934 & Petroleum Rules, 2002:",
+            "desc": "Governs import, transport, storage, and licensing (Form 15, 16, XI, XIV) of Class A, B, and C petroleum products."
+        },
+        {
+            "title": "Explosives Act, 1884 & Explosives Rules, 2008:",
+            "desc": "Regulates manufacture, magazine storage, possession, sale, and transport of industrial explosives and pyrotechnics (Form LE-1 to LE-7)."
+        },
+        {
+            "title": "Gas Cylinders Rules, 2016:",
+            "desc": "Covers filling (Form A), storage (Form B), valves, cascades, and import/export permissions for compressed gas cylinders and ISO containers."
+        },
+        {
+            "title": "Static and Mobile Pressure Vessels (Unfired) Rules, 2016:",
+            "desc": "Mandates design, fabrication, safety distances, and licensing (Form AS-1, AS-2, AS-3) for LPG, CNG, LNG, and cryogenic storage vessels."
+        }
+    ],
+    "ctaTitle": "Schedule Your PESO License & Drawing Consultation",
+    "ctaDesc": "Get end-to-end PESO Prior Approval, Renewal, Amendment, AutoCAD Safety Layout, and Liaison support from IIT Roorkee Chartered Engineers across Rajasthan and Pan-India.",
+    "relatedSlugs": [
+        "oil-gas-pipeline-stress-analysis",
+        "fire-safety-audit",
+        "third-party-audit-inspection",
+        "chartered-engineer-certification"
+    ]
+  },
 };
 
 // Aliases mapping legacy or alternate slugs directly to canonical service records
@@ -6349,7 +6565,15 @@ export const SERVICE_SLUG_ALIASES = {
   'jda-reports': 'jda-local-authority-services',
   'visa-valuation': 'special-purpose-valuation',
   'fssai': 'fssai-compliance-services',
-  'fssai-advisory': 'fssai-compliance-services'
+  'fssai-advisory': 'fssai-compliance-services',
+  'peso-license-consultancy': 'peso-license-consultancy',
+  'peso-license': 'peso-license-consultancy',
+  'peso-license-consultant': 'peso-license-consultancy',
+  'peso-consultancy': 'peso-license-consultancy',
+  'petroleum-license': 'peso-license-consultancy',
+  'explosive-license': 'peso-license-consultancy',
+  'smpv-license': 'peso-license-consultancy',
+  'gas-cylinder-license': 'peso-license-consultancy'
 };
 
 export function getServiceDetails(slug) {

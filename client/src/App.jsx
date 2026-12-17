@@ -107,6 +107,26 @@ const ROUTE_CONFIG = {
     title: 'Oil & Gas Pipeline Stress Analysis (ASME B31.3 / B31.4 / B31.8) | KS Chartered Engineers',
     description: 'CAESAR II piping stress analysis, flexibility calculations, equipment nozzle loads, and pipe support engineering conforming to ASME B31, PESO & PNGRB by IIT Roorkee Chartered Engineers.'
   },
+  '/services/peso-license-consultancy': {
+    id: 'services',
+    title: 'PESO License Consultancy (Petroleum, Explosives, Gas & SMPV) | KS Chartered Engineers',
+    description: 'End-to-end PESO statutory licensing for Petroleum Rules 2002 (Form 15/16), Explosives Rules 2008 (LE-1 to LE-7), Gas Cylinders Rules 2016 (Form A/B) & SMPV Rules 2016 (AS-1/2/3). Fresh, Renewal, Amendment, Transfer & AutoCAD Layouts.'
+  },
+  '/peso-license-consultancy': {
+    id: 'services',
+    title: 'PESO License Consultancy (Petroleum, Explosives, Gas & SMPV) | KS Chartered Engineers',
+    description: 'End-to-end PESO statutory licensing for Petroleum Rules 2002 (Form 15/16), Explosives Rules 2008 (LE-1 to LE-7), Gas Cylinders Rules 2016 (Form A/B) & SMPV Rules 2016 (AS-1/2/3). Fresh, Renewal, Amendment, Transfer & AutoCAD Layouts.'
+  },
+  '/peso-license': {
+    id: 'services',
+    title: 'PESO License Consultancy (Petroleum, Explosives, Gas & SMPV) | KS Chartered Engineers',
+    description: 'End-to-end PESO statutory licensing for Petroleum Rules 2002 (Form 15/16), Explosives Rules 2008 (LE-1 to LE-7), Gas Cylinders Rules 2016 (Form A/B) & SMPV Rules 2016 (AS-1/2/3).'
+  },
+  '/peso-license-consultant': {
+    id: 'services',
+    title: 'PESO License Consultancy (Petroleum, Explosives, Gas & SMPV) | KS Chartered Engineers',
+    description: 'End-to-end PESO statutory licensing for Petroleum Rules 2002 (Form 15/16), Explosives Rules 2008 (LE-1 to LE-7), Gas Cylinders Rules 2016 (Form A/B) & SMPV Rules 2016 (AS-1/2/3).'
+  },
   '/tin-shed-fabrication': { 
     id: 'fabrication-services', 
     title: 'Factory PEB Industrial Shed & Warehouse Fabrication | KS Group',
@@ -303,6 +323,9 @@ const ALIAS_CANONICAL_MAP = {
   '/fabrication': '/fabrication-services',
   '/substation-services': '/electrical-services',
   '/pipeline-stress-analysis': '/oil-gas-pipeline-stress-analysis',
+  '/peso-license-consultancy': '/services/peso-license-consultancy',
+  '/peso-license': '/services/peso-license-consultancy',
+  '/peso-license-consultant': '/services/peso-license-consultancy',
   '/inspection-services': '/third-party-inspection',
   '/tech': '/tech-products',
   '/software-products': '/tech-products',
@@ -374,7 +397,8 @@ const SERVICES_ROUTES = new Set([
   '/ht-consumer-grievance', '/fire-safety-audit',
   '/power-quality-analysis', '/plant-capacity-certificate',
   '/solar-consultancy', '/pm-surya-ghar',
-  '/oil-gas-pipeline-stress-analysis', '/pipeline-stress-analysis'
+  '/oil-gas-pipeline-stress-analysis', '/pipeline-stress-analysis',
+  '/services/peso-license-consultancy', '/peso-license-consultancy', '/peso-license', '/peso-license-consultant'
 ]);
 
 const TOOLS_ROUTES = new Set([
@@ -497,6 +521,9 @@ export default function App() {
         '/faqs': '/faq',
         '/insights': '/blog',
         '/valuation-calculator': '/calculator',
+        '/peso-license-consultancy': '/services/peso-license-consultancy',
+        '/peso-license': '/services/peso-license-consultancy',
+        '/peso-license-consultant': '/services/peso-license-consultancy',
       };
       const cleanTarget = aliasCanonicalMap[currentRoute] || currentRoute;
       const canonicalUrl = cleanTarget === '/' ? 'https://www.mscharteredengineer.com/' : `https://www.mscharteredengineer.com${cleanTarget}`;
