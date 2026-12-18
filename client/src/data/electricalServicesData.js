@@ -48,7 +48,7 @@ export const ELECTRICAL_SERVICES_LIST = [
   {
     id: 'relay-testing-service',
     category: 'testing',
-    title: 'Numerical & Numerical Relay Testing & Calibration',
+    title: 'Numerical & Electromechanical Relay Testing & Calibration',
     badge: 'Protection Relays',
     badgeColor: '#7c3aed',
     image: 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80',

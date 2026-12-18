@@ -1,6 +1,38 @@
-// Comprehensive Data Dictionary for All 24 Statutory & Engineering Services
-// Styled exactly according to Shree Kalyan Enterprises multi-card information architecture
+// Comprehensive Data Dictionary for All 24+ Statutory & Engineering Services
 // Powered by KS Chartered Engineers (IIT Roorkee Leadership)
+
+export const LICENSE_QUICK_LINKS = [
+  {
+    label: 'PESO License Consultant',
+    href: '/services/peso-license-consultancy',
+    desc: 'Petroleum, Explosives, Gas Cylinders & SMPV'
+  },
+  {
+    label: 'Explosive License Consultant',
+    href: '/services/explosive-license-consultant',
+    desc: 'Explosives Rules, Magazines & LE Forms'
+  },
+  {
+    label: 'Poison License Consultant',
+    href: '/services/poison-license-consultant',
+    desc: 'Poisons Act Storage & Possession Permits'
+  },
+  {
+    label: 'Prohibition License Consultant',
+    href: '/services/prohibition-license-consultant',
+    desc: 'Industrial Spirits, Methanol & Solvent Permits'
+  },
+  {
+    label: 'Gas Cylinder License Consultant',
+    href: '/services/gas-cylinder-license-consultant',
+    desc: 'Gas Cylinders Rules Filling & Storage'
+  },
+  {
+    label: 'SMPV Licensing Consultant',
+    href: '/services/smpv-licensing-consultant',
+    desc: 'Unfired Pressure Vessels & Cryogenic Bullets'
+  }
+];
 
 export const SERVICES_DETAILS_DATA = {
   'fire-safety-audit': {
@@ -6305,8 +6337,9 @@ export const SERVICES_DETAILS_DATA = {
     "categoryTag": "PESO Statutory Licensing",
     "heroTitle": "PESO License Consultancy Services",
     "heroSubtitle": "Statutory approvals, AutoCAD safety layout drawings, and direct liaison for Petroleum, Explosives, Gas Cylinders, and SMPV Pressure Vessels across India.",
-    "heroImage": "/services/peso/peso-hero-plant.webp",
-    "heroImageAlt": "Industrial LPG and petroleum pressure vessel installation with stainless steel manifolds under calm daylight",
+    "heroImage": "/services/license/peso-banner.png",
+    "heroImageAlt": "Industrial white vertical petroleum and hazardous storage tanks at a licensed terminal",
+    "heroBannerMode": "framed",
     "turnaround": "7–21 Working Days",
     "jurisdiction": "All PESO Circle Offices & Nagpur HQ",
     "fullTitle": "PESO License Consultancy in Jaipur & Pan-India",
@@ -6507,12 +6540,407 @@ export const SERVICES_DETAILS_DATA = {
     ],
     "ctaTitle": "Schedule Your PESO License & Drawing Consultation",
     "ctaDesc": "Get end-to-end PESO Prior Approval, Renewal, Amendment, AutoCAD Safety Layout, and Liaison support from IIT Roorkee Chartered Engineers across Rajasthan and Pan-India.",
+    "quickLinksHeading": "Quick Links",
+    "quickLinks": LICENSE_QUICK_LINKS,
     "relatedSlugs": [
         "oil-gas-pipeline-stress-analysis",
         "fire-safety-audit",
         "third-party-audit-inspection",
         "chartered-engineer-certification"
     ]
+  },
+  'explosive-license-consultant': {
+    slug: 'explosive-license-consultant',
+    code: 'explosive-license-consultant',
+    title: 'Explosive License Consultant',
+    categoryTag: 'Explosives Act, 1884 • Rules 2008',
+    heroTitle: 'Explosive License Consultant',
+    heroSubtitle: 'Statutory PESO licensing, magazine safety distance drawings, and end-to-end compliance under Explosives Rules, 2008 (Form LE-1 to LE-7).',
+    heroImage: '/services/license/explosive-banner.jpg',
+    heroImageAlt: 'Industrial explosive hazard warning placard for PESO Explosives License Consultancy',
+    heroBannerMode: 'framed',
+    turnaround: '15–45 Working Days',
+    jurisdiction: 'PESO HQ, Circle Offices & District Authorities',
+    fullTitle: 'Explosive License Consultancy in Jaipur & Pan-India',
+    lead: 'Any industry or entity dealing with fireworks, detonators, cartridges, blasting agents, or propellants must obtain a PESO license covering manufacturing, magazine storage, transportation, possession, or sale.',
+    whatIsHeading: 'Explosives Act, 1884 & Explosives Rules, 2008',
+    whatIs: 'Under the Explosives Act, 1884 and Explosives Rules, 2008, commercial or industrial handling of any quantity of Class A or Class B explosives requires statutory prior approval and a valid license from PESO (Chief Controller of Explosives) or the District Authority. KS Chartered Engineers prepares compliant magazine safety layouts, verifies statutory safety distances, compiles LE-series application dossiers, and coordinates directly with inspectors for fresh grants, renewals, and amendments.',
+    grid4AHeading: 'Explosive Product Classifications Covered',
+    grid4ACards: [
+      {
+        title: 'Class A Explosives',
+        desc: 'High-energy explosives including Gunpowder, Dynamite, Trinitrotoluene (TNT), Nitroglycerine, ANFO (Ammonium Nitrate Fuel Oil), Slurry Explosives, and Emulsion Explosives.',
+        meta: 'Blasting & Industrial Agents',
+        icon: 'AlertTriangle'
+      },
+      {
+        title: 'Class B Explosives',
+        desc: 'Fireworks, sparklers, toy caps, safety fuses, igniters, squibs, signal cartridges, cordite, paper caps, and fuse heads.',
+        meta: 'Pyrotechnics & Initiators',
+        icon: 'Flame'
+      }
+    ],
+    grid3Heading: 'Explosives Forms & Licensing Scope (LE-1 to LE-7)',
+    grid3Cards: [
+      { title: 'Form LE-1 (Manufacture)', desc: 'License for manufacturing Class A or Class B explosives; issued by PESO (Chief Controller of Explosives).', icon: 'Factory' },
+      { title: 'Form LE-2 (Magazine Storage)', desc: 'License for storage of explosives in PESO-approved magazines with compliant safety berms and distances.', icon: 'Warehouse' },
+      { title: 'Form LE-3 (Possession & Use)', desc: 'License for possession and use of explosives in mining, quarrying, and civil infrastructure projects.', icon: 'ShieldCheck' },
+      { title: 'Form LE-4 (Sale / Distribution)', desc: 'License authorizing commercial sale or authorized distribution of explosives; issued by PESO.', icon: 'FileCheck2' },
+      { title: 'Form LE-5 (Transport)', desc: 'License for road or rail transportation of explosives; issued by PESO or District Authority.', icon: 'Activity' },
+      { title: 'Form LE-6 & LE-7 (Import / Trial)', desc: 'Import/export licensing (LE-6) and trial manufacture or testing permissions (LE-7) from PESO / Ministry of Commerce.', icon: 'Compass' }
+    ],
+    grid4BHeading: 'How KS Chartered Engineers Assists',
+    grid4BCards: [
+      { title: 'Form Identification & Scope Mapping', desc: 'Identifying the exact LE-series license form aligned with your manufacturing, storage, blasting, or trading operations.' },
+      { title: 'Safety Layout & Distance Drawings', desc: 'Preparing AutoCAD magazine layouts and statutory safety distance diagrams per Explosives Rules, 2008.' },
+      { title: 'PESO & Local Authority Liaison', desc: 'Complete documentation filing and coordination with PESO circle offices and District Authorities for site inspection.' },
+      { title: 'Renewals, Amendments & Safety Audits', desc: 'Managing timely renewals (30+ days prior to expiry), license modifications, compliance audits, and explosive safety protocol advisory.' }
+    ],
+    deliverables: [
+      'Duly filled LE-series PESO application dossier (Form LE-1 to LE-7)',
+      'AutoCAD site & magazine layout plan with statutory safety distances',
+      'Identity, company ownership, and land entitlement documentation',
+      'Fire Safety NOC coordination dossier (where applicable)',
+      'Explosive safety measures & protective equipment specification list',
+      'Affidavit for safe handling and storage compliance',
+      'Renewal, modification, or license transfer filings (with previous license review)'
+    ],
+    industries: [
+      { name: 'Mining & Quarrying Sites', icon: 'Factory' },
+      { name: 'Infrastructure & Tunnel Blasting', icon: 'Building2' },
+      { name: 'Fireworks & Pyrotechnics', icon: 'Flame' },
+      { name: 'Explosive Magazines & Depots', icon: 'Warehouse' }
+    ],
+    faqs: [
+      { q: 'Who needs an explosive license?', a: 'Any company or individual involved in manufacturing, storing, transporting, selling, or using explosives must obtain a license from PESO under the Explosives Rules, 2008.' },
+      { q: 'What is the minimum quantity that requires an explosive license?', a: 'Any amount of Class A or B explosives intended for commercial or industrial use requires a license. There are no quantity exemptions in most cases.' },
+      { q: 'What are the key documents required for an explosive license?', a: 'Key documents include the duly filled LE-series form, identity and ownership proof, site layout plan with safety distances, Fire Safety NOC (if applicable), explosive safety measures and PPE list, safe handling affidavit, and previous license copy for renewals.' },
+      { q: 'What is the validity of an explosive license?', a: 'Typically 1 to 3 years depending on the form and purpose. Renewal must be initiated before expiry.' },
+      { q: 'Can I renew or modify my explosive license?', a: 'Yes. You can apply for renewal, modification, or transfer. Renewal should be initiated at least 30 days before expiry to avoid penalties. KS Chartered Engineers manages the full process.' },
+      { q: 'How long does the explosive licensing process take?', a: 'Generally 15 to 45 working days depending on application type, site readiness, and PESO inspection schedule.' }
+    ],
+    regulatoryHeading: 'Applicable Statutory Framework',
+    regulatoryActs: [
+      { title: 'Explosives Act, 1884 & Explosives Rules, 2008:', desc: 'Governs classification, magazine safety distances, LE-1 to LE-7 licensing, and inspection requirements across India.' }
+    ],
+    ctaTitle: 'Schedule Your Explosive License Consultation',
+    ctaDesc: 'Connect directly with Er. KS (B.Tech IIT Roorkee, CEng MIE) for Form LE-1 to LE-7 documentation, magazine AutoCAD layouts, and PESO liaison.',
+    quickLinksHeading: 'Quick Links',
+    quickLinks: LICENSE_QUICK_LINKS
+  },
+
+  'poison-license-consultant': {
+    slug: 'poison-license-consultant',
+    code: 'poison-license-consultant',
+    title: 'Poison License Consultant',
+    categoryTag: 'Poisons Act, 1919 • State Poison Rules',
+    heroTitle: 'Poison License Consultant',
+    heroSubtitle: 'District Collector & SDM licensing, toxic chemical classification, safe-handling affidavits, and storage layout compliance across India.',
+    heroImage: '/services/license/poison-banner.png',
+    heroImageAlt: 'Regulated toxic chemical poison bottle representing Poisons Act 1919 licensing',
+    heroBannerMode: 'framed',
+    turnaround: '15–30 Working Days',
+    jurisdiction: 'District Collector / SDM Offices (Pan-India)',
+    fullTitle: 'Poison License Consultancy in Jaipur & Pan-India',
+    lead: 'Businesses storing, selling, or using toxic chemicals and regulated reagents in industrial processes or laboratories must obtain a Poison License from the District Collector or Sub-Divisional Magistrate (SDM).',
+    whatIsHeading: 'Poisons Act, 1919 & State-Specific Poison Rules',
+    whatIs: 'Under the Poisons Act, 1919 and state-specific Poison Rules, entities possessing, trading, or consuming listed toxic chemicals—including concentrated mineral acids, cyanides, methanol, formaldehyde, and mercury or arsenic compounds—must secure a valid Poison License and maintain statutory stock registers. KS Chartered Engineers evaluates your chemical inventory, drafts safe-use affidavits, prepares storage layout plans, and coordinates with district authorities for fresh grants and renewals.',
+    grid4AHeading: 'Regulated Chemical Classifications (State Poison Rules)',
+    grid4ACards: [
+      {
+        title: 'Class A (Highly Toxic)',
+        desc: 'Cyanides (Sodium/Potassium), Mercury compounds, Nitric Acid (>70%), concentrated Sulphuric Acid, Methanol (Methyl Alcohol), and Bromine.',
+        meta: 'Strict Storage & Register Control',
+        icon: 'AlertTriangle'
+      },
+      {
+        title: 'Class B (Moderately Toxic)',
+        desc: 'Arsenic compounds, Formaldehyde, Ammonium Dichromate, concentrated Hydrochloric Acid, Carbon Tetrachloride, and Aniline.',
+        meta: 'Industrial Process & Lab Reagents',
+        icon: 'ShieldAlert'
+      },
+      {
+        title: 'Class C (Low Toxicity)',
+        desc: 'Hydrogen Peroxide (>60%), Phenol, Acetic Acid, Zinc Sulfate, Ferric Chloride, and Potassium Permanganate (subject to state schedules).',
+        meta: 'Schedule Controlled Substances',
+        icon: 'FileCheck2'
+      }
+    ],
+    grid3Heading: 'Forms & Application Workflow',
+    grid3Cards: [
+      { title: 'New Poison License Application', desc: 'State-specific application filed with the District Collector / SDM to possess, store, sell, or use listed poisons.', icon: 'FileText' },
+      { title: 'Affidavit of Safe Use', desc: 'Statutory undertaking declaring secure storage, stock accountability, and non-misuse of regulated toxic chemicals.', icon: 'ShieldCheck' },
+      { title: 'Permit for Sale / Distribution', desc: 'District Authority permit required for chemical traders and distributors supplying poison-schedule substances.', icon: 'Boxes' },
+      { title: 'Annual / Biennial Renewal', desc: 'Timely renewal filing (30+ days prior to expiry) to extend validity without operational interruption.', icon: 'Calendar' }
+    ],
+    grid4BHeading: 'How KS Chartered Engineers Assists',
+    grid4BCards: [
+      { title: 'Chemical Scope Assessment', desc: 'Evaluating whether your raw materials, acids, solvents, or lab reagents require a state Poison License.' },
+      { title: 'District Application & Affidavits', desc: 'Drafting error-free state-specific applications, safe-handling declarations, and non-misuse undertakings.' },
+      { title: 'Storage Layout & Safety Compliance', desc: 'Preparing site storage layouts, containment guidelines, and Fire Safety NOC support where mandated.' },
+      { title: 'District Office Liaison', desc: 'End-to-end coordination with Collectorate / SDM offices across states for fresh grants, renewals, and transfers.' }
+    ],
+    deliverables: [
+      'Duly filled state-specific Poison License application form',
+      'Company PAN, GST, and facility ownership / address proof dossier',
+      'Classified inventory list of toxic chemicals used or stored',
+      'Affidavit of safe handling, stock logging, and non-misuse',
+      'Site storage layout plan and Fire Safety NOC support (if required)',
+      'Previous license copy and compliance ledger (for renewals)'
+    ],
+    industries: [
+      { name: 'Chemical & Solvent Manufacturing', icon: 'Factory' },
+      { name: 'Testing & R&D Laboratories', icon: 'Activity' },
+      { name: 'Pharma & Specialty Chemicals', icon: 'HeartPulse' },
+      { name: 'Electroplating & Surface Treatment', icon: 'Cog' }
+    ],
+    faqs: [
+      { q: 'Who needs a Poison License?', a: 'Any business storing, using, or distributing toxic chemicals or laboratory reagents classified as poisons under state law must obtain a license from the District Authority.' },
+      { q: 'Which chemicals commonly require a Poison License?', a: 'Regulated toxic chemicals such as Cyanides, Nitric Acid (>70%), concentrated Sulphuric and Hydrochloric Acids, Methanol (Methyl Alcohol), Formaldehyde, Mercury/Arsenic compounds, and Hydrogen Peroxide (>60%) frequently fall under Class A/B/C state schedules.' },
+      { q: 'What are the key documents required for a Poison License?', a: 'You need the filled application form, company PAN/GST and address proof, list of chemicals stored or used, affidavit of safe handling and non-misuse, Fire Safety NOC (if required), site storage layout plan, and previous license copy for renewals.' },
+      { q: 'What is the validity of a Poison License?', a: 'It is usually valid for 1 or 2 years depending on state-specific Poison Rules. Renewal must be initiated before expiry to avoid penalties or rejection.' },
+      { q: 'How long does Poison License processing take?', a: 'Average processing takes 15 to 30 working days depending on district jurisdiction, document completeness, and department review.' },
+      { q: 'How and when should a Poison License be renewed?', a: 'Apply at least 30 days prior to expiration using your state renewal form. KS Chartered Engineers handles renewal documentation and authority follow-ups to ensure zero downtime.' }
+    ],
+    regulatoryHeading: 'Applicable Statutory Framework',
+    regulatoryActs: [
+      { title: 'Poisons Act, 1919 & State Poison Rules:', desc: 'Governs possession, sale, storage safeguards, register maintenance, and Collectorate/SDM licensing across Indian states.' }
+    ],
+    ctaTitle: 'Schedule Your Poison License Consultation',
+    ctaDesc: 'Connect with Er. KS (B.Tech IIT Roorkee, CEng MIE) for state-specific Poison License documentation, storage layouts, and Collectorate liaison.',
+    quickLinksHeading: 'Quick Links',
+    quickLinks: LICENSE_QUICK_LINKS
+  },
+
+  'prohibition-license-consultant': {
+    slug: 'prohibition-license-consultant',
+    code: 'prohibition-license-consultant',
+    title: 'Prohibition License Consultant',
+    categoryTag: 'Prohibition Act, 1949 • State Excise Rules',
+    heroTitle: 'Prohibition License Consultant',
+    heroSubtitle: 'State Excise & Prohibition permits for industrial use, storage, and transport of Methanol, Ethanol, Denatured Spirit, and Rectified Spirit.',
+    heroImage: '/services/license/prohibition-banner.png',
+    heroImageAlt: 'Prohibition Act 1949 legal gavel and statutory rulebooks banner',
+    heroBannerMode: 'framed',
+    turnaround: '15–30 Working Days',
+    jurisdiction: 'State Prohibition & Excise Departments',
+    fullTitle: 'Prohibition License Consultancy in Jaipur & Pan-India',
+    lead: 'In prohibition-enforced states, industries and laboratories utilizing alcohol-based chemicals such as Methanol, Ethanol, or Denatured Spirit require statutory Prohibition and Excise permits for lawful procurement, storage, and manufacturing use.',
+    whatIsHeading: 'Prohibition Act, 1949 & State Excise Regulations',
+    whatIs: 'Under the Prohibition Act, 1949 and State Excise Rules, possession, intra-state/inter-state transport, and industrial consumption of restricted alcohol-based solvents and spirits require formal Prohibition Department licensing. Unlicensed storage or transit can invite seizure and plant closure. KS Chartered Engineers structures quota justifications, storage layouts, safe-use affidavits, and Excise liaison for uninterrupted compliance.',
+    grid4AHeading: 'Commonly Regulated Alcohol-Based Substances',
+    grid4ACards: [
+      {
+        title: 'Methanol & Denatured Spirit',
+        desc: 'Industrial consumption permits, safe storage clearances, and transit passes for Methyl Alcohol (Methanol) and Denatured Spirit.',
+        meta: 'Industrial Solvents & Synthesis',
+        icon: 'Flame'
+      },
+      {
+        title: 'Ethanol, RS & Absolute Alcohol',
+        desc: 'Excise and Prohibition licensing for Ethyl Alcohol, Rectified Spirit (RS), Absolute Alcohol, and production-grade Industrial Alcohol.',
+        meta: 'Pharma, Labs & Chemical Processes',
+        icon: 'Gauge'
+      }
+    ],
+    grid3Heading: 'Prohibition Permits & Application Forms',
+    grid3Cards: [
+      { title: 'Industrial Usage Permit', desc: 'Application for companies using Methanol, Ethanol, or spirit in manufacturing; issued by Prohibition & Excise Department.', icon: 'Factory' },
+      { title: 'Possession & Storage Permit', desc: 'Site storage license issued by District Collector / Excise Officer specifying approved vessel and drum storage capacity.', icon: 'Warehouse' },
+      { title: 'Transit Pass / Transport Permit', desc: 'Statutory movement authorization for transporting industrial alcohol within or across prohibition state borders.', icon: 'Activity' },
+      { title: 'Annual License Renewal', desc: 'Yearly renewal filing before expiry with consumption reconciliation and safety compliance records.', icon: 'Calendar' }
+    ],
+    grid4BHeading: 'How KS Chartered Engineers Assists',
+    grid4BCards: [
+      { title: 'License & Permit Classification', desc: 'Identifying exact industrial usage, storage, or transit permits required for your chemical process.' },
+      { title: 'Excise Department Submission', desc: 'Preparing complete application packs, process consumption justifications, and safety affidavits.' },
+      { title: 'Facility Storage Layout & Audits', desc: 'Drafting compliant storage layout drawings and organizing documentation audits prior to officer inspection.' },
+      { title: 'Multi-State Inspection Liaison', desc: 'Coordinating directly with State Prohibition and Excise offices during site verification, renewals, and amendments.' }
+    ],
+    deliverables: [
+      'Filled Prohibition & Excise Department application dossier',
+      'PAN, GST, and company incorporation / factory registration records',
+      'Technical note detailing alcohol grade, annual quantity, and process purpose',
+      'Safety affidavit affirming proper industrial use and zero diversion',
+      'Site storage layout plan (for onsite bulk or drum storage)',
+      'Previous license and consumption log copies (for annual renewals)'
+    ],
+    industries: [
+      { name: 'Pharmaceuticals & API Units', icon: 'HeartPulse' },
+      { name: 'Resins, Paints & Chemicals', icon: 'Factory' },
+      { name: 'R&D & Quality Control Labs', icon: 'Activity' },
+      { name: 'Specialty Solvent Users', icon: 'Building2' }
+    ],
+    faqs: [
+      { q: 'Who needs a Prohibition License?', a: 'Any company or laboratory using alcohol-based substances such as Methanol, Ethanol, or Denatured Spirit in prohibition-enforced states (e.g., Gujarat, Bihar, Mizoram) must obtain a Prohibition License.' },
+      { q: 'What is the processing time for a Prohibition License?', a: 'Typically 15 to 30 working days depending on state location, site inspection, and Excise Department workload.' },
+      { q: 'What documents are required for a Prohibition License?', a: 'Required records include the application form, PAN/GST and company registration, alcohol type/quantity/purpose details, safety affidavit for proper use, onsite storage layout plan, and previous license copy for renewals.' },
+      { q: 'What happens if I use Methanol or spirit without a license?', a: 'Unauthorized use, storage, or transport in a prohibition state can trigger material seizure, legal prosecution, heavy penalties, or plant shutdown under the Prohibition Act.' },
+      { q: 'What is the validity of a Prohibition License?', a: 'Most Prohibition Licenses are valid for 1 year and must be renewed annually prior to expiry.' },
+      { q: 'Can KS Chartered Engineers assist across multiple prohibition states?', a: 'Yes. We provide licensing documentation, storage layout engineering, and liaison support across all prohibition-enforced states in India.' }
+    ],
+    regulatoryHeading: 'Applicable Statutory Framework',
+    regulatoryActs: [
+      { title: 'Prohibition Act, 1949 & State Excise Rules:', desc: 'Governs industrial alcohol, Methanol, Ethanol, and Denatured Spirit possession, transit passes, and annual quotas.' }
+    ],
+    ctaTitle: 'Schedule Your Prohibition License Consultation',
+    ctaDesc: 'Connect directly with Er. KS (B.Tech IIT Roorkee, CEng MIE) for Methanol/Ethanol Excise permits, storage layouts, and annual renewals.',
+    quickLinksHeading: 'Quick Links',
+    quickLinks: LICENSE_QUICK_LINKS
+  },
+
+  'gas-cylinder-license-consultant': {
+    slug: 'gas-cylinder-license-consultant',
+    code: 'gas-cylinder-license-consultant',
+    title: 'Gas Cylinder License Consultant',
+    categoryTag: 'Gas Cylinders Rules, 2016 • PESO',
+    heroTitle: 'Gas Cylinder License Consultant',
+    heroSubtitle: 'PESO Form A, B, C & D approvals, AutoCAD cylinder godown layouts, and TPIA coordination under Gas Cylinders Rules, 2016.',
+    heroImage: '/services/license/gas-cylinder-banner.png',
+    heroImageAlt: 'Industrial gas cylinder filling station and manifold racks under Gas Cylinders Rules',
+    heroBannerMode: 'framed',
+    turnaround: '30–45 Working Days',
+    jurisdiction: 'PESO Circle Offices & Nagpur HQ',
+    fullTitle: 'Gas Cylinder License Consultancy in Jaipur & Pan-India',
+    lead: 'Organizations involved in storing, filling, revalidating, trading, or importing compressed gas cylinders beyond exempted thresholds must secure statutory PESO licensing under the Gas Cylinders Rules, 2016.',
+    whatIsHeading: 'Gas Cylinders Rules, 2016 (Under Explosives Act, 1884)',
+    whatIs: 'The Gas Cylinders Rules, 2016 regulate compressed, liquefied, and dissolved gases in cylinders—including Oxygen, Nitrogen, Acetylene, Argon, Hydrogen, CO2, LPG, Ammonia, Chlorine, and Helium. From shed ventilation, segregation zones, and flameproof electrical layouts to TPIA cylinder testing and Form A/B licensing, KS Chartered Engineers manages complete engineering and PESO clearances.',
+    grid4AHeading: 'Regulated Gases Under Gas Cylinders Rules',
+    grid4ACards: [
+      {
+        title: 'Industrial & Welding Gases',
+        desc: 'Oxygen (O2), Nitrogen (N2), Acetylene (C2H2), Argon, Hydrogen (H2), Helium, and high-pressure Compressed Air.',
+        meta: 'Manufacturing, Welding & Labs',
+        icon: 'Boxes'
+      },
+      {
+        title: 'Liquefied & Process Gases',
+        desc: 'LPG (Liquefied Petroleum Gas), Carbon Dioxide (CO2), Ammonia, and Chlorine storage sheds, manifolds, and filling stations.',
+        meta: 'Cold Storage, Pharma & Bottling',
+        icon: 'Gauge'
+      }
+    ],
+    grid3Heading: 'PESO Gas Cylinder License Forms',
+    grid3Cards: [
+      { title: 'Form A (Possession & Storage)', desc: 'PESO license for possession and storage of filled or empty compressed gas cylinders above threshold quantity.', icon: 'Warehouse' },
+      { title: 'Form B (Cylinder Filling)', desc: 'PESO license authorizing compressed gas bottling and cylinder filling operations at approved stations.', icon: 'Factory' },
+      { title: 'Form C (Testing & Revalidation)', desc: 'Authorization for hydrostatic stretch testing, ultrasonic inspection, and cylinder revalidation stations.', icon: 'ShieldCheck' },
+      { title: 'Form D & Renewals', desc: 'Import/export cylinder permissions (Form D via PESO/DGFT) and periodic 1–3 year license renewals.', icon: 'FileCheck2' }
+    ],
+    grid4BHeading: 'How KS Chartered Engineers Assists',
+    grid4BCards: [
+      { title: 'License Type & Capacity Sizing', desc: 'Determining exact Form A/B/C/D eligibility based on gas category, water capacity, and cylinder counts.' },
+      { title: 'Drawings & Safety Dossier', desc: 'Preparing PESO-compliant AutoCAD godown/filling plant layouts, safety zones, and electrical zoning plans.' },
+      { title: 'PESO & TPIA Coordination', desc: 'Liaising with PESO Circle Offices for inspections and coordinating with PESO-approved TPIAs for cylinder revalidation.' },
+      { title: 'New Plants, Expansions & Renewals', desc: 'End-to-end support for greenfield bottling units, capacity expansions, amendments, and timely renewals.' }
+    ],
+    deliverables: [
+      'Completed PESO Form A, B, C, or D application submission',
+      'AutoCAD cylinder storage / filling plant site layout drawing',
+      'Ownership deed or registered lease agreement documentation',
+      'Fire NOC dossier and cylinder valve/specification datasheets',
+      'Firm PAN, GST, and incorporation / partnership records',
+      'TPIA safety, hydrotest, and compliance certificates (and prior license for renewals)'
+    ],
+    industries: [
+      { name: 'Gas Filling & Bottling Plants', icon: 'Factory' },
+      { name: 'Hospitals & Medical Oxygen', icon: 'HeartPulse' },
+      { name: 'Welding, Fabrication & Auto', icon: 'Wrench' },
+      { name: 'Ammonia & Cold Chain Plants', icon: 'Warehouse' }
+    ],
+    faqs: [
+      { q: 'Who needs a gas cylinder license?', a: 'Any company or facility storing, filling, or handling compressed gases in cylinders above prescribed exempted thresholds must obtain a PESO license under the Gas Cylinders Rules, 2016.' },
+      { q: 'How long does it take to get a gas cylinder license?', a: 'Approval typically takes 30 to 45 working days depending on license form, site readiness, and PESO document/inspection verification.' },
+      { q: 'What are the key documents required?', a: 'Key documents include Application Form (A, B, or C), AutoCAD site layout plan, ownership or lease agreement, Fire NOC (if applicable), cylinder specification details, PAN/GST/firm registration, safety certificates, and previous license copy for renewals.' },
+      { q: 'What is the validity of a gas cylinder license?', a: 'Gas cylinder licenses are typically valid for 1 to 3 years depending on the license category and must be renewed prior to expiry.' },
+      { q: 'What happens if cylinders are stored without a PESO license?', a: 'Unauthorized storage or filling above threshold quantities can lead to legal penalties, fines, sealing of premises, and suspension of plant operations.' },
+      { q: 'Can KS Chartered Engineers assist with cylinder testing and revalidation?', a: 'Yes. We coordinate with PESO-approved Third-Party Inspection Agencies (TPIAs) for cylinder testing and ensure ongoing statutory compliance.' }
+    ],
+    regulatoryHeading: 'Applicable Statutory Framework',
+    regulatoryActs: [
+      { title: 'Gas Cylinders Rules, 2016 (Explosives Act, 1884):', desc: 'Regulates cylinder manufacturing, Form A storage, Form B filling, Form C revalidation, Form D import/export, and safety distances.' }
+    ],
+    ctaTitle: 'Schedule Your Gas Cylinder License Consultation',
+    ctaDesc: 'Connect directly with Er. KS (B.Tech IIT Roorkee, CEng MIE) for Form A/B/C/D filings, AutoCAD shed layouts, and PESO approvals.',
+    quickLinksHeading: 'Quick Links',
+    quickLinks: LICENSE_QUICK_LINKS
+  },
+
+  'smpv-licensing-consultant': {
+    slug: 'smpv-licensing-consultant',
+    code: 'smpv-licensing-consultant',
+    title: 'SMPV Licensing Consultant',
+    categoryTag: 'SMPV (U) Rules, 2016 • PESO',
+    heroTitle: 'SMPV Licensing Consultant',
+    heroSubtitle: 'PESO Rule 33 vessel design approval, Form AS static/mobile storage licensing, and ISO tank container clearances under SMPV (U) Rules, 2016.',
+    heroImage: '/services/license/smpv-banner.png',
+    heroImageAlt: 'Horizontal white SMPV pressure vessel storage bullets with access catwalk and safety risers',
+    heroBannerMode: 'framed',
+    turnaround: '30–45 Working Days',
+    jurisdiction: 'PESO Nagpur HQ & Circle Offices',
+    fullTitle: 'SMPV(U) License Consultancy in Jaipur & Pan-India',
+    lead: 'Industries importing, fabricating, transporting, or operating static bullets, cryogenic tanks, or ISO containers for LPG, CNG, LNG, Ammonia, Hydrogen, or CO2 must secure PESO design and operational approvals under SMPV (U) Rules, 2016.',
+    whatIsHeading: 'Static and Mobile Pressure Vessels (Unfired) Rules, 2016',
+    whatIs: 'The SMPV (U) Rules, 2016 govern every stage of unfired pressurized gas containment—from mandatory Rule 33 vessel design approval at PESO Nagpur HQ and TPIA Quality Assurance Plan (QAP) verification to Form AS static site licensing and Rule 47/48 mobile road tanker permissions. KS Chartered Engineers delivers integrated mechanical layout engineering, CAESAR II piping stress checks, and PESO regulatory approvals.',
+    grid4AHeading: 'Common SMPV & ISO Pressure Vessel Applications',
+    grid4ACards: [
+      {
+        title: 'Static Bullets & Cryogenic Storage',
+        desc: 'Site layout approval and Form AS licensing for LPG mounds, bullets, Hydrogen/Nitrogen/CO2/LNG cryogenic vessels, and Ammonia tanks.',
+        meta: 'Plant Storage & Process Feed',
+        icon: 'Gauge'
+      },
+      {
+        title: 'ISO Tank Containers & Mobile Tankers',
+        desc: 'Rule 33 design review, import permission, and Rule 47/48 transport approvals for multimodal ISO tank containers and bulk gas tankers.',
+        meta: 'Import, Fabrication & Fleet',
+        icon: 'Activity'
+      }
+    ],
+    grid3Heading: 'SMPV Forms & Statutory Approvals',
+    grid3Cards: [
+      { title: 'Rule 33 Design Approval', desc: 'Mandatory PESO Nagpur approval for new pressure vessel designs prior to domestic fabrication or foreign import.', icon: 'Compass' },
+      { title: 'SMPV Form AS (Storage / Use)', desc: 'License issued by Chief Controller of Explosives (PESO) for installation and operation of static pressure vessels or ISO tanks.', icon: 'Warehouse' },
+      { title: 'Vessel Import Permission', desc: 'Statutory PESO import clearance for overseas ISO containers, cryogenic skids, and ASME/TPED pressure vessels.', icon: 'FileCheck2' },
+      { title: 'Rule 47 / 48 Transport License', desc: 'Mobile pressure vessel road transport licensing in coordination with PESO and Regional Transport Offices (RTO).', icon: 'ShieldCheck' }
+    ],
+    grid4BHeading: 'How KS Chartered Engineers Assists',
+    grid4BCards: [
+      { title: 'Rule 33 Design & QAP Support', desc: 'Reviewing pressure vessel fabrication drawings, ASME calculations, and QAP packs for Rule 33 PESO submission.' },
+      { title: 'Site Layouts & Piping Engineering', desc: 'Preparing AutoCAD safety distance plans, dyke/mound details, and CAESAR II piping stress studies.' },
+      { title: 'TPIA & Import Documentation', desc: 'Coordinating with PESO-recognized Third-Party Inspection Agencies (TPED/ASME/CE verification) and import filings.' },
+      { title: 'Inspections, Expansions & Renewals', desc: 'Liaising with PESO Nagpur and Circle Offices for fast-track commissioning, capacity expansions, and periodic audits.' }
+    ],
+    deliverables: [
+      'Vessel design drawings, wall thickness & ASME mechanical calculations',
+      'Third-Party Inspection (TPIA / TPED / ASME / CE) test certificates',
+      'Import invoice, packing list, and customs clearance pack (for imported vessels)',
+      'AutoCAD static site installation layout showing safety distances',
+      'Company registration, PAN, GST, and prior license records (for renewals/expansions)',
+      'Safety relief valve calibration & hydrotest verification dossier'
+    ],
+    industries: [
+      { name: 'LPG / CNG / LNG Plants & Skids', icon: 'Flame' },
+      { name: 'ISO Tank Importers & Logistics', icon: 'Activity' },
+      { name: 'Cryogenic Air Separation Units', icon: 'Gauge' },
+      { name: 'Pressure Vessel Fabricators', icon: 'Factory' }
+    ],
+    faqs: [
+      { q: 'Who needs an SMPV(U) PESO license?', a: 'Any company importing, manufacturing, transporting, or operating static pressure vessels, cryogenic tanks, or ISO containers for industrial/hazardous gases must obtain a PESO license under the SMPV (U) Rules, 2016.' },
+      { q: 'What is Rule 33 design approval?', a: 'Rule 33 under the SMPV Rules mandates that every new pressure vessel design—whether fabricated in India or imported—must be reviewed and approved by PESO before manufacture, import, or installation.' },
+      { q: 'What documents are required for SMPV licensing?', a: 'Key documents include vessel design drawings and calculations, TPIA certificates (TPED/ASME/CE), import invoice and customs records (if imported), site installation layout for static vessels, company registration/PAN/GST, and existing license for renewals or expansions.' },
+      { q: 'What is the validity of an SMPV license?', a: 'SMPV licenses are typically valid for 1 to 3 years depending on vessel type, service gas, and inspection schedule.' },
+      { q: 'Can KS Chartered Engineers handle both Rule 33 design approval and site licensing?', a: 'Yes. We manage the complete workflow from Rule 33 design filing and import clearance to AutoCAD site layouts, TPIA coordination, Form AS grant, and renewals.' }
+    ],
+    regulatoryHeading: 'Applicable Statutory Framework',
+    regulatoryActs: [
+      { title: 'SMPV (Unfired) Rules, 2016:', desc: 'Regulates Rule 33 vessel design approvals, Form AS static storage licenses, import permits, and Rule 47/48 mobile pressure vessel transport.' },
+      { title: 'Model Fire Services Act, 1957 & CEA Safety Norms:', desc: 'Governs fire protection readiness, hydrant distances, and hazardous area electrical safety around pressure vessels.' }
+    ],
+    ctaTitle: 'Schedule Your SMPV(U) License & Design Consultation',
+    ctaDesc: 'Connect directly with Er. KS (B.Tech IIT Roorkee, CEng MIE) for Rule 33 design filings, Form AS static licensing, and ISO tank approvals.',
+    quickLinksHeading: 'Quick Links',
+    quickLinks: LICENSE_QUICK_LINKS
   },
 };
 
@@ -6571,9 +6999,17 @@ export const SERVICE_SLUG_ALIASES = {
   'peso-license-consultant': 'peso-license-consultancy',
   'peso-consultancy': 'peso-license-consultancy',
   'petroleum-license': 'peso-license-consultancy',
-  'explosive-license': 'peso-license-consultancy',
-  'smpv-license': 'peso-license-consultancy',
-  'gas-cylinder-license': 'peso-license-consultancy'
+  'explosive-license': 'explosive-license-consultant',
+  'explosive-license-consultant': 'explosive-license-consultant',
+  'poison-license': 'poison-license-consultant',
+  'poison-license-consultant': 'poison-license-consultant',
+  'prohibition-license': 'prohibition-license-consultant',
+  'prohibition-license-consultant': 'prohibition-license-consultant',
+  'smpv-license': 'smpv-licensing-consultant',
+  'smpv-license-consultant': 'smpv-licensing-consultant',
+  'smpv-licensing-consultant': 'smpv-licensing-consultant',
+  'gas-cylinder-license': 'gas-cylinder-license-consultant',
+  'gas-cylinder-license-consultant': 'gas-cylinder-license-consultant'
 };
 
 export function getServiceDetails(slug) {

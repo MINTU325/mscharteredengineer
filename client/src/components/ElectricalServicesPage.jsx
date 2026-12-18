@@ -1,947 +1,1664 @@
-import React, { useState, useMemo, useEffect, useRef } from 'react';
-import { 
-  Zap, 
-  ShieldCheck, 
-  Wrench, 
-  Activity, 
-  Cpu, 
-  AlertTriangle, 
-  Building2, 
-  Search, 
-  CheckCircle2, 
-  ArrowRight, 
-  Phone, 
-  MessageSquare, 
-  Layers, 
-  Clock, 
-  Award, 
-  FileText, 
-  Check, 
-  ExternalLink,
+import React, { useState, useMemo, useEffect } from 'react';
+import {
+  Activity,
+  ArrowLeft,
+  ArrowRight,
+  Check,
   ChevronDown,
-  Sparkles,
+  Cpu,
   Flame,
-  Gauge,
-  SlidersHorizontal,
-  Home,
+  MessageSquare,
+  Phone,
+  Search,
+  ShieldCheck,
   X
 } from 'lucide-react';
 import { SERVICE_CATEGORIES, ELECTRICAL_SERVICES_LIST } from '../data/electricalServicesData';
+import { LICENSE_QUICK_LINKS } from '../data/servicesDetailsData';
+
+const HERO_SUBSTATION_IMAGE =
+  'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1400&q=80';
+
+const SHORT_CATEGORY_LABELS = {
+  all: 'All Services',
+  testing: 'Testing & Calibration',
+  installation: 'Substation Erection',
+  maintenance: 'Maintenance & AMC',
+  filtration: 'Oil & OLTC',
+  cable: 'HT/LT Cabling',
+  safety: 'Safety & CEIG',
+  contracting: 'Turnkey EPC'
+};
+
+const INSTRUMENT_SPEC_ROWS = [
+  {
+    code: 'INST-01',
+    icon: Cpu,
+    title: 'High-Speed Breaker Analyzers',
+    spec: '100A / 200A DCRM',
+    detail:
+      'Multi-channel digital timing and dynamic contact resistance meters verifying millisecond closing/opening sync and contact bounce.'
+  },
+  {
+    code: 'INST-02',
+    icon: Flame,
+    title: 'FLIR Radiometric Thermography',
+    spec: 'NETA Delta-T Class',
+    detail:
+      'Non-contact live infrared scanning across switchboards, busbars, and cable terminations to flag loose joints before failure.'
+  },
+  {
+    code: 'INST-03',
+    icon: Activity,
+    title: '100kV Automatic Oil BDV Kits',
+    spec: 'IS 6792 / IEC 60156',
+    detail:
+      'Microprocessor breakdown voltage test sets paired with 6,000 LPH high-vacuum dehydration rigs to restore oil dielectric > 70 kV.'
+  },
+  {
+    code: 'INST-04',
+    icon: ShieldCheck,
+    title: 'CEIG & DISCOM Statutory Liaisoning',
+    spec: 'CEA Regs 2010 / 2023',
+    detail:
+      'Chartered Engineer certification, SLD verification, and energization clearances before the Chief Electrical Inspector to Government.'
+  }
+];
+
+const ELECTRICAL_FAQS = [
+  {
+    q: 'How frequently should industrial transformer oil filtration be carried out?',
+    a: 'As per IS 1866 and CBIP guidelines, transformer oil should be tested annually for Breakdown Voltage (BDV) and moisture content. If BDV falls below 40 kV for 11kV/33kV transformers or moisture exceeds 20 ppm, high-vacuum filtration is required to prevent internal flashover and insulation degradation.'
+  },
+  {
+    q: 'What instruments and standards do you follow for High Voltage Circuit Breaker testing?',
+    a: 'We deploy NABL-calibrated 100A/200A digital contact resistance meters, multi-channel circuit breaker timing analyzers, and 80kV AC Hi-Pot test sets complying with IEC 62271-100 and IS 13118. Complete timing, bounce, and dynamic resistance reports are issued.'
+  },
+  {
+    q: 'Can you assist in statutory CEIG approval for new substation installations?',
+    a: 'Yes. As Corporate Members of the Institution of Engineers (India) and registered Chartered Engineers, we prepare compliant Single Line Diagrams (SLD), verify earthing step and touch potentials, conduct pre-commissioning tests, and manage Chief Electrical Inspector (CEIG) energization filings.'
+  },
+  {
+    q: 'Do you offer emergency mobile transformer oil filtration and repair support?',
+    a: 'Yes. Our mobile high-vacuum oil dehydration plants (up to 6,000 LPH) mobilize directly to factories and substations across Rajasthan, Delhi NCR, Gujarat, and neighboring industrial belts on rapid turnaround notice.'
+  }
+];
 
 export default function ElectricalServicesPage({ onOpenQuote, onNavigateHome }) {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeServiceId, setActiveServiceId] = useState(ELECTRICAL_SERVICES_LIST[0]?.id || null);
+  const [expandedMobileId, setExpandedMobileId] = useState(ELECTRICAL_SERVICES_LIST[0]?.id || null);
   const [expandedFaq, setExpandedFaq] = useState(null);
-  const [categoryDropdownOpen, setCategoryDropdownOpen] = useState(false);
-  const [navVisible, setNavVisible] = useState(true);
-  const [windowWidth, setWindowWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1200);
-  const lastScrollY = useRef(0);
 
-  const isMobile = windowWidth <= 768;
-  const isSmallMobile = windowWidth <= 480;
-
-  // Sync window width for accurate desktop/mobile responsive rendering
-  useEffect(() => {
-    const handleResize = () => setWindowWidth(window.innerWidth);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  // Sync with Navbar scroll hide/show state
-  useEffect(() => {
-    let ticking = false;
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const currentScrollY = window.scrollY;
-          const diff = currentScrollY - lastScrollY.current;
-
-          if (currentScrollY <= 60) {
-            setNavVisible(true);
-          } else if (diff > 8) {
-            // Scrolling down -> Navbar is hidden, HUD moves to top: 0
-            setNavVisible(false);
-          } else if (diff < -8) {
-            // Scrolling up -> Navbar is visible, HUD moves below Navbar
-            setNavVisible(true);
-          }
-
-          lastScrollY.current = currentScrollY;
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Compute exact sticky top offset
-  // Mobile navbar (.navbar-inner) is 56px, top-bar is hidden.
-  // Desktop navbar is ~100px (top-bar ~36px + navbar 64px).
-  const stickyTop = navVisible ? (isMobile ? '56px' : '100px') : '0px';
-
-  // Close dropdown on outside click
-  useEffect(() => {
-    const handleOutsideClick = (e) => {
-      if (!e.target.closest('.category-hud-container')) {
-        setCategoryDropdownOpen(false);
-      }
-    };
-    if (categoryDropdownOpen) {
-      document.addEventListener('click', handleOutsideClick);
-    }
-    return () => document.removeEventListener('click', handleOutsideClick);
-  }, [categoryDropdownOpen]);
-
-  // Mount scroll & AOS initialization
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    if (window.AOS) {
-      window.AOS.refresh();
-    }
+    document.title = 'Electrical & Substation Engineering Services | KS Chartered Engineers';
   }, []);
 
-  // Pre-calculate item counts per category
   const categoryCounts = useMemo(() => {
     const counts = { all: ELECTRICAL_SERVICES_LIST.length };
-    ELECTRICAL_SERVICES_LIST.forEach(s => {
+    ELECTRICAL_SERVICES_LIST.forEach((s) => {
       counts[s.category] = (counts[s.category] || 0) + 1;
     });
     return counts;
   }, []);
 
-  // Filter services by category and search query
   const filteredServices = useMemo(() => {
-    return ELECTRICAL_SERVICES_LIST.filter(service => {
+    const q = searchQuery.trim().toLowerCase();
+    return ELECTRICAL_SERVICES_LIST.filter((service) => {
       const matchesCategory = selectedCategory === 'all' || service.category === selectedCategory;
-      const matchesSearch = 
-        searchQuery === '' ||
-        service.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        service.shortDesc.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        service.standards.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        service.features.some(f => f.toLowerCase().includes(searchQuery.toLowerCase()));
-
-      return matchesCategory && matchesSearch;
+      if (!matchesCategory) return false;
+      if (!q) return true;
+      return (
+        service.title.toLowerCase().includes(q) ||
+        service.shortDesc.toLowerCase().includes(q) ||
+        service.standards.toLowerCase().includes(q) ||
+        service.suitableFor.toLowerCase().includes(q) ||
+        service.features.some((f) => f.toLowerCase().includes(q))
+      );
     });
   }, [selectedCategory, searchQuery]);
 
-  // WhatsApp click handler
+  const activeService = useMemo(() => {
+    return (
+      filteredServices.find((s) => s.id === activeServiceId) ||
+      filteredServices[0] ||
+      null
+    );
+  }, [filteredServices, activeServiceId]);
+
+  useEffect(() => {
+    if (filteredServices.length > 0 && !filteredServices.some((s) => s.id === expandedMobileId)) {
+      setExpandedMobileId(filteredServices[0].id);
+    }
+  }, [filteredServices, expandedMobileId]);
+
+  const handleRowSelect = (serviceId) => {
+    setActiveServiceId(serviceId);
+    setExpandedMobileId((prev) => (prev === serviceId ? null : serviceId));
+  };
+
   const handleWhatsAppInquiry = (serviceName) => {
-    const message = encodeURIComponent(`Hello KS Chartered Engineers, I am interested in your "${serviceName}". Please share details and quotation.`);
+    const message = encodeURIComponent(
+      `Hello Er. KS, I want details and a quotation for "${serviceName}".`
+    );
     window.open(`https://wa.me/919158658885?text=${message}`, '_blank', 'noopener,noreferrer');
   };
 
-  const selectedCategoryObj = SERVICE_CATEGORIES.find(c => c.id === selectedCategory);
-
-  const faqs = [
-    {
-      q: 'How frequently should industrial transformer oil filtration be carried out?',
-      a: 'As per IS 1866 and CBIP guidelines, transformer oil should be tested annually for Breakdown Voltage (BDV) and moisture content. If the BDV falls below 40 kV (for 11kV/33kV transformers) or moisture exceeds 20 ppm, high-vacuum filtration is mandatory to prevent internal flashover and coil breakdown.'
-    },
-    {
-      q: 'What instruments and standards do you follow for High Voltage Circuit Breaker testing?',
-      a: 'We use calibrated digital contact resistance meters (100A/200A), high-speed multi-channel circuit breaker timing analyzers, and 80kV AC Hi-Pot test sets complying with IEC 62271-100 and IS 13118 standards. Full timing, bounce, and dynamic resistance reports are issued.'
-    },
-    {
-      q: 'Can you assist in statutory CEIG approval for new substation installations?',
-      a: 'Yes. Being Corporate Members of the Institution of Engineers (India) and registered Chartered Engineers, we prepare compliant Single Line Diagrams (SLD), verify earthing step/touch potential, perform pre-commissioning tests, and represent filings for Chief Electrical Inspector to Government (CEIG) energization clearance.'
-    },
-    {
-      q: 'Do you offer emergency mobile transformer oil filtration and repair support?',
-      a: 'Yes. Our specialized mobile high-vacuum oil dehydration plants (up to 6000 LPH) can be deployed directly to your factory or substation across Rajasthan, Delhi NCR, Gujarat, and neighboring states on rapid turnaround notice.'
-    }
-  ];
+  const getCategoryName = (catId) => {
+    return SERVICE_CATEGORIES.find((c) => c.id === catId)?.name || 'Electrical Engineering';
+  };
 
   return (
-    <div 
-      className="electrical-services-page" 
-      style={{ 
-        background: '#f8fafc', 
-        color: '#e2e8f0', 
-        minHeight: '100vh', 
-        paddingBottom: isMobile ? '100px' : '80px',
-        overflowX: 'hidden',
-        width: '100%'
-      }}
-    >
-      
-      {/* ── BREADCRUMB & HERO SECTION ── */}
-      <section style={{ 
-        position: 'relative', 
-        padding: isMobile ? '75px 16px 36px' : '110px 20px 48px', 
-        background: '#f8fafc',
-        borderBottom: '1px solid #e2e8f0'
-      }}>
-        <div className="container" style={{ maxWidth: '1240px', margin: '0 auto', padding: 0 }} data-aos="fade-up">
-          
-          {/* Breadcrumb */}
-          <div style={{ 
-            display: 'flex', 
-            alignItems: 'center', 
-            gap: '6px', 
-            fontSize: isMobile ? '0.78rem' : '0.85rem', 
-            color: '#475569', 
-            marginBottom: '16px',
-            flexWrap: 'wrap'
-          }}>
-            <button 
-              onClick={onNavigateHome} 
-              style={{ background: 'transparent', border: 'none', color: '#0284c7', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', padding: 0, fontWeight: 500 }}
-            >
-              <Home size={13} /> Home
+    <div className="es-page">
+      <style>{`
+        .es-page {
+          --es-navy: #0b1324;
+          --es-navy-raised: #131f38;
+          --es-white: #ffffff;
+          --es-slate: #f5f7fa;
+          --es-raised: #eceff4;
+          --es-ink: #111827;
+          --es-secondary: #475569;
+          --es-muted: #64748b;
+          --es-accent: #0284c7;
+          --es-accent-dark: #0369a1;
+          --es-sky: #38bdf8;
+          --es-hairline: rgba(17, 24, 39, 0.1);
+          --es-hairline-dark: rgba(255, 255, 255, 0.14);
+          --es-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+          background: var(--es-white);
+          color: var(--es-ink);
+          min-height: 100vh;
+          font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+          font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+          overflow-x: clip;
+        }
+
+        .es-wrap {
+          max-width: 1140px;
+          margin: 0 auto;
+          padding-left: 24px;
+          padding-right: 24px;
+        }
+
+        .es-mono {
+          font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-variant-numeric: tabular-nums;
+        }
+
+        /* Top Bar */
+        .es-topbar {
+          background: var(--es-navy);
+          border-bottom: 1px solid var(--es-hairline-dark);
+          padding: 12px 0;
+        }
+
+        .es-topbar-inner {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          flex-wrap: wrap;
+        }
+
+        .es-breadcrumb {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 13px;
+          color: #94a3b8;
+        }
+
+        .es-breadcrumb button {
+          background: none;
+          border: none;
+          padding: 0;
+          color: #cbd5e1;
+          font-size: 13px;
+          cursor: pointer;
+          transition: color 160ms var(--es-ease);
+        }
+
+        .es-breadcrumb button:hover {
+          color: #ffffff;
+        }
+
+        .es-btn-top {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          height: 32px;
+          padding: 0 12px;
+          background: rgba(255, 255, 255, 0.08);
+          border: 1px solid var(--es-hairline-dark);
+          border-radius: 6px;
+          color: #f8fafc;
+          font-size: 12px;
+          font-weight: 500;
+          cursor: pointer;
+          transition: background-color 160ms var(--es-ease);
+        }
+
+        .es-btn-top:hover {
+          background: rgba(255, 255, 255, 0.14);
+        }
+
+        /* 1. Asymmetric Dark Architectural Hero */
+        .es-hero {
+          background: var(--es-navy);
+          color: #f8fafc;
+          border-bottom: 1px solid var(--es-hairline-dark);
+          overflow: hidden;
+        }
+
+        .es-hero-grid {
+          display: grid;
+          grid-template-columns: 1.08fr 0.92fr;
+          align-items: stretch;
+          min-height: 440px;
+        }
+
+        .es-hero-copy {
+          padding: 48px 40px 48px 0;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          position: relative;
+          z-index: 2;
+        }
+
+        .es-eyebrow {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 13px;
+          font-weight: 500;
+          color: var(--es-sky);
+          margin-bottom: 16px;
+        }
+
+        .es-eyebrow-dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: var(--es-sky);
+          flex-shrink: 0;
+        }
+
+        .es-hero-title {
+          font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+          font-size: clamp(32px, 3.8vw, 48px);
+          font-weight: 500;
+          line-height: 1.08;
+          letter-spacing: -0.025em;
+          color: #ffffff;
+          margin: 0 0 16px 0;
+        }
+
+        .es-hero-sub {
+          font-size: 16px;
+          line-height: 1.6;
+          color: #cbd5e1;
+          max-width: 54ch;
+          margin: 0 0 28px 0;
+        }
+
+        .es-actions {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          flex-wrap: wrap;
+        }
+
+        .es-btn-primary {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          height: 44px;
+          padding: 0 20px;
+          background: var(--es-sky);
+          color: var(--es-navy);
+          border: none;
+          border-radius: 8px;
+          font-size: 14px;
+          font-weight: 600;
+          cursor: pointer;
+          text-decoration: none;
+          transition: background-color 160ms var(--es-ease), transform 140ms var(--es-ease);
+        }
+
+        .es-btn-primary:hover {
+          background: #7dd3fc;
+        }
+
+        .es-btn-primary:active {
+          transform: scale(0.98);
+        }
+
+        .es-btn-ghost-dark {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          height: 44px;
+          padding: 0 16px;
+          background: rgba(255, 255, 255, 0.08);
+          color: #ffffff;
+          border: 1px solid var(--es-hairline-dark);
+          border-radius: 8px;
+          font-size: 14px;
+          font-weight: 500;
+          cursor: pointer;
+          text-decoration: none;
+          transition: background-color 160ms var(--es-ease), transform 140ms var(--es-ease);
+        }
+
+        .es-btn-ghost-dark:hover {
+          background: rgba(255, 255, 255, 0.14);
+        }
+
+        .es-btn-ghost-dark:active {
+          transform: scale(0.98);
+        }
+
+        .es-hero-meta {
+          display: grid;
+          grid-template-columns: repeat(3, auto);
+          justify-content: start;
+          gap: 28px;
+          margin-top: 28px;
+          padding-top: 20px;
+          border-top: 1px solid var(--es-hairline-dark);
+        }
+
+        .es-meta-label {
+          display: block;
+          font-size: 12px;
+          color: #94a3b8;
+          margin-bottom: 4px;
+        }
+
+        .es-meta-val {
+          font-size: 14px;
+          font-weight: 500;
+          color: #f8fafc;
+          text-decoration: none;
+        }
+
+        .es-hero-photo {
+          position: relative;
+          min-height: 360px;
+          overflow: hidden;
+          background: var(--es-navy-raised);
+        }
+
+        .es-hero-photo img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+
+        .es-hero-photo::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(90deg, var(--es-navy) 0%, rgba(11, 19, 36, 0.36) 32%, rgba(11, 19, 36, 0.1) 100%);
+          pointer-events: none;
+        }
+
+        .es-hero-caption {
+          position: absolute;
+          bottom: 16px;
+          right: 16px;
+          z-index: 2;
+          background: rgba(11, 19, 36, 0.88);
+          border: 1px solid var(--es-hairline-dark);
+          border-radius: 6px;
+          padding: 8px 12px;
+          font-size: 12px;
+          color: #e2e8f0;
+        }
+
+        /* Editorial Bands */
+        .es-band-white {
+          background: var(--es-white);
+          padding: 56px 0;
+          border-bottom: 1px solid var(--es-hairline);
+        }
+
+        .es-band-slate {
+          background: var(--es-slate);
+          padding: 56px 0;
+          border-bottom: 1px solid var(--es-hairline);
+        }
+
+        .es-section-head {
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 16px;
+          flex-wrap: wrap;
+          margin-bottom: 24px;
+        }
+
+        .es-kicker {
+          display: block;
+          font-size: 12px;
+          font-weight: 500;
+          color: var(--es-accent-dark);
+          margin-bottom: 8px;
+        }
+
+        .es-title {
+          font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+          font-size: clamp(24px, 2.8vw, 32px);
+          font-weight: 500;
+          line-height: 1.16;
+          letter-spacing: -0.02em;
+          color: var(--es-ink);
+          margin: 0;
+        }
+
+        .es-count-note {
+          font-size: 13px;
+          color: var(--es-muted);
+          margin: 0;
+        }
+
+        /* 2. Quiet Filter Toolbar */
+        .es-toolbar {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+          margin-bottom: 28px;
+        }
+
+        .es-search-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          flex-wrap: wrap;
+        }
+
+        .es-search-box {
+          position: relative;
+          flex: 1 1 320px;
+          max-width: 440px;
+        }
+
+        .es-search-icon {
+          position: absolute;
+          left: 12px;
+          top: 50%;
+          transform: translateY(-50%);
+          color: var(--es-muted);
+          pointer-events: none;
+        }
+
+        .es-search-input {
+          width: 100%;
+          height: 40px;
+          padding: 0 36px 0 36px;
+          background: var(--es-slate);
+          border: 1px solid var(--es-hairline);
+          border-radius: 8px;
+          font-size: 14px;
+          color: var(--es-ink);
+          outline: none;
+          transition: border-color 160ms var(--es-ease), background-color 160ms var(--es-ease);
+        }
+
+        .es-search-input:focus {
+          background: var(--es-white);
+          border-color: var(--es-accent);
+        }
+
+        .es-search-clear {
+          position: absolute;
+          right: 8px;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 28px;
+          height: 28px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          border: none;
+          background: transparent;
+          color: var(--es-muted);
+          cursor: pointer;
+          border-radius: 4px;
+        }
+
+        .es-search-clear:hover {
+          color: var(--es-ink);
+          background: var(--es-raised);
+        }
+
+        .es-tabs {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          overflow-x: auto;
+          padding-bottom: 4px;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .es-tabs::-webkit-scrollbar {
+          display: none;
+        }
+
+        .es-tab {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          height: 36px;
+          padding: 0 12px;
+          background: var(--es-slate);
+          border: 1px solid var(--es-hairline);
+          border-radius: 8px;
+          font-size: 13px;
+          font-weight: 500;
+          color: var(--es-secondary);
+          white-space: nowrap;
+          cursor: pointer;
+          flex-shrink: 0;
+          transition: background-color 160ms var(--es-ease), border-color 160ms var(--es-ease), color 160ms var(--es-ease);
+        }
+
+        .es-tab:hover {
+          background: var(--es-raised);
+          color: var(--es-ink);
+        }
+
+        .es-tab--active {
+          background: var(--es-ink);
+          border-color: var(--es-ink);
+          color: #ffffff;
+        }
+
+        .es-tab--active:hover {
+          background: var(--es-ink);
+          color: #ffffff;
+        }
+
+        .es-tab-count {
+          font-size: 12px;
+          opacity: 0.72;
+        }
+
+        /* 3. Master-Detail Service Index (No 20 Card Stack!) */
+        .es-workbench {
+          display: grid;
+          grid-template-columns: 1.05fr 0.95fr;
+          gap: 32px;
+          align-items: start;
+        }
+
+        .es-index-list {
+          border-top: 1px solid var(--es-hairline);
+        }
+
+        .es-index-item {
+          border-bottom: 1px solid var(--es-hairline);
+        }
+
+        .es-index-trigger {
+          width: 100%;
+          padding: 16px 12px;
+          background: transparent;
+          border: none;
+          border-left: 2px solid transparent;
+          display: grid;
+          grid-template-columns: 32px 1fr auto;
+          align-items: start;
+          gap: 12px;
+          text-align: left;
+          cursor: pointer;
+          transition: background-color 140ms var(--es-ease), border-color 140ms var(--es-ease);
+        }
+
+        .es-index-trigger:hover {
+          background: var(--es-slate);
+        }
+
+        .es-index-trigger--active {
+          background: var(--es-slate);
+          border-left-color: var(--es-accent);
+        }
+
+        .es-idx-num {
+          font-size: 12px;
+          color: var(--es-muted);
+          padding-top: 4px;
+        }
+
+        .es-index-trigger--active .es-idx-num {
+          color: var(--es-accent-dark);
+          font-weight: 500;
+        }
+
+        .es-idx-title {
+          display: block;
+          font-size: 15px;
+          font-weight: 500;
+          line-height: 1.4;
+          color: var(--es-ink);
+          margin-bottom: 4px;
+        }
+
+        .es-idx-meta {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 8px 12px;
+          font-size: 12px;
+          color: var(--es-muted);
+        }
+
+        .es-idx-chevron {
+          color: var(--es-muted);
+          padding-top: 4px;
+          display: none;
+          transition: transform 180ms var(--es-ease);
+        }
+
+        .es-idx-arrow {
+          color: var(--es-muted);
+          padding-top: 4px;
+          opacity: 0;
+          transition: opacity 140ms var(--es-ease);
+        }
+
+        .es-index-trigger--active .es-idx-arrow {
+          opacity: 1;
+          color: var(--es-accent);
+        }
+
+        /* Desktop Sticky Inspection Panel */
+        .es-detail-pane {
+          position: sticky;
+          top: 84px;
+          background: var(--es-slate);
+          border: 1px solid var(--es-hairline);
+          border-radius: 12px;
+          overflow: hidden;
+        }
+
+        .es-detail-photo {
+          position: relative;
+          width: 100%;
+          height: 220px;
+          background: var(--es-navy);
+          overflow: hidden;
+        }
+
+        .es-detail-photo img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+
+        .es-detail-body {
+          padding: 24px;
+        }
+
+        .es-detail-kicker {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          font-size: 12px;
+          color: var(--es-accent-dark);
+          margin-bottom: 8px;
+        }
+
+        .es-detail-title {
+          font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+          font-size: 22px;
+          font-weight: 500;
+          line-height: 1.25;
+          letter-spacing: -0.015em;
+          color: var(--es-ink);
+          margin: 0 0 12px 0;
+        }
+
+        .es-detail-desc {
+          font-size: 14px;
+          line-height: 1.65;
+          color: var(--es-secondary);
+          margin: 0 0 20px 0;
+        }
+
+        .es-scope-label {
+          font-size: 12px;
+          font-weight: 500;
+          color: var(--es-muted);
+          margin: 0 0 10px 0;
+        }
+
+        .es-scope-list {
+          list-style: none;
+          padding: 0;
+          margin: 0 0 20px 0;
+          border-top: 1px solid var(--es-hairline);
+        }
+
+        .es-scope-list li {
+          display: grid;
+          grid-template-columns: 16px 1fr;
+          gap: 10px;
+          align-items: start;
+          padding: 10px 0;
+          border-bottom: 1px solid var(--es-hairline);
+          font-size: 13px;
+          line-height: 1.5;
+          color: var(--es-ink);
+        }
+
+        .es-suitable {
+          font-size: 13px;
+          line-height: 1.55;
+          color: var(--es-secondary);
+          padding-left: 12px;
+          border-left: 2px solid var(--es-accent);
+          margin-bottom: 20px;
+        }
+
+        .es-detail-actions {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+
+        .es-btn-dark {
+          flex: 1;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          height: 40px;
+          padding: 0 16px;
+          background: var(--es-ink);
+          color: #ffffff;
+          border: none;
+          border-radius: 8px;
+          font-size: 14px;
+          font-weight: 500;
+          cursor: pointer;
+          transition: background-color 160ms var(--es-ease), transform 140ms var(--es-ease);
+        }
+
+        .es-btn-dark:hover {
+          background: #1e293b;
+        }
+
+        .es-btn-dark:active {
+          transform: scale(0.98);
+        }
+
+        .es-btn-light {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          height: 40px;
+          padding: 0 14px;
+          background: var(--es-white);
+          color: var(--es-ink);
+          border: 1px solid var(--es-hairline);
+          border-radius: 8px;
+          font-size: 13px;
+          font-weight: 500;
+          cursor: pointer;
+          text-decoration: none;
+          transition: background-color 160ms var(--es-ease);
+        }
+
+        .es-btn-light:hover {
+          background: var(--es-raised);
+        }
+
+        /* Mobile Inline Accordion Drawer (Hidden on Desktop) */
+        .es-mobile-drawer {
+          display: none;
+        }
+
+        /* Empty State */
+        .es-empty {
+          padding: 40px 24px;
+          border-top: 1px solid var(--es-hairline);
+          border-bottom: 1px solid var(--es-hairline);
+          text-align: left;
+        }
+
+        /* 4. Calibrated Testing Infrastructure (Open Architectural Ledger) */
+        .es-infra-split {
+          display: grid;
+          grid-template-columns: 0.85fr 1.15fr;
+          gap: 48px;
+          align-items: start;
+        }
+
+        .es-infra-intro p {
+          font-size: 15px;
+          line-height: 1.68;
+          color: var(--es-secondary);
+          margin: 16px 0 24px 0;
+          max-width: 44ch;
+        }
+
+        .es-spec-metrics {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+          border-top: 1px solid var(--es-hairline);
+          padding-top: 20px;
+        }
+
+        .es-spec-metric-val {
+          display: block;
+          font-size: 18px;
+          font-weight: 500;
+          color: var(--es-ink);
+          margin-bottom: 2px;
+        }
+
+        .es-spec-metric-lbl {
+          font-size: 12px;
+          color: var(--es-muted);
+        }
+
+        .es-infra-list {
+          border-top: 1px solid var(--es-hairline);
+        }
+
+        .es-infra-row {
+          display: grid;
+          grid-template-columns: 32px 1fr;
+          gap: 16px;
+          padding: 20px 0;
+          border-bottom: 1px solid var(--es-hairline);
+        }
+
+        .es-infra-row-head {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 12px;
+          flex-wrap: wrap;
+          margin-bottom: 6px;
+        }
+
+        .es-infra-row-title {
+          font-size: 16px;
+          font-weight: 500;
+          color: var(--es-ink);
+          margin: 0;
+        }
+
+        .es-infra-row-spec {
+          font-size: 12px;
+          color: var(--es-accent-dark);
+        }
+
+        .es-infra-row-desc {
+          font-size: 14px;
+          line-height: 1.6;
+          color: var(--es-secondary);
+          margin: 0;
+        }
+
+        /* 5. Hairline FAQ List */
+        .es-faq-wrap {
+          max-width: 820px;
+        }
+
+        .es-faq-row {
+          border-bottom: 1px solid var(--es-hairline);
+        }
+
+        .es-faq-row:first-child {
+          border-top: 1px solid var(--es-hairline);
+        }
+
+        .es-faq-trigger {
+          width: 100%;
+          min-height: 56px;
+          padding: 16px 0;
+          background: transparent;
+          border: none;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          text-align: left;
+          cursor: pointer;
+          font-size: 15px;
+          font-weight: 500;
+          line-height: 1.45;
+          color: var(--es-ink);
+          transition: color 160ms var(--es-ease);
+        }
+
+        .es-faq-trigger:hover {
+          color: var(--es-accent-dark);
+        }
+
+        .es-faq-answer {
+          padding: 0 0 18px 0;
+          font-size: 14px;
+          line-height: 1.68;
+          color: var(--es-secondary);
+          max-width: 68ch;
+        }
+
+        /* 6. Full-Width Dark Consultation Band */
+        .es-band-cta {
+          background: var(--es-navy);
+          color: #ffffff;
+          padding: 48px 0;
+        }
+
+        .es-cta-grid {
+          display: grid;
+          grid-template-columns: 1.15fr 0.85fr;
+          gap: 40px;
+          align-items: start;
+        }
+
+        .es-cta-title {
+          font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+          font-size: clamp(22px, 2.5vw, 28px);
+          font-weight: 500;
+          line-height: 1.2;
+          letter-spacing: -0.015em;
+          color: #ffffff;
+          margin: 0 0 8px 0;
+        }
+
+        .es-cta-sub {
+          font-size: 15px;
+          line-height: 1.6;
+          color: #cbd5e1;
+          max-width: 54ch;
+          margin: 0 0 24px 0;
+        }
+
+        .es-cta-links {
+          border-left: 1px solid var(--es-hairline-dark);
+          padding-left: 32px;
+        }
+
+        .es-cta-links-head {
+          font-size: 13px;
+          font-weight: 500;
+          color: var(--es-sky);
+          margin: 0 0 12px 0;
+        }
+
+        .es-cta-links-list {
+          display: grid;
+          grid-template-columns: 1fr;
+          border-top: 1px solid var(--es-hairline-dark);
+        }
+
+        .es-cta-link-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 10px 4px;
+          border-bottom: 1px solid var(--es-hairline-dark);
+          color: #e2e8f0;
+          font-size: 14px;
+          font-weight: 500;
+          text-decoration: none;
+          transition: color 160ms var(--es-ease), padding-left 160ms var(--es-ease);
+        }
+
+        .es-cta-link-row:hover {
+          color: var(--es-sky);
+          padding-left: 4px;
+        }
+
+        /* Responsive Mobile & Tablet */
+        @media (max-width: 960px) {
+          .es-hero-grid {
+            grid-template-columns: 1fr;
+            min-height: 0;
+          }
+
+          .es-hero-photo {
+            min-height: 220px;
+            order: -1;
+            margin: 0 -24px;
+          }
+
+          .es-hero-photo::after {
+            background: linear-gradient(180deg, rgba(11, 19, 36, 0.12) 0%, rgba(11, 19, 36, 0.65) 75%, var(--es-navy) 100%);
+          }
+
+          .es-hero-copy {
+            padding: 24px 0 36px;
+          }
+
+          .es-workbench {
+            grid-template-columns: 1fr;
+          }
+
+          .es-detail-pane,
+          .es-idx-arrow {
+            display: none;
+          }
+
+          .es-idx-chevron {
+            display: flex;
+          }
+
+          .es-mobile-drawer {
+            display: block;
+            padding: 0 12px 20px 12px;
+            background: var(--es-slate);
+            border-left: 2px solid var(--es-accent);
+          }
+
+          .es-mobile-drawer-img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: block;
+          }
+
+          .es-infra-split {
+            grid-template-columns: 1fr;
+            gap: 28px;
+          }
+
+          .es-cta-grid {
+            grid-template-columns: 1fr;
+            gap: 28px;
+          }
+
+          .es-cta-links {
+            border-left: none;
+            border-top: 1px solid var(--es-hairline-dark);
+            padding-left: 0;
+            padding-top: 24px;
+          }
+        }
+
+        @media (max-width: 640px) {
+          .es-wrap {
+            padding-left: 16px;
+            padding-right: 16px;
+          }
+
+          .es-hero-photo {
+            min-height: 200px;
+            margin: 0 -16px;
+          }
+
+          .es-hero-caption {
+            display: none;
+          }
+
+          .es-actions {
+            flex-direction: column;
+            align-items: stretch;
+          }
+
+          .es-btn-primary,
+          .es-btn-ghost-dark {
+            width: 100%;
+          }
+
+          .es-hero-meta {
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+          }
+
+          .es-band-white,
+          .es-band-slate,
+          .es-band-cta {
+            padding: 36px 0;
+          }
+
+          .es-index-trigger {
+            padding: 14px 8px;
+            grid-template-columns: 28px 1fr auto;
+            gap: 10px;
+          }
+
+          .es-mobile-drawer {
+            padding: 0 10px 16px 10px;
+          }
+
+          .es-detail-actions {
+            flex-direction: column;
+            align-items: stretch;
+          }
+
+          .es-btn-dark,
+          .es-btn-light {
+            width: 100%;
+          }
+        }
+      `}</style>
+
+      {/* Top Breadcrumb Bar */}
+      <div className="es-topbar">
+        <div className="es-wrap es-topbar-inner">
+          <nav className="es-breadcrumb" aria-label="Breadcrumb">
+            <button type="button" onClick={onNavigateHome}>
+              Home
             </button>
-            <span style={{ color: '#94a3b8' }}>/</span>
-            <span style={{ color: '#64748b' }}>Services</span>
-            <span style={{ color: '#94a3b8' }}>/</span>
-            <span style={{ color: '#0284c7', fontWeight: 600 }}>Electrical &amp; Substation Engineering</span>
-          </div>
+            <span>/</span>
+            <span>Services</span>
+            <span>/</span>
+            <span style={{ color: '#ffffff', fontWeight: 500 }}>Electrical &amp; Substation Engineering</span>
+          </nav>
 
-          <div style={{ 
-            display: 'inline-flex', 
-            alignItems: 'center', 
-            gap: '8px', 
-            padding: '5px 12px', 
-            borderRadius: '6px', 
-            background: 'rgba(2, 132, 199, 0.08)', 
-            border: '1px solid rgba(2, 132, 199, 0.25)', 
-            color: '#0284c7', 
-            fontSize: isMobile ? '0.75rem' : '0.82rem', 
-            fontWeight: 700, 
-            letterSpacing: '0.04em', 
-            marginBottom: '16px' 
-          }}>
-            <Zap size={13} />
-            Class-A Turnkey Electrical &amp; Testing Division
-          </div>
-
-          <h1 style={{ 
-            fontSize: isMobile ? '1.85rem' : 'clamp(2rem, 4.5vw, 3.4rem)', 
-            fontWeight: 800, 
-            lineHeight: 1.18, 
-            color: '#0f172a', 
-            letterSpacing: '-0.02em', 
-            maxWidth: '980px', 
-            marginBottom: '16px' 
-          }}>
-            High Voltage Testing, Transformer Services &amp; <span style={{ color: '#0284c7' }}>Substation Engineering</span>
-          </h1>
-
-          <p style={{ 
-            fontSize: isMobile ? '0.92rem' : 'clamp(1rem, 1.8vw, 1.18rem)', 
-            color: '#334155', 
-            maxWidth: '850px', 
-            lineHeight: 1.6, 
-            marginBottom: isMobile ? '24px' : '36px' 
-          }}>
-            Comprehensive on-site testing for Circuit Breakers, Power Transformers, Relays, and Earth Pits up to 220kV. Turnkey 11kV/33kV substation erection, high-vacuum oil filtration, cable jointing, and statutory CEA safety audits by certified Chartered Engineers.
-          </p>
-
-          {/* Quick CTA Actions */}
-          <div style={{ 
-            display: 'flex', 
-            flexDirection: isMobile ? 'column' : 'row', 
-            gap: isMobile ? '10px' : '14px', 
-            alignItems: isMobile ? 'stretch' : 'center',
-            width: '100%'
-          }}>
-            <button 
-              onClick={() => onOpenQuote('Electrical & Substation Engineering Services', { isElectrical: true, title: 'Electrical & Substation Engineering Services' })}
-              className="btn btn-primary"
-              style={{ 
-                padding: isMobile ? '12px 18px' : '13px 28px', 
-                fontSize: '0.92rem', 
-                fontWeight: 700, 
-                display: 'inline-flex', 
-                alignItems: 'center', 
-                justifyContent: 'center',
-                gap: '8px',
-                borderRadius: '8px',
-                boxShadow: 'none',
-                width: isMobile ? '100%' : 'auto'
-              }}
-            >
-              <span>Request Testing / Service Quote</span>
-              <ArrowRight size={15} />
-            </button>
-
-            <a 
-              href="tel:+919158658885" 
-              style={{ 
-                padding: isMobile ? '11px 16px' : '13px 22px', 
-                fontSize: '0.90rem', 
-                fontWeight: 600, 
-                background: '#ffffff', 
-                border: '1.5px solid #cbd5e1', 
-                color: '#0f172a',
-                display: 'inline-flex', 
-                alignItems: 'center', 
-                justifyContent: 'center',
-                gap: '8px',
-                borderRadius: '8px',
-                width: isMobile ? '100%' : 'auto',
-                boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-                textDecoration: 'none',
-                transition: 'all 0.15s ease'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = '#f1f5f9';
-                e.currentTarget.style.borderColor = '#0284c7';
-                e.currentTarget.style.color = '#0284c7';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = '#ffffff';
-                e.currentTarget.style.borderColor = '#cbd5e1';
-                e.currentTarget.style.color = '#0f172a';
-              }}
-            >
-              <Phone size={15} color="#0284c7" />
-              <span>Talk to Chief Engineer (+91 91586 58885)</span>
-            </a>
-
-            <button 
-              onClick={() => handleWhatsAppInquiry('Substation & Electrical Services')}
-              style={{ 
-                padding: isMobile ? '11px 16px' : '13px 20px', 
-                fontSize: '0.90rem', 
-                fontWeight: 600, 
-                background: 'rgba(16, 185, 129, 0.12)', 
-                border: '1.5px solid #10b981',
-                color: '#059669',
-                display: 'inline-flex', 
-                alignItems: 'center', 
-                justifyContent: 'center',
-                gap: '8px',
-                borderRadius: '8px',
-                cursor: 'pointer',
-                width: isMobile ? '100%' : 'auto'
-              }}
-            >
-              <MessageSquare size={15} />
-              <span>Instant WhatsApp Query</span>
-            </button>
-          </div>
-
+          <button type="button" onClick={onNavigateHome} className="es-btn-top">
+            <ArrowLeft size={14} strokeWidth={1.5} />
+            <span>Back to Home</span>
+          </button>
         </div>
-      </section>
+      </div>
 
-      {/* ── STICKY CONTROL STRIP & FILTER BAR ── */}
-      <section style={{ 
-        position: 'sticky', 
-        top: stickyTop, 
-        zIndex: 990, 
-        padding: isMobile ? '8px 16px' : '10px 20px', 
-        background: 'rgba(255, 255, 255, 0.96)', 
-        backdropFilter: 'blur(20px)', 
-        WebkitBackdropFilter: 'blur(20px)',
-        borderBottom: '1px solid #cbd5e1',
-        boxShadow: '0 4px 14px rgba(15, 23, 42, 0.05)',
-        transition: 'top 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease',
-        willChange: 'top'
-      }}>
-        <div className="container" style={{ maxWidth: '1240px', margin: '0 auto', padding: 0 }} data-aos="fade-up">
-          
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: isMobile ? '8px' : '12px',
-            width: '100%'
-          }}>
-            
-            {/* 1. Left: Search Bar */}
-            <div style={{ 
-              position: 'relative', 
-              display: 'flex', 
-              alignItems: 'center', 
-              flex: '1', 
-              minWidth: isMobile ? '120px' : '220px',
-              maxWidth: isMobile ? 'none' : '340px'
-            }}>
-              <Search 
-                size={14} 
-                style={{ 
-                  position: 'absolute', 
-                  left: '10px', 
-                  color: searchQuery ? '#0284c7' : '#64748b', 
-                  pointerEvents: 'none',
-                  transition: 'color 0.2s ease'
-                }} 
-              />
-              <input 
-                type="text"
-                placeholder={isMobile ? "Search services..." : "Search services (e.g. breaker, BDV, relay)..."}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                style={{
-                  width: '100%',
-                  height: '34px',
-                  padding: '0 24px 0 32px',
-                  borderRadius: '8px',
-                  background: '#f8fafc',
-                  border: searchQuery ? '1.5px solid #0284c7' : '1px solid #cbd5e1',
-                  color: '#0f172a',
-                  fontSize: isMobile ? '0.78rem' : '0.84rem',
-                  outline: 'none',
-                  boxShadow: 'none',
-                  transition: 'all 0.2s ease'
-                }}
-              />
-              {searchQuery && (
+      {/* 1. Asymmetric Dark Architectural Hero */}
+      <section className="es-hero">
+        <div className="es-wrap">
+          <div className="es-hero-grid">
+            <div className="es-hero-copy">
+              <div className="es-eyebrow">
+                <span className="es-eyebrow-dot" aria-hidden="true" />
+                <span>Class-A Electrical Testing &amp; Substation Division</span>
+              </div>
+
+              <h1 className="es-hero-title">
+                High Voltage Testing, Transformer Care &amp; Substation EPC
+              </h1>
+
+              <p className="es-hero-sub">
+                On-site breaker, transformer, relay, and earth pit testing up to 220kV alongside turnkey 11kV/33kV substation erection, 6,000 LPH mobile oil filtration, and CEIG statutory clearances.
+              </p>
+
+              <div className="es-actions">
                 <button
-                  onClick={() => setSearchQuery('')}
-                  style={{
-                    position: 'absolute',
-                    right: '6px',
-                    background: 'transparent',
-                    border: 'none',
-                    color: '#64748b',
-                    cursor: 'pointer',
-                    fontSize: '0.75rem',
-                    padding: '2px',
-                    display: 'flex',
-                    alignItems: 'center'
-                  }}
-                  title="Clear search"
+                  type="button"
+                  onClick={() =>
+                    onOpenQuote('Electrical & Substation Engineering Services', {
+                      isElectrical: true,
+                      title: 'Electrical & Substation Engineering Services'
+                    })
+                  }
+                  className="es-btn-primary"
                 >
-                  <X size={12} />
+                  <span>Request Testing Quote</span>
+                  <ArrowRight size={16} strokeWidth={1.75} />
                 </button>
-              )}
-            </div>
 
-            {/* 2. Center: Quick Micro Chips (Visible on desktop/tablet only > 860px) */}
-            {windowWidth > 860 && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
-                {[
-                  { id: 'all', label: 'All Services' },
-                  { id: 'testing', label: 'Testing' },
-                  { id: 'installation', label: 'Substation' },
-                  { id: 'filtration', label: 'Oil BDV' },
-                  { id: 'safety', label: 'Safety Audit' }
-                ].map(chip => {
-                  const isSelected = selectedCategory === chip.id;
-                  return (
-                    <button
-                      key={chip.id}
-                      onClick={() => setSelectedCategory(chip.id)}
-                      style={{
-                        height: '30px',
-                        padding: '0 12px',
-                        borderRadius: '15px',
-                        fontSize: '0.76rem',
-                        fontWeight: 600,
-                        cursor: 'pointer',
-                        border: isSelected ? '1.5px solid #0284c7' : '1px solid #cbd5e1',
-                        background: isSelected ? 'rgba(2, 132, 199, 0.12)' : '#ffffff',
-                        color: isSelected ? '#0284c7' : '#334155',
-                        boxShadow: 'none',
-                        transition: 'all 0.18s ease',
-                        whiteSpace: 'nowrap'
-                      }}
-                    >
-                      {chip.label}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-
-            {/* 3. Right: Category Dropdown + Live Count */}
-            <div className="category-hud-container" style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
-              
-              <button
-                onClick={() => setCategoryDropdownOpen(!categoryDropdownOpen)}
-                style={{
-                  height: '34px',
-                  padding: isMobile ? '0 9px' : '0 12px',
-                  borderRadius: '8px',
-                  background: '#ffffff',
-                  border: '1px solid #cbd5e1',
-                  color: '#0f172a',
-                  fontSize: isMobile ? '0.74rem' : '0.80rem',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
-                  whiteSpace: 'nowrap'
-                }}
-              >
-                <SlidersHorizontal size={13} color="#0284c7" />
-                <span style={{ 
-                  color: '#0f172a', 
-                  maxWidth: isMobile ? '80px' : '160px', 
-                  overflow: 'hidden', 
-                  textOverflow: 'ellipsis', 
-                  whiteSpace: 'nowrap' 
-                }}>
-                  {selectedCategoryObj?.name || 'All'}
-                </span>
-                <ChevronDown size={13} color="#0284c7" style={{ transform: categoryDropdownOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s ease', flexShrink: 0 }} />
-              </button>
-
-              {/* Live Results Pill */}
-              <div style={{
-                height: '34px',
-                padding: isMobile ? '0 8px' : '0 12px',
-                borderRadius: '8px',
-                background: 'rgba(16, 185, 129, 0.1)',
-                border: '1px solid rgba(16, 185, 129, 0.3)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
-                fontSize: isMobile ? '0.70rem' : '0.74rem',
-                color: '#059669',
-                fontWeight: 600,
-                fontFamily: 'monospace',
-                whiteSpace: 'nowrap'
-              }}>
-                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#10b981', display: 'inline-block' }} />
-                <span>{filteredServices.length} {isMobile ? '' : 'SERVICES'}</span>
+                <button
+                  type="button"
+                  onClick={() => handleWhatsAppInquiry('Substation & Electrical Services')}
+                  className="es-btn-ghost-dark"
+                >
+                  <MessageSquare size={16} strokeWidth={1.5} />
+                  <span>WhatsApp Desk</span>
+                </button>
               </div>
 
-              {/* Category Dropdown Menu Popover */}
-              {categoryDropdownOpen && (
-                <div style={{
-                  position: 'absolute',
-                  top: '40px',
-                  right: 0,
-                  width: isMobile ? 'min(280px, calc(100vw - 28px))' : '280px',
-                  background: '#ffffff',
-                  border: '1px solid #cbd5e1',
-                  borderRadius: '12px',
-                  boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.15)',
-                  padding: '8px',
-                  zIndex: 1001
-                }}>
-                  <div style={{ padding: '6px 10px 8px', fontSize: '0.72rem', fontWeight: 700, color: '#0284c7', textTransform: 'uppercase', letterSpacing: '0.06em', borderBottom: '1px solid #e2e8f0' }}>
-                    Filter By Discipline ({SERVICE_CATEGORIES.length})
-                  </div>
-                  
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', marginTop: '6px', maxHeight: '280px', overflowY: 'auto' }}>
-                    {SERVICE_CATEGORIES.map(cat => {
-                      const isSelected = selectedCategory === cat.id;
-                      const count = categoryCounts[cat.id] || 0;
-                      return (
-                        <button
-                          key={cat.id}
-                          onClick={() => {
-                            setSelectedCategory(cat.id);
-                            setCategoryDropdownOpen(false);
-                          }}
-                          style={{
-                            width: '100%',
-                            padding: '8px 10px',
-                            borderRadius: '6px',
-                            background: isSelected ? 'rgba(2, 132, 199, 0.1)' : 'transparent',
-                            border: isSelected ? '1px solid rgba(2, 132, 199, 0.25)' : '1px solid transparent',
-                            color: isSelected ? '#0284c7' : '#334155',
-                            fontSize: '0.80rem',
-                            fontWeight: isSelected ? 700 : 500,
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            cursor: 'pointer',
-                            textAlign: 'left',
-                            transition: 'all 0.15s ease'
-                          }}
-                        >
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <span style={{ 
-                              width: '6px', 
-                              height: '6px', 
-                              borderRadius: '50%', 
-                              background: isSelected ? '#0284c7' : '#cbd5e1'
-                            }} />
-                            <span>{cat.name}</span>
-                          </div>
-                          <span style={{ 
-                            fontSize: '0.70rem', 
-                            padding: '2px 6px', 
-                            borderRadius: '8px', 
-                            background: isSelected ? 'rgba(2, 132, 199, 0.15)' : '#f1f5f9', 
-                            color: isSelected ? '#0284c7' : '#64748b',
-                            fontFamily: 'monospace'
-                          }}>
-                            {count}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
+              <div className="es-hero-meta">
+                <div>
+                  <span className="es-meta-label">Voltage Scope</span>
+                  <span className="es-meta-val es-mono">11kV – 220kV</span>
                 </div>
-              )}
-
+                <div>
+                  <span className="es-meta-label">Mobile Oil Rig</span>
+                  <span className="es-meta-val es-mono">6,000 LPH</span>
+                </div>
+                <div>
+                  <span className="es-meta-label">Chief Engineer Desk</span>
+                  <a href="tel:+919158658885" className="es-meta-val es-mono">
+                    +91 91586 58885
+                  </a>
+                </div>
+              </div>
             </div>
 
+            <div className="es-hero-photo">
+              <img
+                src={HERO_SUBSTATION_IMAGE}
+                alt="High-voltage power substation transformers and switchyard lines"
+                loading="eager"
+                fetchPriority="high"
+                width="1400"
+                height="933"
+                onError={(e) => {
+                  e.currentTarget.src = '/slides/slide3.jpg';
+                }}
+              />
+              <div className="es-hero-caption es-mono">
+                NABL-Traceable Field Kit &bull; Pan-India Mobilization
+              </div>
+            </div>
           </div>
-
         </div>
       </section>
 
-      {/* ── SERVICES GRID (FULLY RESPONSIVE 1-COL ON MOBILE, 2-3 COL ON DESKTOP) ── */}
-      <section style={{ padding: isMobile ? '32px 14px' : '60px 20px', width: '100%' }}>
-        <div className="container" style={{ maxWidth: '1240px', margin: '0 auto', padding: 0 }} data-aos="fade-up">
-          
+      {/* 2. Interactive Service Directory (Master-Detail on Desktop, Clean Accordion on Mobile) */}
+      <section className="es-band-white">
+        <div className="es-wrap">
+          <div className="es-section-head">
+            <div>
+              <span className="es-kicker es-mono">
+                {`${String(ELECTRICAL_SERVICES_LIST.length).padStart(2, '0')} Field & Statutory Capabilities`}
+              </span>
+              <h2 className="es-title">Engineering &amp; Testing Directory</h2>
+            </div>
+            <p className="es-count-note es-mono">
+              Showing {filteredServices.length} of {ELECTRICAL_SERVICES_LIST.length} services
+            </p>
+          </div>
+
+          <div className="es-toolbar">
+            <div className="es-search-row">
+              <div className="es-search-box">
+                <Search size={16} strokeWidth={1.5} className="es-search-icon" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search by service, IS/IEC standard, or kV"
+                  aria-label="Search electrical services"
+                  className="es-search-input"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search"
+                    className="es-search-clear"
+                  >
+                    <X size={16} strokeWidth={1.5} />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="es-tabs" role="tablist" aria-label="Filter by electrical discipline">
+              {SERVICE_CATEGORIES.map((cat) => {
+                const isSelected = selectedCategory === cat.id;
+                const count = categoryCounts[cat.id] || 0;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setSelectedCategory(cat.id)}
+                    className={`es-tab ${isSelected ? 'es-tab--active' : ''}`}
+                  >
+                    <span>{SHORT_CATEGORY_LABELS[cat.id] || cat.name}</span>
+                    <span className="es-tab-count es-mono">{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           {filteredServices.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: isMobile ? '40px 14px' : '60px 20px', background: '#ffffff', borderRadius: '12px', border: '1px dashed #cbd5e1' }}>
-              <AlertTriangle size={32} color="#f59e0b" style={{ margin: '0 auto 12px' }} />
-              <h3 style={{ color: '#0f172a', marginBottom: '8px', fontSize: '1.1rem' }}>No matching engineering services found</h3>
-              <p style={{ color: '#475569', marginBottom: '16px', fontSize: '0.85rem' }}>Try searching for another keyword or select "All Services".</p>
-              <button 
-                onClick={() => { setSelectedCategory('all'); setSearchQuery(''); }}
-                className="btn btn-primary"
-                style={{ padding: '8px 16px', fontSize: '0.85rem' }}
+            <div className="es-empty">
+              <h3 style={{ fontSize: '18px', fontWeight: 500, margin: '0 0 8px 0' }}>
+                No matching engineering services found
+              </h3>
+              <p style={{ fontSize: '14px', color: 'var(--es-secondary)', margin: '0 0 16px 0' }}>
+                Try another standard code (such as IS 1866, IEC 62271, CEIG) or reset filters to view all 20 services.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory('all');
+                  setSearchQuery('');
+                }}
+                className="es-btn-dark"
+                style={{ flex: 'none', width: 'auto' }}
               >
                 Reset Filters
               </button>
             </div>
           ) : (
-            <div style={{ 
-              display: 'grid', 
-              gridTemplateColumns: isMobile 
-                ? '1fr' 
-                : (windowWidth <= 1024 ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)'), 
-              gap: isMobile ? '18px' : '26px',
-              width: '100%'
-            }}>
-              {filteredServices.map((service) => (
-                <div 
-                  key={service.id}
-                  style={{
-                    background: '#ffffff',
-                    border: '1px solid #e2e8f0',
-                    borderRadius: '12px',
-                    overflow: 'hidden',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    transition: 'transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease',
-                    position: 'relative',
-                    width: '100%'
-                  }}
-                  onMouseEnter={(e) => {
-                    if (!isMobile) {
-                      e.currentTarget.style.borderColor = '#0284c7';
-                      e.currentTarget.style.boxShadow = '0 6px 20px rgba(2, 132, 199, 0.12)';
-                    }
-                  }}
-                  onMouseLeave={(e) => {
-                    if (!isMobile) {
-                      e.currentTarget.style.borderColor = '#e2e8f0';
-                      e.currentTarget.style.boxShadow = 'none';
-                    }
-                  }}
-                >
-                  {/* Service Image with Badges */}
-                  <div style={{ position: 'relative', width: '100%', height: isMobile ? '170px' : '205px', overflow: 'hidden', background: '#0a101f' }}>
-                    <img 
-                      src={service.image} 
-                      alt={service.title}
-                      loading="lazy"
-                      style={{ 
-                        width: '100%', 
-                        height: '100%', 
-                        objectFit: 'cover', 
-                        filter: 'brightness(0.92)'
-                      }}
+            <div className="es-workbench">
+              {/* Left Index List (Also Serves as Mobile Hairline Accordion) */}
+              <div className="es-index-list">
+                {filteredServices.map((service, index) => {
+                  const isDesktopActive = activeService?.id === service.id;
+                  const isMobileOpen = expandedMobileId === service.id;
+                  const indexCode = String(index + 1).padStart(2, '0');
+
+                  return (
+                    <div key={service.id} className="es-index-item">
+                      <button
+                        type="button"
+                        onClick={() => handleRowSelect(service.id)}
+                        aria-expanded={isMobileOpen}
+                        className={`es-index-trigger ${isDesktopActive ? 'es-index-trigger--active' : ''}`}
+                      >
+                        <span className="es-idx-num es-mono">{indexCode}</span>
+
+                        <div>
+                          <span className="es-idx-title">{service.title}</span>
+                          <span className="es-idx-meta">
+                            <span>{getCategoryName(service.category)}</span>
+                            <span aria-hidden="true">&bull;</span>
+                            <span className="es-mono">{service.standards}</span>
+                          </span>
+                        </div>
+
+                        <span className="es-idx-arrow" aria-hidden="true">
+                          <ArrowRight size={16} strokeWidth={1.5} />
+                        </span>
+
+                        <span
+                          className="es-idx-chevron"
+                          style={{ transform: isMobileOpen ? 'rotate(180deg)' : 'none' }}
+                          aria-hidden="true"
+                        >
+                          <ChevronDown size={16} strokeWidth={1.5} />
+                        </span>
+                      </button>
+
+                      {/* Mobile Inline Detail Drawer */}
+                      {isMobileOpen && (
+                        <div className="es-mobile-drawer">
+                          <img
+                            src={service.image}
+                            alt={service.title}
+                            loading="lazy"
+                            className="es-mobile-drawer-img"
+                            onError={(e) => {
+                              e.currentTarget.src = '/slides/slide3.jpg';
+                            }}
+                          />
+                          <p className="es-detail-desc">{service.shortDesc}</p>
+
+                          <p className="es-scope-label">Scope &amp; Deliverables</p>
+                          <ul className="es-scope-list">
+                            {service.features.map((feat, i) => (
+                              <li key={i}>
+                                <Check
+                                  size={16}
+                                  strokeWidth={1.5}
+                                  color="#0284c7"
+                                  style={{ marginTop: '2px' }}
+                                />
+                                <span>{feat}</span>
+                              </li>
+                            ))}
+                          </ul>
+
+                          <div className="es-suitable">
+                            <strong style={{ color: 'var(--es-ink)', fontWeight: 500 }}>
+                              Suitable for:{' '}
+                            </strong>
+                            {service.suitableFor}
+                          </div>
+
+                          <div className="es-detail-actions">
+                            <button
+                              type="button"
+                              onClick={() => onOpenQuote(service.title, { isElectrical: true, ...service })}
+                              className="es-btn-dark"
+                            >
+                              <span>Request Service Quote</span>
+                              <ArrowRight size={16} strokeWidth={1.5} />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleWhatsAppInquiry(service.title)}
+                              className="es-btn-light"
+                            >
+                              <MessageSquare size={16} strokeWidth={1.5} />
+                              <span>WhatsApp</span>
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Right Sticky Detail Inspection Panel (Desktop >= 960px) */}
+              {activeService && (
+                <aside className="es-detail-pane" aria-label="Selected electrical service specification">
+                  <div className="es-detail-photo">
+                    <img
+                      src={activeService.image}
+                      alt={activeService.title}
                       onError={(e) => {
-                        e.target.src = 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80';
+                        e.currentTarget.src = '/slides/slide3.jpg';
                       }}
                     />
-                    
-                    {/* Dark gradient overlay for contrast */}
-                    <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.2) 60%, transparent 100%)' }} />
+                  </div>
 
-                    {/* Top Badges */}
-                    <div style={{ position: 'absolute', top: '10px', left: '10px', display: 'flex', gap: '6px' }}>
-                      <span style={{ 
-                        padding: '3px 8px', 
-                        borderRadius: '5px', 
-                        fontSize: '0.70rem', 
-                        fontWeight: 700, 
-                        background: service.badgeColor || '#0284c7', 
-                        color: '#ffffff',
-                        boxShadow: '0 2px 6px rgba(0,0,0,0.3)'
-                      }}>
-                        {service.badge}
+                  <div className="es-detail-body">
+                    <div className="es-detail-kicker">
+                      <span>{activeService.badge}</span>
+                      <span className="es-mono" style={{ color: 'var(--es-muted)' }}>
+                        {activeService.standards}
                       </span>
                     </div>
 
-                    {/* Standards tag */}
-                    <div style={{ position: 'absolute', bottom: '10px', left: '10px', right: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span style={{ 
-                        fontSize: '0.70rem', 
-                        color: '#0284c7', 
-                        background: 'rgba(4, 9, 20, 0.85)', 
-                        padding: '2px 7px', 
-                        borderRadius: '4px',
-                        border: '1px solid rgba(56, 189, 248, 0.25)',
-                        fontFamily: 'monospace'
-                      }}>
-                        {service.standards}
-                      </span>
-                    </div>
-                  </div>
+                    <h3 className="es-detail-title">{activeService.title}</h3>
+                    <p className="es-detail-desc">{activeService.shortDesc}</p>
 
-                  {/* Card Content */}
-                  <div style={{ padding: isMobile ? '16px' : '20px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                    <h3 style={{ fontSize: isMobile ? '1.10rem' : '1.20rem', fontWeight: 700, color: '#0f172a', lineHeight: 1.35, marginBottom: '8px' }}>
-                      {service.title}
-                    </h3>
+                    <p className="es-scope-label">Scope &amp; Deliverables</p>
+                    <ul className="es-scope-list">
+                      {activeService.features.map((feat, idx) => (
+                        <li key={idx}>
+                          <Check
+                            size={16}
+                            strokeWidth={1.5}
+                            color="#0284c7"
+                            style={{ marginTop: '2px' }}
+                          />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
 
-                    <p style={{ fontSize: '0.84rem', color: '#334155', lineHeight: 1.5, marginBottom: '16px' }}>
-                      {service.shortDesc}
-                    </p>
-
-                    {/* Feature bullets */}
-                    <div style={{ marginBottom: '16px', flex: 1 }}>
-                      <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '8px' }}>
-                        Scope &amp; Deliverables:
-                      </div>
-                      <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                        {service.features.map((feat, idx) => (
-                          <li key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '7px', fontSize: '0.80rem', color: '#334155', lineHeight: 1.35 }}>
-                            <CheckCircle2 size={14} color="#10b981" style={{ flexShrink: 0, marginTop: '2px' }} />
-                            <span>{feat}</span>
-                          </li>
-                        ))}
-                      </ul>
+                    <div className="es-suitable">
+                      <strong style={{ color: 'var(--es-ink)', fontWeight: 500 }}>
+                        Suitable for:{' '}
+                      </strong>
+                      {activeService.suitableFor}
                     </div>
 
-                    {/* Suitable For */}
-                    <div style={{ padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #e2e8f0', marginBottom: '16px', fontSize: '0.78rem', color: '#334155' }}>
-                      <strong style={{ color: '#0f172a' }}>Suitable for: </strong>{service.suitableFor}
-                    </div>
-
-                    {/* Card CTAs */}
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '8px', marginTop: 'auto' }}>
-                      <button 
-                        onClick={() => onOpenQuote(service.title, { isElectrical: true, ...service })}
-                        className="btn btn-primary"
-                        style={{ 
-                          padding: '9px 12px', 
-                          fontSize: '0.84rem', 
-                          fontWeight: 700, 
-                          display: 'flex', 
-                          alignItems: 'center', 
-                          justifyContent: 'center', 
-                          gap: '6px',
-                          borderRadius: '6px'
-                        }}
+                    <div className="es-detail-actions">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onOpenQuote(activeService.title, { isElectrical: true, ...activeService })
+                        }
+                        className="es-btn-dark"
                       >
-                        <span>Book Service</span>
-                        <ArrowRight size={13} />
+                        <span>Request Service Quote</span>
+                        <ArrowRight size={16} strokeWidth={1.5} />
                       </button>
 
-                      <button 
-                        onClick={() => handleWhatsAppInquiry(service.title)}
-                        title="Chat on WhatsApp"
-                        style={{ 
-                          padding: '9px 11px', 
-                          background: 'rgba(16, 185, 129, 0.12)', 
-                          border: '1px solid rgba(16, 185, 129, 0.25)', 
-                          borderRadius: '6px', 
-                          color: '#34d399', 
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center'
-                        }}
+                      <button
+                        type="button"
+                        onClick={() => handleWhatsAppInquiry(activeService.title)}
+                        className="es-btn-light"
                       >
-                        <MessageSquare size={15} />
+                        <MessageSquare size={16} strokeWidth={1.5} />
+                        <span>WhatsApp</span>
                       </button>
                     </div>
-
                   </div>
-                </div>
-              ))}
+                </aside>
+              )}
             </div>
           )}
-
         </div>
       </section>
 
-      {/* ── TECHNICAL STANDARDS & CALIBRATED INSTRUMENTS ── */}
-      <section style={{ padding: isMobile ? '36px 14px' : '56px 20px', background: '#f8fafc', borderTop: '1px solid #e2e8f0', borderBottom: '1px solid rgba(56, 189, 248, 0.1)', width: '100%' }}>
-        <div className="container" style={{ maxWidth: '1240px', margin: '0 auto', padding: 0 }} data-aos="fade-up">
-          
-          <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 32px' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#0284c7', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '8px' }}>
-              <Gauge size={13} />
-              Testing Infrastructure
+      {/* 3. Calibrated Testing Infrastructure (Open Architectural Ledger — Zero Card Boxes) */}
+      <section className="es-band-slate">
+        <div className="es-wrap">
+          <div className="es-infra-split">
+            <div className="es-infra-intro">
+              <span className="es-kicker">Testing Infrastructure</span>
+              <h2 className="es-title">Calibrated Field Instruments &amp; Statutory Rigor</h2>
+              <p>
+                Every on-site test is carried out with NABL-calibrated field instrumentation conforming to Indian Electricity Rules, CEA Safety Regulations, and IEC/IEEE test procedures.
+              </p>
+
+              <div className="es-spec-metrics">
+                <div>
+                  <span className="es-spec-metric-val es-mono">220 kV</span>
+                  <span className="es-spec-metric-lbl">Switchgear &amp; relay limit</span>
+                </div>
+                <div>
+                  <span className="es-spec-metric-val es-mono">&gt; 70 kV</span>
+                  <span className="es-spec-metric-lbl">Post-filtration oil BDV</span>
+                </div>
+                <div>
+                  <span className="es-spec-metric-val es-mono">&lt; 1.0 Ohm</span>
+                  <span className="es-spec-metric-lbl">Substation earth pit target</span>
+                </div>
+                <div>
+                  <span className="es-spec-metric-val es-mono">CEIG / CEA</span>
+                  <span className="es-spec-metric-lbl">Statutory sign-off</span>
+                </div>
+              </div>
             </div>
-            <h2 style={{ fontSize: isMobile ? '1.45rem' : 'clamp(1.6rem, 3vw, 2.3rem)', fontWeight: 600, color: '#0f172a', marginBottom: '10px' }}>
-              Advanced Testing Instruments &amp; Quality Rigor
-            </h2>
-            <p style={{ color: '#475569', fontSize: isMobile ? '0.86rem' : '0.96rem', lineHeight: 1.55 }}>
-              All tests are executed using NABL-calibrated precision instrumentation complying strictly with Indian Electricity Rules, Central Electricity Authority (CEA) norms, and international IEC/IEEE standards.
-            </p>
+
+            <div className="es-infra-list">
+              {INSTRUMENT_SPEC_ROWS.map((item) => {
+                const IconComponent = item.icon;
+                return (
+                  <div key={item.code} className="es-infra-row">
+                    <div style={{ paddingTop: '2px' }}>
+                      <IconComponent size={18} strokeWidth={1.5} color="#0284c7" />
+                    </div>
+                    <div>
+                      <div className="es-infra-row-head">
+                        <h3 className="es-infra-row-title">{item.title}</h3>
+                        <span className="es-infra-row-spec es-mono">{item.spec}</span>
+                      </div>
+                      <p className="es-infra-row-desc">{item.detail}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-
-          <div style={{ 
-            display: 'grid', 
-            gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(260px, 1fr))', 
-            gap: isMobile ? '14px' : '20px' 
-          }}>
-            <div style={{ padding: isMobile ? '16px' : '22px', borderRadius: '12px', background: '#ffffff', border: '1px solid #e2e8f0' }}>
-              <Cpu size={22} color="#38bdf8" style={{ marginBottom: '10px' }} />
-              <h4 style={{ color: '#0f172a', fontSize: '1.0rem', fontWeight: 700, marginBottom: '6px' }}>High-Speed Breaker Analyzers</h4>
-              <p style={{ color: '#475569', fontSize: '0.82rem', lineHeight: 1.5 }}>Multi-channel digital timing and contact resistance meters measuring contact bounce and millisecond operating sequences.</p>
-            </div>
-
-            <div style={{ padding: isMobile ? '16px' : '22px', borderRadius: '12px', background: '#ffffff', border: '1px solid #e2e8f0' }}>
-              <Flame size={22} color="#ea580c" style={{ marginBottom: '10px' }} />
-              <h4 style={{ color: '#0f172a', fontSize: '1.0rem', fontWeight: 700, marginBottom: '6px' }}>FLIR Infrared Thermography</h4>
-              <p style={{ color: '#475569', fontSize: '0.82rem', lineHeight: 1.5 }}>High-resolution radiometric thermal cameras detecting hot joints, unbalanced load, and loose terminations under live operation.</p>
-            </div>
-
-            <div style={{ padding: isMobile ? '16px' : '22px', borderRadius: '12px', background: '#ffffff', border: '1px solid #e2e8f0' }}>
-              <Activity size={22} color="#10b981" style={{ marginBottom: '10px' }} />
-              <h4 style={{ color: '#0f172a', fontSize: '1.0rem', fontWeight: 700, marginBottom: '6px' }}>100kV Automatic BDV Kits</h4>
-              <p style={{ color: '#475569', fontSize: '0.82rem', lineHeight: 1.5 }}>Microprocessor controlled transformer oil breakdown voltage test sets adhering to IS 6792 / IEC 60156 standards.</p>
-            </div>
-
-            <div style={{ padding: isMobile ? '16px' : '22px', borderRadius: '12px', background: '#ffffff', border: '1px solid #e2e8f0' }}>
-              <ShieldCheck size={22} color="#a78bfa" style={{ marginBottom: '10px' }} />
-              <h4 style={{ color: '#0f172a', fontSize: '1.0rem', fontWeight: 700, marginBottom: '6px' }}>CEIG &amp; DISCOM Liasioning</h4>
-              <p style={{ color: '#475569', fontSize: '0.82rem', lineHeight: 1.5 }}>Chartered Engineer certification and complete statutory clearance handling for Chief Electrical Inspector approval.</p>
-            </div>
-          </div>
-
         </div>
       </section>
 
-      {/* ── FREQUENTLY ASKED QUESTIONS (FAQ) ── */}
-      <section style={{ padding: isMobile ? '36px 14px' : '56px 20px', width: '100%' }}>
-        <div className="container" style={{ maxWidth: '900px', margin: '0 auto', padding: 0 }}>
-          
-          <div style={{ textAlign: 'center', marginBottom: '28px' }}>
-            <h2 style={{ fontSize: isMobile ? '1.45rem' : 'clamp(1.5rem, 2.8vw, 2.1rem)', fontWeight: 700, color: '#0f172a', marginBottom: '8px' }}>
+      {/* 4. Hairline FAQ Accordion */}
+      <section className="es-band-white">
+        <div className="es-wrap">
+          <div className="es-faq-wrap">
+            <span className="es-kicker">Technical Clarifications</span>
+            <h2 className="es-title" style={{ marginBottom: '24px' }}>
               Frequently Asked Questions
             </h2>
-            <p style={{ color: '#475569', fontSize: isMobile ? '0.84rem' : '0.94rem' }}>
-              Essential insights on industrial electrical maintenance, testing cycles, and regulatory clearances.
-            </p>
+
+            <div>
+              {ELECTRICAL_FAQS.map((faq, idx) => {
+                const isOpen = expandedFaq === idx;
+                return (
+                  <div key={idx} className="es-faq-row">
+                    <button
+                      type="button"
+                      onClick={() => setExpandedFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="es-faq-trigger"
+                    >
+                      <span>{faq.q}</span>
+                      <ChevronDown
+                        size={16}
+                        strokeWidth={1.5}
+                        color="#64748b"
+                        style={{
+                          transform: isOpen ? 'rotate(180deg)' : 'none',
+                          transition: 'transform 180ms var(--es-ease)',
+                          flexShrink: 0
+                        }}
+                      />
+                    </button>
+
+                    {isOpen && <div className="es-faq-answer">{faq.a}</div>}
+                  </div>
+                );
+              })}
+            </div>
           </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            {faqs.map((faq, idx) => {
-              const isOpen = expandedFaq === idx;
-              return (
-                <div 
-                  key={idx}
-                  style={{ 
-                    borderRadius: '8px', 
-                    background: '#ffffff', 
-                    border: '1px solid #e2e8f0',
-                    overflow: 'hidden'
-                  }}
-                >
-                  <button
-                    onClick={() => setExpandedFaq(isOpen ? null : idx)}
-                    style={{
-                      width: '100%',
-                      padding: isMobile ? '12px 14px' : '16px 20px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      background: 'transparent',
-                      border: 'none',
-                      color: '#0f172a',
-                      fontSize: isMobile ? '0.88rem' : '0.98rem',
-                      fontWeight: 600,
-                      textAlign: 'left',
-                      cursor: 'pointer',
-                      gap: '10px'
-                    }}
-                  >
-                    <span>{faq.q}</span>
-                    <ChevronDown size={16} color="#38bdf8" style={{ transform: isOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s ease', flexShrink: 0 }} />
-                  </button>
-
-                  {isOpen && (
-                    <div style={{ padding: isMobile ? '0 14px 14px' : '0 20px 18px', color: '#334155', fontSize: '0.86rem', lineHeight: 1.6, borderTop: '1px solid #e2e8f0', paddingTop: '10px' }}>
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
         </div>
       </section>
 
-      {/* ── HIGH-CONVERSION CTA FOOTER BANNER ── */}
-      <section style={{ padding: isMobile ? '10px 14px 0' : '20px 20px 0', width: '100%' }}>
-        <div className="container" style={{ maxWidth: '1240px', margin: '0 auto', padding: 0 }} data-aos="fade-up">
-          <div style={{ 
-            padding: isMobile ? '24px 16px' : '40px 32px', 
-            borderRadius: '14px', 
-            background: '#ffffff',
-            border: '1px solid #cbd5e1',
-            boxShadow: '0 4px 16px rgba(15, 23, 42, 0.05)',
-            display: 'flex',
-            flexDirection: isMobile ? 'column' : 'row',
-            alignItems: isMobile ? 'stretch' : 'center',
-            justifyContent: 'space-between',
-            gap: '18px'
-          }}>
-            <div>
-              <h3 style={{ fontSize: isMobile ? '1.25rem' : 'clamp(1.4rem, 2.5vw, 1.8rem)', fontWeight: 700, color: '#0f172a', marginBottom: '6px' }}>
-                Need Substation Testing, Overhauling or Contracting?
-              </h3>
-              <p style={{ color: '#334155', fontSize: isMobile ? '0.84rem' : '0.95rem', maxWidth: '650px', lineHeight: 1.55 }}>
-                Connect directly with our IIT Roorkee alumni Chartered Engineers for prompt mobilization, technical feasibility, and customized quotation across India.
-              </p>
-            </div>
+      {/* 5. Full-Width Dark Consultation Strip */}
+      <section className="es-band-cta">
+        <div className="es-wrap es-cta-grid">
+          <div>
+            <h2 className="es-cta-title">
+              Need Substation Testing, Overhauling, or CEIG Clearance?
+            </h2>
+            <p className="es-cta-sub">
+              Connect directly with Er. KS (B.Tech IIT Roorkee, CEng MIE) for mobilization timelines, technical feasibility, and pan-India quotations.
+            </p>
 
-            <div style={{ display: 'flex', gap: '10px', flexDirection: isMobile ? 'column' : 'row', width: isMobile ? '100%' : 'auto' }}>
-              <button 
-                onClick={() => onOpenQuote('Turnkey Electrical & Substation Inquiry', { isElectrical: true, title: 'Turnkey Electrical & Substation Inquiry' })}
-                className="btn btn-primary"
-                style={{ 
-                  padding: isMobile ? '11px 18px' : '12px 24px', 
-                  fontSize: '0.90rem', 
-                  fontWeight: 700,
-                  width: isMobile ? '100%' : 'auto',
-                  justifyContent: 'center',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px'
-                }}
+            <div className="es-actions">
+              <button
+                type="button"
+                onClick={() =>
+                  onOpenQuote('Turnkey Electrical & Substation Inquiry', {
+                    isElectrical: true,
+                    title: 'Turnkey Electrical & Substation Inquiry'
+                  })
+                }
+                className="es-btn-primary"
               >
                 <span>Request Fast Quote</span>
-                <ArrowRight size={14} />
+                <ArrowRight size={16} strokeWidth={1.75} />
               </button>
 
-              <a 
-                href="tel:+919158658885" 
-                className="btn"
-                style={{ 
-                  padding: isMobile ? '11px 16px' : '12px 20px', 
-                  fontSize: '0.90rem', 
-                  fontWeight: 600, 
-                  background: '#f8fafc', 
-                  border: '1.5px solid #cbd5e1', 
-                  color: '#0f172a',
-                  width: isMobile ? '100%' : 'auto',
-                  justifyContent: 'center',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px'
-                }}
-              >
-                <Phone size={14} color="#0284c7" />
-                <span>+91 91586 58885</span>
+              <a href="tel:+919158658885" className="es-btn-ghost-dark">
+                <Phone size={16} strokeWidth={1.5} />
+                <span className="es-mono">+91 91586 58885</span>
               </a>
             </div>
           </div>
+
+          <aside className="es-cta-links" aria-label="PESO and statutory license quick links">
+            <h3 className="es-cta-links-head">Quick Links &bull; Statutory Licensing</h3>
+            <div className="es-cta-links-list">
+              {LICENSE_QUICK_LINKS.map((item) => (
+                <a key={item.href} href={item.href} className="es-cta-link-row">
+                  <span>{item.label}</span>
+                  <ArrowRight size={15} strokeWidth={1.5} color="#94a3b8" style={{ flexShrink: 0 }} />
+                </a>
+              ))}
+            </div>
+          </aside>
         </div>
       </section>
-
     </div>
   );
 }

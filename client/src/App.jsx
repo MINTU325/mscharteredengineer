@@ -112,6 +112,31 @@ const ROUTE_CONFIG = {
     title: 'PESO License Consultancy (Petroleum, Explosives, Gas & SMPV) | KS Chartered Engineers',
     description: 'End-to-end PESO statutory licensing for Petroleum Rules 2002 (Form 15/16), Explosives Rules 2008 (LE-1 to LE-7), Gas Cylinders Rules 2016 (Form A/B) & SMPV Rules 2016 (AS-1/2/3). Fresh, Renewal, Amendment, Transfer & AutoCAD Layouts.'
   },
+  '/services/explosive-license-consultant': {
+    id: 'services',
+    title: 'Explosive License Consultant | KS Chartered Engineers',
+    description: 'Explosive License Consultant for magazine layout drawings, statutory approvals, renewals, and compliance under Explosives Rules by KS Chartered Engineers.'
+  },
+  '/services/poison-license-consultant': {
+    id: 'services',
+    title: 'Poison License Consultant | KS Chartered Engineers',
+    description: 'Poison License Consultant for statutory possession, storage safety, and industrial compliance permits by KS Chartered Engineers.'
+  },
+  '/services/prohibition-license-consultant': {
+    id: 'services',
+    title: 'Prohibition License Consultant | KS Chartered Engineers',
+    description: 'Prohibition License Consultant for industrial spirits, solvents, and regulated permit advisory by KS Chartered Engineers.'
+  },
+  '/services/gas-cylinder-license-consultant': {
+    id: 'services',
+    title: 'Gas Cylinder License Consultant | KS Chartered Engineers',
+    description: 'Gas Cylinder License Consultant for filling plants, cylinder storage godowns, and Gas Cylinders Rules 2016 approvals by KS Chartered Engineers.'
+  },
+  '/services/smpv-licensing-consultant': {
+    id: 'services',
+    title: 'SMPV Licensing Consultant | KS Chartered Engineers',
+    description: 'SMPV Licensing Consultant for Static & Mobile Pressure Vessels (Unfired) Rules 2016, LPG/CNG/LNG bullets, and cryogenic storage by KS Chartered Engineers.'
+  },
   '/peso-license-consultancy': {
     id: 'services',
     title: 'PESO License Consultancy (Petroleum, Explosives, Gas & SMPV) | KS Chartered Engineers',
@@ -398,7 +423,10 @@ const SERVICES_ROUTES = new Set([
   '/power-quality-analysis', '/plant-capacity-certificate',
   '/solar-consultancy', '/pm-surya-ghar',
   '/oil-gas-pipeline-stress-analysis', '/pipeline-stress-analysis',
-  '/services/peso-license-consultancy', '/peso-license-consultancy', '/peso-license', '/peso-license-consultant'
+  '/services/peso-license-consultancy', '/peso-license-consultancy', '/peso-license', '/peso-license-consultant',
+  '/services/explosive-license-consultant', '/services/poison-license-consultant',
+  '/services/prohibition-license-consultant', '/services/gas-cylinder-license-consultant',
+  '/services/smpv-licensing-consultant'
 ]);
 
 const TOOLS_ROUTES = new Set([

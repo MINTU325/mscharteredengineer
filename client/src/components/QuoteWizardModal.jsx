@@ -150,33 +150,29 @@ export const DEPARTMENTS = {
   },
   tech: {
     id: 'tech',
-    name: 'IT, AI & Software Development',
-    shortName: 'IT & Software Solutions',
-    badgeText: 'KS Tech Labs — AI, Enterprise Software & Mobile Apps',
-    themeColor: '#a855f7',
-    accentBg: 'rgba(168, 85, 247, 0.12)',
-    accentBorder: 'rgba(168, 85, 247, 0.3)',
+    name: 'Business Automation, AI & Compliance Software',
+    shortName: 'KS Tech Labs',
+    badgeText: 'KS Tech Labs — Automation Systems, AI Agents & Compliance Software',
+    themeColor: '#0284c7',
+    accentBg: 'rgba(2, 132, 199, 0.12)',
+    accentBorder: 'rgba(2, 132, 199, 0.3)',
     icon: Laptop,
-    defaultPurpose: 'Software Engineering & Custom Development',
-    scaleLabel: 'Target Platform / Project Scope',
+    defaultPurpose: 'Automation System & Business Deployment',
+    scaleLabel: 'Preferred Engagement Model',
     scaleOptions: [
-      'Mobile Application (Native Android & iOS)',
-      'Enterprise ERP / Web Platform',
-      'AI Agent / Chatbot Automation',
-      'Custom SaaS Product Development',
-      'Consultation & MVP Architecture'
+      'Ready-Deploy Automation Kit (5–7 Days)',
+      'Custom AI Workflow / Client Portal (2–4 Weeks)',
+      'Managed Ops & Monthly Retainer',
+      'Live Demo & Technical Discovery Call'
     ],
-    scopePlaceholder: 'e.g. Custom ERP and Android app for industrial inventory, dispatch tracking and field technician reporting.',
+    scopePlaceholder: 'e.g. Need WhatsApp CRM & quotation automation for B2B leads, or DPDP Act 2023 compliance portal for our company website.',
     services: [
-      'AI Integration & Intelligent Chatbots (RAG Agents)',
-      'Custom Business ERP & CRM Software',
-      'Native Android Mobile App Development',
-      'Native iOS Mobile App Development',
-      'Cross-Platform Mobile App (Flutter / React Native)',
-      'Full-Stack Web Application & Cloud SaaS',
-      'E-Commerce Web Portal & Mobile App',
-      'Cloud Infrastructure, DevOps & API Integrations',
-      'UI/UX Design & Product Prototyping'
+      'WhatsApp CRM & Outreach Automation Engine',
+      'Private Knowledge & Quotation AI Agent (RAG)',
+      'DPDP Act 2023 Website Compliance Suite',
+      'Legacy Tally / ERP Cloud Modernization & Portals',
+      'Industrial Statutory Alert & Renewal Tracker (PESO / CEIG / Boiler)',
+      'Custom Business ERP & Lead Pipeline System'
     ]
   },
   valuation: {

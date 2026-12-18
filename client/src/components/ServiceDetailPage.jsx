@@ -481,6 +481,31 @@ export default function ServiceDetailPage({
           pointer-events: none;
         }
 
+        .sd-hero-photo--framed {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 32px 0 32px 16px;
+          min-height: 0;
+          overflow: visible;
+        }
+
+        .sd-hero-photo--framed::after {
+          display: none;
+        }
+
+        .sd-hero-photo--framed img {
+          position: relative;
+          inset: auto;
+          width: 100%;
+          height: auto;
+          aspect-ratio: 16 / 10;
+          object-fit: cover;
+          border-radius: 16px;
+          border: 1px solid rgba(255, 255, 255, 0.16);
+          box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+        }
+
         /* Alternating Full-Width Editorial Bands (No repetitive card wrappers!) */
         .sd-band-white {
           background: var(--sd-white);
@@ -984,6 +1009,11 @@ export default function ServiceDetailPage({
             order: -1;
             margin: 0 -24px;
           }
+          .sd-hero-photo--framed {
+            min-height: 0;
+            margin: 20px 0 0 0;
+            padding: 0;
+          }
           .sd-hero-photo::after {
             background: linear-gradient(180deg, rgba(11, 19, 36, 0.1) 0%, rgba(11, 19, 36, 0.55) 75%, var(--sd-navy) 100%);
           }
@@ -1009,6 +1039,10 @@ export default function ServiceDetailPage({
           .sd-hero-photo {
             min-height: 210px;
             margin: 0 -16px;
+          }
+          .sd-hero-photo--framed {
+            min-height: 0;
+            margin: 16px 0 0 0;
           }
           .sd-hero-copy {
             padding: 20px 0 32px;
@@ -1177,7 +1211,7 @@ export default function ServiceDetailPage({
             </div>
 
             {service.heroImage && (
-              <div className="sd-hero-photo">
+              <div className={`sd-hero-photo ${service.heroBannerMode === 'framed' ? 'sd-hero-photo--framed' : ''}`}>
                 <img
                   src={service.heroImage}
                   alt={service.heroImageAlt || service.heroTitle}
@@ -1502,6 +1536,33 @@ export default function ServiceDetailPage({
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+
+          {service.quickLinks && service.quickLinks.length > 0 && (
+            <div style={{ marginBottom: '44px' }}>
+              <div className="sd-section-head" style={{ marginBottom: '16px' }}>
+                <div>
+                  <span className="sd-section-kicker">PESO &amp; Allied Licensing</span>
+                  <h2 className="sd-section-title" style={{ fontSize: '20px' }}>
+                    {service.quickLinksHeading || 'Quick Links'}
+                  </h2>
+                </div>
+              </div>
+
+              <div className="sd-links-grid">
+                {service.quickLinks.map((ql) => (
+                  <a
+                    key={ql.href + ql.label}
+                    href={ql.href}
+                    onClick={(e) => navigateTo(ql.href, e)}
+                    className="sd-service-link-row"
+                  >
+                    <span>{ql.label}</span>
+                    <ArrowRight size={15} strokeWidth={1.5} color="#64748b" style={{ flexShrink: 0 }} />
+                  </a>
+                ))}
+              </div>
             </div>
           )}
 
