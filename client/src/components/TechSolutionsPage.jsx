@@ -1,44 +1,134 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  Check,
   Download,
   ExternalLink,
   FileText,
+  MessageSquare,
   PhoneCall
 } from 'lucide-react';
 
-const INDUSTRY_BROCHURES = [
+const BUSINESS_SECTORS = [
   {
-    code: 'KS-EDU-01',
-    sector: 'Schools, Colleges & Coaching Institutes',
-    title: 'KS VidyaOS AI',
-    summary: 'Admissions CRM, automated WhatsApp fee & EMI reminders, bus GPS, digital report cards, TC PDFs & library ledger.',
-    file: '/brochures/ks-school-coaching-ai-brochure.pdf',
-    accent: '#1e3a8a',
+    id: 'manufacturing',
+    label: 'Factories & EPC',
+    headline: 'Convert tender & dealer inquiries into quotes before competitors reply',
+    image: '/images/tech/tech-hero-workspace.webp',
+    alt: 'Engineering workstation organizing plant inquiries and automated quotation workflows',
+    rows: [
+      {
+        stage: 'Lead Capture',
+        manual: 'IndiaMART, website & WhatsApp inquiries sit unread in personal phones.',
+        automated: 'Every inquiry enters one central owner sheet with instant WhatsApp reply.'
+      },
+      {
+        stage: 'Quotation Prep',
+        manual: 'Engineers spend hours copy-pasting BOQ rates from old spreadsheets.',
+        automated: 'Private AI reads client specs and builds draft quotes from your approved rate card.'
+      },
+      {
+        stage: 'Payment Follow-Up',
+        manual: 'Accounts team calls dealers repeatedly for pending dispatch balances.',
+        automated: 'Scheduled WhatsApp payment nudges send overdue statements automatically.'
+      }
+    ]
   },
   {
-    code: 'KS-MED-02',
-    sector: 'Hospitals, Clinics & Diagnostic Labs',
-    title: 'KS MedFlow AI',
-    summary: 'Zero-wait OPD/IPD queue, pathology report generation with QR verification, instant WhatsApp PDF delivery & doctor referral ledger.',
-    file: '/brochures/ks-hospital-lab-ai-brochure.pdf',
-    accent: '#0f766e',
+    id: 'distribution',
+    label: 'Traders & Distributors',
+    headline: 'Take repeat B2B orders on WhatsApp without hiring extra back-office staff',
+    image: '/images/tech/tech-hero-workspace.webp',
+    alt: 'Digital order desk handling distributor inquiries and invoice notifications',
+    rows: [
+      {
+        stage: 'Catalog Queries',
+        manual: 'Staff send the same price lists and stock PDFs 50 times a day.',
+        automated: 'Auto-desk shares updated price sheets and answers spec questions immediately.'
+      },
+      {
+        stage: 'Order Entry',
+        manual: 'Voice notes and WhatsApp photos lead to billing errors in dispatch.',
+        automated: 'Structured order summary sent to billing and customer before dispatch.'
+      },
+      {
+        stage: 'Credit Reminders',
+        manual: 'Forgotten due dates delay cash flow across 100+ retailer accounts.',
+        automated: 'Polite due-date reminders with stamped PDF ledger sent on your schedule.'
+      }
+    ]
   },
   {
-    code: 'KS-CK-03',
-    sector: 'Cloud Kitchens, Dark Kitchens & QSR Brands',
-    title: 'KS KitchenOS AI',
-    summary: 'Unified Zomato/Swiggy KDS sync, multi-brand recipe & food-cost inventory control, tamper-proof dispatch QC & direct WhatsApp re-ordering.',
-    file: '/brochures/ks-cloud-kitchen-ai-brochure.pdf',
-    accent: '#b45309',
+    id: 'healthcare',
+    label: 'Clinics & Hospitals',
+    headline: 'Confirm appointments, send lab reports and cut reception desk overload',
+    image: '/images/tech/ask-ai-mode.webp',
+    alt: 'Automated reception assistant answering patient appointment questions cleanly',
+    rows: [
+      {
+        stage: 'Booking Desk',
+        manual: 'Reception phones stay busy with routine timing and doctor slot calls.',
+        automated: '24/7 WhatsApp booking captures patient slot, doctor preference and confirmation.'
+      },
+      {
+        stage: 'Report Delivery',
+        manual: 'Patients visit twice or call repeatedly asking if lab reports are ready.',
+        automated: 'Instant verified PDF report notice sent directly to patient WhatsApp.'
+      },
+      {
+        stage: 'Follow-Up Visits',
+        manual: 'Post-consultation review reminders are missed once the patient leaves.',
+        automated: 'Automated check-up reminders keep patient retention consistent.'
+      }
+    ]
   },
+  {
+    id: 'education',
+    label: 'Schools & Coaching',
+    headline: 'Track admissions inquiries and fee installments without spreadsheet chaos',
+    image: '/images/tech/AI-Product-Launchpad.webp',
+    alt: 'Digital campus operations console for admissions and parent communication',
+    rows: [
+      {
+        stage: 'Admission Leads',
+        manual: 'Walk-in and campaign inquiries get forgotten after the first call.',
+        automated: 'Automated WhatsApp brochure delivery and counselor follow-up alerts.'
+      },
+      {
+        stage: 'Fee Installments',
+        manual: 'Office staff write manual fee reminder slips and chase overdue EMIs.',
+        automated: 'Pre-due fee notices and stamped payment receipts sent straight to parents.'
+      },
+      {
+        stage: 'Campus Tech Lab',
+        manual: 'Students only learn textbook theory without robotics or AI practice.',
+        automated: 'Turnkey KS Lab sets up NCERT-mapped STEAM, AI & robotics inside school.'
+      }
+    ]
+  }
 ];
 
+const SCHOOL_BROCHURE = {
+  code: 'KS-LAB-01',
+  sector: 'Schools & Educational Institutions (Grades 3–10+)',
+  title: 'KS Lab — STEAM, Robotics & AI Innovation Lab Brochure',
+  summary:
+    'Download the complete 12-page illustrated brochure covering NCERT-aligned STEAM curriculum (Grades 3–10+), 17 DOF Robotics & AI live projects, turnkey lab infrastructure, on-site instructors, and student progression.',
+  file: '/brochures/ks-innovation-lab-brochure.pdf',
+  highlights: [
+    'NCERT & AIM Aligned STEAM Curriculum (Grades 3–10+) & 4 Weekly Classes',
+    '17 DOF Robotics, AI, Drones, Hydroponics & Signature Live Projects',
+    'Turnkey Infrastructure + Full-Time On-Site Instructor • KS Chartered Engineers'
+  ]
+};
+
 export default function TechSolutionsPage({ onOpenQuote, onNavigateHome }) {
+  const [activeSectorId, setActiveSectorId] = useState(BUSINESS_SECTORS[0].id);
+
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    document.title = 'KS Tech Labs — Business Automation, AI Agents & DPDP Compliance | KS Chartered Engineers';
+    document.title = 'KS Tech Labs — Business Automation & AI Solutions | KS Chartered Engineers';
 
     const updateOrCreateMeta = (name, content, isProperty = false) => {
       const attr = isProperty ? 'property' : 'name';
@@ -53,42 +143,53 @@ export default function TechSolutionsPage({ onOpenQuote, onNavigateHome }) {
 
     updateOrCreateMeta(
       'description',
-      'Productized WhatsApp CRM automation, Private Quotation AI (RAG), and DPDP Act 2023 Website Compliance Kits by KS Tech Labs (IIT Roorkee).'
+      'Automate your business leads, client quotations, WhatsApp follow-ups, and invoice reminders with KS Tech Labs — custom owned AI operations built for Indian businesses.'
     );
     updateOrCreateMeta('og:url', 'https://www.mscharteredengineer.com/tech-products', true);
   }, []);
+
+  const activeSector =
+    BUSINESS_SECTORS.find((s) => s.id === activeSectorId) || BUSINESS_SECTORS[0];
 
   return (
     <div className="kt-page">
       <style>{`
         .kt-page {
           --kt-navy: #0b1324;
-          --kt-navy-soft: #111b33;
+          --kt-navy-raised: #111c33;
+          --kt-navy-surface: #16233f;
+          --kt-white: #ffffff;
+          --kt-slate: #f5f7fa;
           --kt-ink: #111827;
+          --kt-secondary: #475569;
+          --kt-muted: #64748b;
           --kt-amber: #f59e0b;
-          --kt-hairline-dark: rgba(255, 255, 255, 0.14);
+          --kt-accent: #0284c7;
+          --kt-hairline: rgba(17, 24, 39, 0.1);
+          --kt-hairline-dark: rgba(255, 255, 255, 0.12);
           --kt-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-          background: var(--kt-navy);
-          color: #f8fafc;
+          background: var(--kt-white);
+          color: var(--kt-ink);
           min-height: 100vh;
           font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
           font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+          overflow-x: clip;
         }
 
         .kt-wrap {
-          max-width: 1140px;
+          max-width: 1160px;
           margin: 0 auto;
           padding-left: 24px;
           padding-right: 24px;
         }
 
         .kt-mono {
-          font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
           font-variant-numeric: tabular-nums;
         }
 
-        /* Top Bar */
+        /* Top Breadcrumb Strip */
         .kt-topbar {
           background: var(--kt-navy);
           border-bottom: 1px solid var(--kt-hairline-dark);
@@ -137,30 +238,55 @@ export default function TechSolutionsPage({ onOpenQuote, onNavigateHome }) {
           font-size: 12px;
           font-weight: 500;
           cursor: pointer;
+          transition: background-color 160ms var(--kt-ease);
         }
 
-        /* Hero */
+        .kt-btn-top:hover {
+          background: rgba(255, 255, 255, 0.14);
+        }
+
+        /* 1. Scene Hero Banner with Previous Executive Workstation Image */
         .kt-hero {
+          position: relative;
           background: var(--kt-navy);
           color: #f8fafc;
           overflow: hidden;
           border-bottom: 1px solid var(--kt-hairline-dark);
         }
 
-        .kt-hero-grid {
-          display: grid;
-          grid-template-columns: 1.08fr 0.92fr;
-          align-items: stretch;
-          min-height: 460px;
+        .kt-hero-bg {
+          position: absolute;
+          inset: 0;
+          z-index: 0;
         }
 
-        .kt-hero-copy {
-          padding: 56px 40px 56px 0;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
+        .kt-hero-bg img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: right center;
+          display: block;
+        }
+
+        .kt-hero-bg::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            90deg,
+            rgba(11, 19, 36, 0.96) 0%,
+            rgba(11, 19, 36, 0.86) 44%,
+            rgba(11, 19, 36, 0.22) 72%,
+            rgba(11, 19, 36, 0.06) 100%
+          );
+          pointer-events: none;
+        }
+
+        .kt-hero-inner {
           position: relative;
           z-index: 2;
+          padding: 64px 0;
+          max-width: 580px;
         }
 
         .kt-eyebrow {
@@ -169,8 +295,8 @@ export default function TechSolutionsPage({ onOpenQuote, onNavigateHome }) {
           gap: 8px;
           font-size: 13px;
           font-weight: 500;
-          color: #93c5fd;
-          margin-bottom: 14px;
+          color: #cbd5e1;
+          margin-bottom: 16px;
         }
 
         .kt-eyebrow-dot {
@@ -193,10 +319,10 @@ export default function TechSolutionsPage({ onOpenQuote, onNavigateHome }) {
 
         .kt-hero-sub {
           font-size: 16px;
-          line-height: 1.6;
+          line-height: 1.62;
           color: #cbd5e1;
-          max-width: 54ch;
-          margin: 0 0 28px 0;
+          max-width: 48ch;
+          margin: 0 0 24px 0;
         }
 
         .kt-actions {
@@ -239,9 +365,9 @@ export default function TechSolutionsPage({ onOpenQuote, onNavigateHome }) {
           gap: 8px;
           height: 44px;
           padding: 0 16px;
-          background: rgba(255, 255, 255, 0.08);
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.18);
+          background: rgba(255, 255, 255, 0.06);
+          color: #f8fafc;
+          border: 1px solid var(--kt-hairline-dark);
           border-radius: 8px;
           font-size: 14px;
           font-weight: 500;
@@ -251,12 +377,13 @@ export default function TechSolutionsPage({ onOpenQuote, onNavigateHome }) {
         }
 
         .kt-btn-ghost:hover {
-          background: rgba(255, 255, 255, 0.15);
+          background: rgba(255, 255, 255, 0.14);
         }
 
         .kt-hero-meta {
-          display: flex;
-          flex-wrap: wrap;
+          display: grid;
+          grid-template-columns: repeat(3, auto);
+          justify-content: start;
           gap: 28px;
           margin-top: 28px;
           padding-top: 20px;
@@ -267,7 +394,7 @@ export default function TechSolutionsPage({ onOpenQuote, onNavigateHome }) {
           display: block;
           font-size: 12px;
           color: #94a3b8;
-          margin-bottom: 2px;
+          margin-bottom: 4px;
         }
 
         .kt-meta-val {
@@ -276,187 +403,249 @@ export default function TechSolutionsPage({ onOpenQuote, onNavigateHome }) {
           color: #f8fafc;
         }
 
-        .kt-hero-photo {
-          position: relative;
-          min-height: 360px;
-          overflow: hidden;
+        /* 2. Industry Automation Outcomes Section (Editorial Split, Zero Card Bloat) */
+        .kt-band-white {
+          background: var(--kt-white);
+          padding: 56px 0;
+          border-bottom: 1px solid var(--kt-hairline);
         }
 
-        .kt-hero-photo img {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          display: block;
-        }
-
-        .kt-hero-photo::after {
-          content: '';
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(90deg, var(--kt-navy) 0%, rgba(11, 19, 36, 0.32) 30%, rgba(11, 19, 36, 0.06) 100%);
-          pointer-events: none;
-        }
-
-        /* White Brochure Directory Band */
-        .kt-band-light {
-          background: #ffffff;
-          color: var(--kt-ink);
-          padding: 56px 0 64px;
-        }
-
-        .kt-sec-kicker {
-          font-size: 12px;
-          font-weight: 700;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          color: #1d4ed8;
-          margin: 0 0 8px 0;
+        .kt-band-slate {
+          background: var(--kt-slate);
+          padding: 56px 0;
+          border-bottom: 1px solid var(--kt-hairline);
         }
 
         .kt-sec-title {
           font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-          font-size: clamp(24px, 3vw, 34px);
+          font-size: clamp(24px, 2.8vw, 32px);
           line-height: 1.18;
-          font-weight: 600;
+          font-weight: 500;
           letter-spacing: -0.02em;
-          color: #0b1324;
-          margin: 0 0 10px 0;
+          color: var(--kt-ink);
+          margin: 0 0 8px 0;
         }
 
         .kt-sec-sub {
-          font-size: 15.5px;
-          line-height: 1.6;
-          color: #475569;
-          max-width: 64ch;
-          margin: 0 0 28px 0;
+          font-size: 15px;
+          line-height: 1.62;
+          color: var(--kt-secondary);
+          max-width: 60ch;
+          margin: 0 0 24px 0;
         }
 
-        .kt-br-list {
-          border-top: 1px solid #cbd5e1;
+        .kt-sector-tabs {
+          display: inline-flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin-bottom: 28px;
         }
 
-        .kt-br-row {
+        .kt-sector-tab {
+          height: 36px;
+          padding: 0 14px;
+          border-radius: 8px;
+          border: 1px solid var(--kt-hairline);
+          background: var(--kt-white);
+          color: var(--kt-secondary);
+          font-size: 13px;
+          font-weight: 500;
+          cursor: pointer;
+          transition: background-color 140ms var(--kt-ease), color 140ms var(--kt-ease), border-color 140ms var(--kt-ease);
+        }
+
+        .kt-sector-tab:hover {
+          background: var(--kt-slate);
+          color: var(--kt-ink);
+        }
+
+        .kt-sector-tab.is-active {
+          background: var(--kt-ink);
+          color: #ffffff;
+          border-color: var(--kt-ink);
+        }
+
+        .kt-sector-split {
+          display: grid;
+          grid-template-columns: 1.15fr 0.85fr;
+          gap: 36px;
+          align-items: center;
+        }
+
+        .kt-sector-headline {
+          font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+          font-size: 20px;
+          font-weight: 500;
+          line-height: 1.3;
+          color: var(--kt-ink);
+          margin: 0 0 16px 0;
+        }
+
+        .kt-compare-table {
+          border-top: 1px solid var(--kt-hairline);
+        }
+
+        .kt-compare-row {
+          display: grid;
+          grid-template-columns: 136px 1fr 1fr;
+          gap: 16px;
+          padding: 14px 0;
+          border-bottom: 1px solid var(--kt-hairline);
+          align-items: start;
+        }
+
+        .kt-compare-stage {
+          font-size: 13px;
+          font-weight: 500;
+          color: var(--kt-ink);
+        }
+
+        .kt-compare-old {
+          font-size: 13px;
+          line-height: 1.5;
+          color: var(--kt-muted);
+        }
+
+        .kt-compare-new {
+          font-size: 13px;
+          line-height: 1.5;
+          color: var(--kt-ink);
+          display: flex;
+          align-items: flex-start;
+          gap: 8px;
+        }
+
+        .kt-sector-visual {
+          border-radius: 12px;
+          overflow: hidden;
+          border: 1px solid var(--kt-hairline);
+          background: var(--kt-slate);
+        }
+
+        .kt-sector-visual img {
+          width: 100%;
+          height: 300px;
+          object-fit: cover;
+          display: block;
+        }
+
+        .kt-sector-caption {
+          padding: 12px 16px;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 24px;
-          padding: 20px 14px;
-          border-bottom: 1px solid #e2e8f0;
-          transition: background-color 180ms var(--kt-ease);
+          gap: 12px;
+          flex-wrap: wrap;
+          border-top: 1px solid var(--kt-hairline);
+          background: var(--kt-white);
+          font-size: 13px;
+          color: var(--kt-secondary);
         }
 
-        .kt-br-row:hover {
-          background-color: #f8fafc;
+        .kt-btn-dark {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          height: 40px;
+          padding: 0 18px;
+          background: var(--kt-ink);
+          color: #ffffff;
+          border: none;
+          border-radius: 8px;
+          font-size: 14px;
+          font-weight: 500;
+          cursor: pointer;
+          text-decoration: none;
+          transition: background-color 160ms var(--kt-ease), transform 140ms var(--kt-ease);
         }
 
-        .kt-br-main {
-          min-width: 0;
-          flex: 1;
+        .kt-btn-dark:hover {
+          background: #1e293b;
         }
 
-        .kt-br-top {
-          display: flex;
+        .kt-btn-dark:active {
+          transform: scale(0.98);
+        }
+
+        /* 3. School Brochure Spotlight Band */
+        .kt-school-split {
+          display: grid;
+          grid-template-columns: 1.2fr 0.8fr;
+          gap: 40px;
+          align-items: center;
+        }
+
+        .kt-school-meta {
+          display: inline-flex;
           align-items: center;
           gap: 10px;
-          flex-wrap: wrap;
-          margin-bottom: 5px;
+          font-size: 12px;
+          color: var(--kt-secondary);
+          margin-bottom: 10px;
         }
 
-        .kt-br-code {
-          font-family: 'JetBrains Mono', monospace;
-          font-size: 11px;
-          font-weight: 600;
+        .kt-school-code {
           padding: 2px 8px;
           border-radius: 4px;
-          background: #f1f5f9;
-          color: #0b1324;
-          border: 1px solid #cbd5e1;
-        }
-
-        .kt-br-sector {
-          font-size: 12.5px;
-          font-weight: 600;
-          color: #475569;
-        }
-
-        .kt-br-title {
-          font-family: 'Outfit', sans-serif;
-          font-size: 19px;
-          font-weight: 600;
-          color: #0b1324;
-          margin: 0 0 4px 0;
-        }
-
-        .kt-br-desc {
-          font-size: 14px;
-          line-height: 1.55;
-          color: #334155;
-          margin: 0 0 6px 0;
-          max-width: 70ch;
-        }
-
-        .kt-br-meta {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          font-size: 12px;
-          color: #64748b;
+          background: var(--kt-white);
+          border: 1px solid var(--kt-hairline);
+          color: var(--kt-ink);
           font-weight: 500;
         }
 
-        .kt-br-actions {
+        .kt-school-list {
+          list-style: none;
+          padding: 0;
+          margin: 18px 0 0 0;
+          border-top: 1px solid var(--kt-hairline);
+        }
+
+        .kt-school-list li {
           display: flex;
           align-items: center;
           gap: 10px;
-          flex-shrink: 0;
+          padding: 10px 0;
+          border-bottom: 1px solid var(--kt-hairline);
+          font-size: 14px;
+          color: var(--kt-secondary);
         }
 
-        .kt-dl-btn {
+        .kt-school-box {
+          background: var(--kt-white);
+          border: 1px solid var(--kt-hairline);
+          border-radius: 12px;
+          padding: 24px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+        }
+
+        .kt-btn-outline {
           display: inline-flex;
           align-items: center;
-          gap: 7px;
-          padding: 10px 16px;
-          border-radius: 6px;
-          background: #0b1324;
-          color: #ffffff;
-          font-size: 13.5px;
-          font-weight: 600;
-          text-decoration: none;
-          transition: background-color 180ms var(--kt-ease), transform 180ms var(--kt-ease);
-          min-height: 40px;
-        }
-
-        .kt-dl-btn:hover {
-          background: #1d4ed8;
-          transform: translateY(-1px);
-        }
-
-        .kt-view-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          padding: 9px 14px;
-          border-radius: 6px;
-          border: 1px solid #cbd5e1;
-          background: #ffffff;
-          color: #0f172a;
-          font-size: 13.5px;
+          justify-content: center;
+          gap: 8px;
+          height: 40px;
+          padding: 0 16px;
+          background: var(--kt-white);
+          color: var(--kt-ink);
+          border: 1px solid var(--kt-hairline);
+          border-radius: 8px;
+          font-size: 14px;
           font-weight: 500;
           text-decoration: none;
-          min-height: 40px;
-          transition: border-color 180ms var(--kt-ease), background-color 180ms var(--kt-ease);
+          cursor: pointer;
+          transition: background-color 160ms var(--kt-ease);
         }
 
-        .kt-view-btn:hover {
-          border-color: #0b1324;
-          background: #f8fafc;
+        .kt-btn-outline:hover {
+          background: #eceff4;
         }
 
-        /* Bottom Dark CTA Strip */
+        /* 4. Bottom Dark Consultation Strip */
         .kt-band-cta {
-          background: var(--kt-navy-soft);
+          background: var(--kt-navy);
           color: #ffffff;
           padding: 48px 0;
         }
@@ -470,19 +659,23 @@ export default function TechSolutionsPage({ onOpenQuote, onNavigateHome }) {
         }
 
         @media (max-width: 960px) {
-          .kt-hero-grid {
+          .kt-hero-bg {
+            position: relative;
+            height: 240px;
+          }
+
+          .kt-hero-bg::after {
+            background: linear-gradient(180deg, rgba(11, 19, 36, 0.08) 0%, rgba(11, 19, 36, 0.58) 76%, var(--kt-navy) 100%);
+          }
+
+          .kt-hero-inner {
+            padding: 24px 0 36px;
+          }
+
+          .kt-sector-split,
+          .kt-school-split {
             grid-template-columns: 1fr;
-          }
-          .kt-hero-photo {
-            order: -1;
-            min-height: 230px;
-            margin: 0 -24px;
-          }
-          .kt-hero-photo::after {
-            background: linear-gradient(180deg, rgba(11, 19, 36, 0.1) 0%, rgba(11, 19, 36, 0.6) 75%, var(--kt-navy) 100%);
-          }
-          .kt-hero-copy {
-            padding: 28px 0 36px;
+            gap: 28px;
           }
         }
 
@@ -491,41 +684,37 @@ export default function TechSolutionsPage({ onOpenQuote, onNavigateHome }) {
             padding-left: 16px;
             padding-right: 16px;
           }
-          .kt-hero-photo {
-            min-height: 200px;
-            margin: 0 -16px;
+
+          .kt-band-white,
+          .kt-band-slate,
+          .kt-band-cta {
+            padding: 36px 0;
           }
+
           .kt-actions {
             flex-direction: column;
             align-items: stretch;
           }
+
           .kt-btn-primary,
-          .kt-btn-ghost {
+          .kt-btn-ghost,
+          .kt-btn-dark,
+          .kt-btn-outline {
             width: 100%;
-            justify-content: center;
           }
+
           .kt-hero-meta {
-            display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 16px;
           }
-          .kt-band-light {
-            padding: 36px 0 44px;
+
+          .kt-compare-row {
+            grid-template-columns: 1fr;
+            gap: 6px;
           }
-          .kt-br-row {
-            flex-direction: column;
-            align-items: stretch;
-            gap: 14px;
-            padding: 18px 4px;
-          }
-          .kt-br-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-          }
-          .kt-dl-btn,
-          .kt-view-btn {
-            justify-content: center;
+
+          .kt-sector-visual img {
+            height: 220px;
           }
         }
       `}</style>
@@ -534,146 +723,235 @@ export default function TechSolutionsPage({ onOpenQuote, onNavigateHome }) {
       <div className="kt-topbar">
         <div className="kt-wrap kt-topbar-inner">
           <nav className="kt-breadcrumb" aria-label="Breadcrumb">
-            <button type="button" onClick={onNavigateHome}>Home</button>
+            <button type="button" onClick={onNavigateHome}>
+              Home
+            </button>
             <span>/</span>
-            <span style={{ color: '#ffffff', fontWeight: 500 }}>KS Tech Labs</span>
+            <span style={{ color: '#ffffff', fontWeight: 500 }}>AI Business Automation</span>
           </nav>
 
           <button type="button" onClick={onNavigateHome} className="kt-btn-top">
-            <ArrowLeft size={13} strokeWidth={1.5} />
+            <ArrowLeft size={14} strokeWidth={1.5} />
             <span>Back to Home</span>
           </button>
         </div>
       </div>
 
-      {/* Asymmetric Scene Hero */}
+      {/* 1. Outcome-Focused Business Automation Hero with Executive Desk Scene */}
       <section className="kt-hero">
+        <div className="kt-hero-bg">
+          <img
+            src="/images/tech/ai-automation-hero.jpg"
+            alt="Executive operations workstation showing automated telemetry curves on a calm matte navy backdrop"
+            loading="eager"
+            fetchPriority="high"
+            width="1440"
+            height="810"
+          />
+        </div>
+
         <div className="kt-wrap">
-          <div className="kt-hero-grid">
-            <div className="kt-hero-copy">
-              <div className="kt-eyebrow">
-                <span className="kt-eyebrow-dot" aria-hidden="true" />
-                <span>KS Tech Labs • Automation &amp; Compliance Systems</span>
+          <div className="kt-hero-inner">
+            <div className="kt-eyebrow">
+              <span className="kt-eyebrow-dot" aria-hidden="true" />
+              <span>KS Tech Labs &bull; Built for Growing Businesses</span>
+            </div>
+
+            <h1 className="kt-hero-title">
+              Turn Inquiries Into Orders and Invoices Into Cash on Autopilot
+            </h1>
+
+            <p className="kt-hero-sub">
+              Reply to every customer inquiry on WhatsApp in seconds, turn your company rate cards into ready quotations in under a minute, and collect pending payments without manual staff follow-ups.
+            </p>
+
+            <div className="kt-actions">
+              <button
+                type="button"
+                onClick={() =>
+                  onOpenQuote('AI Business Automation — Free 15-Min Walkthrough', {
+                    category: 'KS Tech Labs'
+                  })
+                }
+                className="kt-btn-primary"
+              >
+                <span>See Live Demo for Your Business</span>
+                <ArrowRight size={16} strokeWidth={1.5} />
+              </button>
+
+              <a
+                href="https://wa.me/919158658885?text=Hello%20Er.%20KS,%20I%20want%20to%20see%20how%20KS%20AI%20Automation%20can%20help%20my%20business."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="kt-btn-ghost"
+              >
+                <MessageSquare size={16} strokeWidth={1.5} />
+                <span>WhatsApp Desk</span>
+              </a>
+            </div>
+
+            <div className="kt-hero-meta">
+              <div>
+                <span className="kt-meta-label">Setup Time</span>
+                <span className="kt-meta-val kt-mono">5–7 Days</span>
               </div>
-
-              <h1 className="kt-hero-title">
-                Business Automation &amp; Compliance Software That Pays for Itself
-              </h1>
-
-              <p className="kt-hero-sub">
-                AI can generate basic websites in minutes — businesses no longer buy generic code. We deploy proven WhatsApp CRM outreach engines, private rate-card AI bots, and Indian DPDP Act 2023 compliance kits built around real B2B operations.
-              </p>
-
-              <div className="kt-actions">
-                <button
-                  type="button"
-                  onClick={() => onOpenQuote('KS Tech Labs — Live Automation Demo', { category: 'KS Tech Labs' })}
-                  className="kt-btn-primary"
-                >
-                  <span>Book Live System Demo</span>
-                  <ArrowRight size={16} strokeWidth={1.75} />
-                </button>
-
+              <div>
+                <span className="kt-meta-label">System Ownership</span>
+                <span className="kt-meta-val kt-mono">100% Client Owned</span>
+              </div>
+              <div>
+                <span className="kt-meta-label">Direct Desk</span>
                 <a
-                  href="https://wa.me/919158658885?text=Hello%20Er.%20KS,%20I%20want%20to%20discuss%20automation%20software%20with%20KS%20Tech%20Labs."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="kt-btn-ghost"
+                  href="tel:+919158658885"
+                  className="kt-meta-val kt-mono"
+                  style={{ textDecoration: 'none' }}
                 >
-                  <PhoneCall size={16} strokeWidth={1.5} />
-                  <span>WhatsApp Desk</span>
+                  +91 91586 58885
                 </a>
               </div>
-
-              <div className="kt-hero-meta">
-                <div>
-                  <span className="kt-meta-label">Ready-Kit Setup</span>
-                  <span className="kt-meta-val kt-mono">5–7 Days</span>
-                </div>
-                <div>
-                  <span className="kt-meta-label">IP &amp; Source Code</span>
-                  <span className="kt-meta-val kt-mono">100% Client Owned</span>
-                </div>
-                <div>
-                  <span className="kt-meta-label">WhatsApp Desk</span>
-                  <span className="kt-meta-val kt-mono">+91 91586 58885</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="kt-hero-photo">
-              <img
-                src="/images/tech/tech-hero-workspace.webp"
-                alt="Engineering studio desk displaying clean architectural software wireframes and blueprints"
-                loading="eager"
-                fetchPriority="high"
-                width="1440"
-                height="810"
-              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* White Band — Downloadable Industry Brochures */}
-      <section id="brochures" className="kt-band-light">
+      {/* 2. Interactive Industry Outcomes (Clean Comparison + Visual) */}
+      <section className="kt-band-white">
         <div className="kt-wrap">
-          <p className="kt-sec-kicker">Industry Solutions • Downloadable Brochures</p>
-          <h2 className="kt-sec-title">KS-Branded Software Brochures for Schools, Hospitals &amp; Cloud Kitchens</h2>
+          <h2 className="kt-sec-title">What Changes in Your Business From Day One</h2>
           <p className="kt-sec-sub">
-            Download complete 8-page illustrated solution brochures with workflow comparisons, stakeholder benefits, and rollout timelines—ready to share with school trustees, hospital directors, or cloud kitchen founders.
+            Select your business type to compare daily manual bottlenecks against an automated KS Tech Labs setup.
           </p>
 
-          <div className="kt-br-list">
-            {INDUSTRY_BROCHURES.map((b) => (
-              <div key={b.code} className="kt-br-row">
-                <div className="kt-br-main">
-                  <div className="kt-br-top">
-                    <span className="kt-br-code" style={{ borderLeft: `3px solid ${b.accent}` }}>{b.code}</span>
-                    <span className="kt-br-sector">{b.sector}</span>
-                  </div>
-                  <h3 className="kt-br-title">{b.title}</h3>
-                  <p className="kt-br-desc">{b.summary}</p>
-                  <span className="kt-br-meta">
-                    <FileText size={13} strokeWidth={1.75} />
-                    <span>8-Page Illustrated PDF Brochure &bull; KS Chartered Engineers</span>
-                  </span>
-                </div>
-
-                <div className="kt-br-actions">
-                  <a
-                    href={b.file}
-                    download
-                    className="kt-dl-btn"
-                  >
-                    <Download size={15} strokeWidth={1.75} />
-                    <span>Download PDF</span>
-                  </a>
-                  <a
-                    href={b.file}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="kt-view-btn"
-                  >
-                    <span>Preview</span>
-                    <ExternalLink size={14} strokeWidth={1.6} />
-                  </a>
-                </div>
-              </div>
+          <div className="kt-sector-tabs" role="tablist" aria-label="Business sector comparison">
+            {BUSINESS_SECTORS.map((sec) => (
+              <button
+                key={sec.id}
+                type="button"
+                role="tab"
+                aria-selected={activeSector.id === sec.id}
+                onClick={() => setActiveSectorId(sec.id)}
+                className={`kt-sector-tab ${activeSector.id === sec.id ? 'is-active' : ''}`}
+              >
+                {sec.label}
+              </button>
             ))}
+          </div>
+
+          <div className="kt-sector-split">
+            <div>
+              <h3 className="kt-sector-headline">{activeSector.headline}</h3>
+
+              <div className="kt-compare-table">
+                {activeSector.rows.map((row) => (
+                  <div key={row.stage} className="kt-compare-row">
+                    <span className="kt-compare-stage">{row.stage}</span>
+                    <span className="kt-compare-old">{row.manual}</span>
+                    <span className="kt-compare-new">
+                      <Check size={16} strokeWidth={1.5} color="#0284c7" style={{ flexShrink: 0, marginTop: 2 }} />
+                      <span>{row.automated}</span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div style={{ marginTop: 24 }}>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOpenQuote(`AI Business Automation — ${activeSector.label}`, {
+                      category: 'KS Tech Labs'
+                    })
+                  }
+                  className="kt-btn-dark"
+                >
+                  <span>Request Setup Plan for {activeSector.label}</span>
+                  <ArrowRight size={16} strokeWidth={1.5} />
+                </button>
+              </div>
+            </div>
+
+            <div className="kt-sector-visual">
+              <img src={activeSector.image} alt={activeSector.alt} loading="lazy" />
+              <div className="kt-sector-caption">
+                <span>Custom deployed on your domain &amp; WhatsApp</span>
+                <span className="kt-mono" style={{ fontWeight: 500, color: 'var(--kt-ink)', whiteSpace: 'nowrap' }}>
+                  No per-seat lock-in
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Bottom Dark Consultation Strip */}
+      {/* 3. School Innovation Brochure (KS Lab) */}
+      <section id="school-brochure" className="kt-band-slate">
+        <div className="kt-wrap">
+          <div className="kt-school-split">
+            <div>
+              <div className="kt-school-meta">
+                <span className="kt-school-code kt-mono">{SCHOOL_BROCHURE.code}</span>
+                <span>{SCHOOL_BROCHURE.sector}</span>
+              </div>
+              <h2 className="kt-sec-title">{SCHOOL_BROCHURE.title}</h2>
+              <p className="kt-sec-sub" style={{ marginBottom: 0 }}>
+                {SCHOOL_BROCHURE.summary}
+              </p>
+
+              <ul className="kt-school-list">
+                {SCHOOL_BROCHURE.highlights.map((item, idx) => (
+                  <li key={idx}>
+                    <Check size={16} strokeWidth={1.5} color="#0284c7" style={{ flexShrink: 0 }} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="kt-school-box">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--kt-ink)' }}>
+                <FileText size={18} strokeWidth={1.5} color="#0284c7" />
+                <span style={{ fontSize: '15px', fontWeight: 500 }}>KS Lab Brochure PDF</span>
+              </div>
+              <p style={{ fontSize: '13px', lineHeight: 1.55, color: 'var(--kt-secondary)', margin: 0 }}>
+                Complete 12-page illustrated brochure ready to share with school trustees, principals, and management teams.
+              </p>
+
+              <a href={SCHOOL_BROCHURE.file} download className="kt-btn-dark">
+                <Download size={16} strokeWidth={1.5} />
+                <span>Download KS Lab Brochure</span>
+              </a>
+
+              <a
+                href={SCHOOL_BROCHURE.file}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="kt-btn-outline"
+              >
+                <span>Preview Brochure</span>
+                <ExternalLink size={15} strokeWidth={1.5} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Bottom Dark Consultation Strip */}
       <section className="kt-band-cta">
         <div className="kt-wrap kt-cta-flex">
           <div style={{ maxWidth: '58ch' }}>
-            <h2 style={{ fontFamily: "'Outfit', sans-serif", fontSize: 'clamp(22px, 2.5vw, 28px)', fontWeight: 500, margin: '0 0 8px 0', color: '#ffffff' }}>
-              See Any of These Systems Running Live
+            <h2
+              style={{
+                fontFamily: "'Outfit', sans-serif",
+                fontSize: 'clamp(22px, 2.5vw, 28px)',
+                fontWeight: 500,
+                margin: '0 0 8px 0',
+                color: '#ffffff'
+              }}
+            >
+              See How Much Time &amp; Revenue Automation Saves Your Team
             </h2>
             <p style={{ fontSize: '15px', lineHeight: 1.6, color: '#cbd5e1', margin: 0 }}>
-              Book a 15-minute live walkthrough of our WhatsApp CRM, RAG Quotation Agent, or DPDP Compliance Engine with Er. KS.
+              Book a 15-minute live walkthrough of WhatsApp Sales Automation, Instant Quote Generation, or the KS Lab School Setup with Er. KS.
             </p>
           </div>
 
@@ -684,11 +962,11 @@ export default function TechSolutionsPage({ onOpenQuote, onNavigateHome }) {
               className="kt-btn-primary"
             >
               <span>Schedule Live Demo</span>
-              <ArrowRight size={16} strokeWidth={1.75} />
+              <ArrowRight size={16} strokeWidth={1.5} />
             </button>
 
             <a
-              href="https://wa.me/919158658885?text=Hello%20Er.%20KS,%20I%20want%20to%20see%20a%20live%20demo%20of%20KS%20Tech%20Labs%20automation%20systems."
+              href="https://wa.me/919158658885?text=Hello%20Er.%20KS,%20I%20want%20to%20see%20a%20live%20demo%20of%20KS%20Tech%20Labs%20AI%20business%20automation."
               target="_blank"
               rel="noopener noreferrer"
               className="kt-btn-ghost"

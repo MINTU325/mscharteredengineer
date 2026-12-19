@@ -8,6 +8,7 @@ const toolsController = require('./controllers/toolsController');
 const dpdpController = require('./controllers/dpdpController');
 const retentionService = require('./services/retentionService');
 const prerenderService = require('./services/prerenderService');
+const assistantController = require('./features/ai-assistant/assistantController');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -18,7 +19,7 @@ app.use((req, res, next) => {
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('X-XSS-Protection', '1; mode=block');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(self), geolocation=()');
   res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   next();
 });
@@ -101,6 +102,10 @@ const fs = require('fs');
 // Smart Engineering Tools Endpoints
 app.post('/api/tools/valuation-estimate', toolsController.calculateValuationEstimate);
 app.post('/api/tools/ceig-readiness', toolsController.checkCeigReadiness);
+
+// KS Voice & Text Website AI Assistant Endpoints
+app.get('/api/ai/assistant/status', assistantController.getAssistantHealth);
+app.post('/api/ai/assistant', assistantController.handleAssistantQuery);
 
 // ─────────────────────────────────────────────────────────
 // DPDP Act 2023 Statutory Compliance & Audit Endpoints

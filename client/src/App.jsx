@@ -44,6 +44,7 @@ import DataPrincipalRightsPage from './components/DataPrincipalRightsPage';
 import PrivacyGrievancePage from './components/PrivacyGrievancePage';
 import TermsAndConditionsPage from './components/TermsAndConditionsPage';
 import DpdpComplianceTool from './components/DpdpComplianceTool';
+const KsVoiceAssistant = lazy(() => import('./features/ai-assistant/KsVoiceAssistant'));
 
 const ROUTE_CONFIG = {
   '/': { id: 'home', title: 'Chartered Engineer in Jaipur & India | KS Chartered Engineers (IIT Roorkee)' },
@@ -877,6 +878,24 @@ export default function App() {
       >
         <WhatsAppIcon size={58} />
       </a>
+
+      {/* KS Voice & Text AI Assistant (Separate Feature Module — Floating Trigger) */}
+      <Suspense fallback={null}>
+        <KsVoiceAssistant
+          onOpenQuote={handleOpenQuote}
+          onNavigate={(path) => {
+            window.history.pushState({}, '', path);
+            setCurrentRoute(path);
+            const cfg = ROUTE_CONFIG[path];
+            if (cfg) {
+              updateSeoMeta(cfg, path);
+              scrollToRouteTarget(cfg);
+            } else {
+              window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+            }
+          }}
+        />
+      </Suspense>
 
       {/* Statutory DPDP Act 2023 Cookie Consent Banner & Floating Preferences */}
       <CookieConsentBanner
