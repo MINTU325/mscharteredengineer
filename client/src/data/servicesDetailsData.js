@@ -2436,14 +2436,14 @@ export const SERVICES_DETAILS_DATA = {
         }
     ],
     "deliverables": [
-        "Customs Circular 25/2015 Compliant Inspection Report for Used Machinery",
-        "Chartered Engineer Installation Certificate for EPCG Scheme Authorization",
-        "Advance Authorization Export Obligation Physical Verification Report",
-        "Plant Capacity & Installed Machinery Technical Output Certificate",
-        "Structural Stability & Equipment Load Safety Certificate for Factory Inspectorate",
-        "Domestic Value Addition (Make in India) Procurement Audit Certificate",
-        "Residual Life Assessment & Replacement Value Appraisal Dossier",
-        "Photographic Evidence Annexure with Machinery Nameplates and Serial Details"
+        "Customs Circular 25/2015 Compliant Inspection & Load Port Form A (Abroad MOEF/DGFT) Reports",
+        "Chartered Engineer Opinion Reports & Dispute Resolution Support for Customs, SIIB & DRI Queries",
+        "SCOMET Restricted Export Verification & Project Completion Installation Certificates (EPCG)",
+        "Valuation of Uncleared / Abandoned Cargo Items (Customs & Govt Auction) & SEZ/MEPZ Debonding",
+        "Verification of Gas in Imported Goods & E-Waste Functionality Testing Clearance Reports",
+        "Export of Used / Second-Hand Machinery Appraisal & Plant Capacity Output Certificates",
+        "Structural Stability & Equipment Load Safety Certificate for Industrial & Commercial Buildings",
+        "Photographic Evidence Annexure with Machinery Nameplates, RUL & Replacement Value Appraisal"
     ],
     "industries": [
         {
@@ -2713,14 +2713,14 @@ export const SERVICES_DETAILS_DATA = {
         }
     ],
     "deliverables": [
-        "Formal Third-Party Inspection Release Note (IRN) for Factory Dispatch",
-        "Detailed Stage-Wise Inspection Test Plan (ITP) & Quality Audit Report",
-        "Non-Destructive Testing (NDT) Witnessing & Radiographic Film Audit",
-        "Manufacturer Test Certificate (MTC) & Raw Material Chemical/Tensile Verification",
-        "Non-Conformance Reports (NCR) with Mandatory CAPA Follow-Up",
-        "Surface Coating, Dry Film Thickness (DFT) & Blasting Profile Records",
-        "Comprehensive High-Resolution Photographic Dossier of Tested Equipment",
-        "Chartered Engineer Stamped Quality Assurance & Compliance Certificate"
+        "Pre-Shipment (Abroad) & Post-Shipment PSIC with Radiation Level Certification for Scrap & Waste Paper",
+        "Pre-Shipment Inspection Certificates (PSIC) for Scrap Supply to Steel Furnaces & Export Goods to India",
+        "Positive Material Identification (PMI) Spectrometer Alloy Composition & Mill Certificate (MTC) Audit",
+        "Air Import, Seaport Import Joint/Condition Surveys, CFS Carting-Stuffing & Insurance Damage Surveys",
+        "Technical Authorization & Validation of PSU / Industrial Tender Documents",
+        "Formal Third-Party Inspection Release Note (IRN) & Non-Conformance Report (NCR) with CAPA",
+        "Non-Destructive Testing (NDT) Witnessing, Hydro-Test & Dry Film Thickness (DFT) Inspection",
+        "Container Loading Supervision (CLS), During Production Inspection (DUPRO) & Photographic Dossier"
     ],
     "industries": [
         {

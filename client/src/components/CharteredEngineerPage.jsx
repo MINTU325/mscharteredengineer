@@ -29,31 +29,61 @@ const CE_SERVICES = [
   {
     id: 'dgft-advance-epcg',
     category: 'dgft',
-    title: 'DGFT Advance Authorisation & EPCG Certification',
-    standard: 'Foreign Trade Policy 2023 · HBP Para 4.11 / 5.04',
+    title: 'DGFT Advance Authorisation, EPCG & SCOMET Certification',
+    standard: 'Foreign Trade Policy 2023 · HBP Para 4.11 / 5.04 · SCOMET',
     badge: 'DGFT & Commerce',
     badgeColor: '#38bdf8',
-    summary: 'Statutory verification and Nexus certification for imported capital goods, duty exemption schemes, and Standard Input Output Norms (SION).',
+    summary: 'Statutory verification, Nexus certification, SCOMET restricted-goods review, installation completion, and SION audits for duty exemption schemes and capital goods.',
     deliverables: [
       'Appendix 4E & 4K certification for Advance Authorisation duty-free inputs',
-      'Appendix 5B Nexus certification for EPCG capital goods imports',
-      'Fixation of SION norms and raw material consumption audits',
-      'Export obligation discharge verification & redemption support'
+      'Appendix 5A / 5B Nexus & Project Completion Installation Certificates under EPCG',
+      'Chartered Engineer Certificate for SCOMET (Special Chemicals, Materials & Equipment) Verification',
+      'Fixation of SION norms, export obligation discharge & MEPZ / SEZ debonding valuation'
     ]
   },
   {
     id: 'customs-second-hand',
     category: 'customs',
-    title: 'Customs Clearance for Second-Hand Machinery',
-    standard: 'Customs Act 1962 · Valuation Rules Section 14 · CBIC Circulars',
+    title: 'Customs Clearance, Load Port Form A & Export Machinery',
+    standard: 'Customs Act 1962 · Section 14 · CBIC Circulars · Form A',
     badge: 'Customs & Port',
     badgeColor: '#f59e0b',
-    summary: 'Comprehensive residual life assessment, present depreciated replacement value, and condition certification for imported second-hand capital goods.',
+    summary: 'Residual life assessment, present depreciated replacement value, Load Port Form A (Abroad for MOEF/DGFT), and export inspection for used/second-hand machinery.',
     deliverables: [
-      'Physical inspection of imported machinery at major ports & ICDs',
-      'Determination of residual useful life and year of manufacture verification',
-      'Appraisal of CIF/FOB value and depreciated replacement value',
-      'Issuance of CBIC-compliant Chartered Engineer Inspection Certificate'
+      'Physical inspection of imported & exported second-hand machinery at major Indian ports & ICDs',
+      'Issuance of Load Port Chartered Engineer Certificates (Form A & Abroad MOEF/DGFT clearances)',
+      'Determination of residual useful life, CIF/FOB value & year of manufacture verification',
+      'Issuance of CBIC-compliant Chartered Engineer Inspection & Re-export / SEZ Clearance Certificates'
+    ]
+  },
+  {
+    id: 'customs-siib-disputes',
+    category: 'customs',
+    title: 'Customs SIIB / DRI Opinions, Gas, E-Waste & Abandoned Valuation',
+    standard: 'CBIC Customs · SIIB / DRI Adjudication · E-Waste Rules',
+    badge: 'Customs Opinion & Dispute',
+    badgeColor: '#f97316',
+    summary: 'Senior Chartered Engineer Opinion reports for Customs / SIIB / DRI dispute hearings, verification of restricted gas & e-waste functionality, and auction valuation of uncleared cargo.',
+    deliverables: [
+      'Chartered Engineer Opinion Certificate & Dispute Resolution support before Customs, SIIB & DRI',
+      'Valuation of Uncleared / Abandoned Items lying with Customs or Government bodies for auction/sale',
+      'E-Waste Verification and Functionality Testing to confirm usable equipment vs restricted waste',
+      'Verification of Gas in Imported Goods and Customs regulatory clarification dossiers'
+    ]
+  },
+  {
+    id: 'psic-pmi-cargo-surveys',
+    category: 'inspection',
+    title: 'PSIC Scrap/Export, PMI Spectrometer & Port Cargo Surveys',
+    standard: 'DGFT PSIC Guidelines · Radiation Check · ISO/IEC Inspection',
+    badge: 'PSIC, PMI & Surveys',
+    badgeColor: '#0284c7',
+    summary: 'Pre-Shipment & Post-Shipment Inspection Certificates (PSIC with radiation check), furnace scrap inspection, PMI alloy testing, tender authorization, and air/seaport cargo surveys.',
+    deliverables: [
+      'Pre-Shipment (Abroad) & Post-Shipment PSIC with Radiation Level Certification for scrap & waste paper',
+      'Pre-Shipment Inspection for scrap supply to furnaces (SAIL/NMDC/Tata Steel norms) & general export goods',
+      'Positive Material Identification (PMI) spectrometer testing for alloy grade & elemental composition',
+      'Air Import, Seaport Import Joint Surveys, CFS Carting/Stuffing, Damaged Cargo Insurance & Tender Document Validation'
     ]
   },
   {
@@ -63,11 +93,11 @@ const CE_SERVICES = [
     standard: 'Companies Act 2013 · SARFAESI Act 2002 · IBC (Insolvency)',
     badge: 'Banking & NBFC',
     badgeColor: '#10b981',
-    summary: 'Certified engineering valuation of industrial plants, machinery, and equipment for bank loan collateral, asset classification, and insolvency proceedings.',
+    summary: 'Certified engineering valuation of industrial plants, machinery, and equipment for bank loan collateral, asset classification, audit/auction, and insolvency proceedings.',
     deliverables: [
       'Fair Market Value (FMV), Realizable Value & Liquidation Value appraisal',
-      'Assessment of heavy machinery, production lines, and tooling assets',
-      'Technical obsolescence and remaining economic life analysis',
+      'Assessment of heavy machinery, production lines, and tooling assets for audit & auction/sale',
+      'Technical obsolescence, remaining economic life analysis & Income Tax / Wealth Tax reports',
       'Empanelled engineer documentation accepted by nationalized & private banks'
     ]
   },
@@ -93,10 +123,10 @@ const CE_SERVICES = [
     standard: 'Factories Act 1948 · State Factory Rules (Form 1A)',
     badge: 'Safety & Audit',
     badgeColor: '#f97316',
-    summary: 'Statutory structural stability certificate (Form 1A / Form 2) for industrial buildings, warehouses, cranes, and heavy gantry installations.',
+    summary: 'Statutory structural stability certificate (Form 1A / Form 2) for industrial buildings, commercial structures, warehouses, cranes, and heavy gantry installations.',
     deliverables: [
       'Non-destructive testing (NDT), rebound hammer, and ultrasonic tests',
-      'Structural integrity appraisal for PEB buildings and RCC factory sheds',
+      'Structural integrity appraisal for PEB buildings, commercial structures & RCC factory sheds',
       'Crane gantry girder load capacity and deflection assessment',
       'Issuance of statutory Form 1A certificate for Factory Inspectorate (DISH)'
     ]
@@ -120,8 +150,9 @@ const CE_SERVICES = [
 
 const CATEGORIES = [
   { id: 'all', label: 'All Services' },
-  { id: 'customs', label: 'Customs & Port Clearance' },
-  { id: 'dgft', label: 'DGFT & EPCG Schemes' },
+  { id: 'customs', label: 'Customs, SIIB & Disputes' },
+  { id: 'dgft', label: 'DGFT, EPCG & SCOMET' },
+  { id: 'inspection', label: 'PSIC, PMI & Cargo Surveys' },
   { id: 'banking', label: 'Bank & Asset Valuation' },
   { id: 'ceig', label: 'CEIG & Solar Approvals' },
   { id: 'factory', label: 'Factory Safety & Form 1A' }
@@ -418,13 +449,13 @@ export default function CharteredEngineerPage({ onNavigateHome, onOpenQuote }) {
               <Search size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#7a8296' }} />
               <input
                 type="text"
-                placeholder="Search DGFT, Customs, CEIG, Valuation..."
+                placeholder="Search DGFT, SCOMET, PSIC, PMI, Customs..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 style={{
                   width: '100%',
                   background: '#ffffff',
-                  border: '1px solid rgba(255, 255, 255, 0.12)',
+                  border: '1px solid #cbd5e1',
                   borderRadius: '8px',
                   padding: '9px 12px 9px 36px',
                   color: '#0f172a',

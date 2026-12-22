@@ -82,17 +82,19 @@ const WEBSITE_TOPICS = [
   },
   {
     id: 'chartered-engineer',
-    title: 'Chartered Engineer Certificates (DGFT & Customs)',
+    title: 'Chartered Engineer Certificates (DGFT, Customs & PSIC)',
     route: '/chartered-engineer',
-    quoteService: 'Chartered Engineer Certification (DGFT / Customs)',
+    quoteService: 'Chartered Engineer Certification (DGFT / Customs / PSIC)',
     keywords: [
       'chartered engineer', 'ceng', 'dgft', 'epcg', 'customs', 'import', 'secondhand',
-      'used machinery', 'appendix 4k', 'appendix 5b', 'rul', 'residual life', 'capacity certificate'
+      'used machinery', 'appendix 4k', 'appendix 5b', 'rul', 'residual life', 'capacity certificate',
+      'scomet', 'psic', 'load port', 'form a', 'pmi', 'positive material', 'siib', 'dri',
+      'abandoned', 'uncleared', 'e-waste', 'radiation', 'survey', 'debonding', 'tender'
     ],
     answerEn:
-      'We issue government-recognized Chartered Engineer (CEng India MIE) certificates for DGFT EPCG (Appendix 5B) & Advance Authorisation (Appendix 4K), Customs secondhand machinery import valuation & Residual Useful Life (RUL), and Plant Production Capacity certification.',
+      'We issue government-recognized Chartered Engineer (CEng India MIE) certificates for DGFT EPCG (5A/5B), Advance Authorisation (4E/4K), SCOMET verification, Customs used machinery import/export, Load Port Form A, SIIB/DRI dispute opinions, uncleared/abandoned cargo valuation, PSIC scrap/export inspection (with radiation check), PMI spectrometer testing, e-waste/gas verification, and air/seaport cargo surveys.',
     answerHi:
-      'Hum DGFT (EPCG Appendix 5B / 4K), Customs secondhand machinery import inspection (RUL valuation) aur Plant Production Capacity ke liye certified Chartered Engineer certificates issue karte hain.'
+      'Hum DGFT (EPCG/4K), SCOMET verification, Customs used machinery import/export, Load Port Form A, SIIB/DRI opinion, uncleared cargo valuation, PSIC scrap inspection (radiation check ke saath), PMI alloy testing, e-waste/gas verification aur cargo surveys ke liye Chartered Engineer certificates issue karte hain.'
   },
   {
     id: 'electrical-ceig',

@@ -71,7 +71,7 @@ export const NAV_MENU_CONFIG = [
       },
       {
         title: 'Chartered Engineer & DGFT',
-        desc: 'Appendix 4K, EPCG nexus & import appraisals',
+        desc: 'DGFT, SCOMET, Customs SIIB/DRI, Form A & PSIC',
         href: '/chartered-engineer',
         tag: 'CEng India',
         Icon: FileCheck2

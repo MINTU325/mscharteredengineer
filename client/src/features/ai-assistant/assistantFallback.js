@@ -41,12 +41,12 @@ const FALLBACK_CATALOG = [
   {
     title: 'Chartered Engineer Certification',
     route: '/chartered-engineer',
-    quoteService: 'Chartered Engineer Certification (DGFT / Customs)',
-    keywords: ['chartered engineer', 'ceng', 'dgft', 'epcg', 'customs', 'import', 'used machinery', 'rul', 'capacity'],
+    quoteService: 'Chartered Engineer Certification (DGFT / Customs / PSIC)',
+    keywords: ['chartered engineer', 'ceng', 'dgft', 'epcg', 'customs', 'import', 'used machinery', 'rul', 'capacity', 'scomet', 'psic', 'pmi', 'siib', 'dri', 'load port', 'abandoned', 'e-waste', 'survey', 'debonding'],
     replyEn:
-      'We issue Chartered Engineer certificates (CEng India MIE) for DGFT EPCG/Advance Authorisation, Customs secondhand machinery import (RUL valuation), and Plant Production Capacity certification.',
+      'We issue Chartered Engineer certificates (CEng India MIE) for DGFT EPCG/Advance Auth, SCOMET verification, Customs used machinery import/export, Load Port Form A, SIIB/DRI opinions, PSIC scrap/export inspections, PMI alloy testing, e-waste/gas checks, and port cargo surveys.',
     replyHi:
-      'Hum DGFT EPCG, Customs used machinery import valuation (RUL) aur Plant Capacity ke liye Chartered Engineer certificates issue karte hain.'
+      'Hum DGFT EPCG/4K, SCOMET verification, Customs used machinery, Load Port Form A, SIIB/DRI opinion, PSIC inspection, PMI testing aur port cargo surveys ke liye Chartered Engineer certificates dete hain.'
   },
   {
     title: 'CEIG, Substation & Solar Engineering',
