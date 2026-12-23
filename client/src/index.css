@@ -2084,29 +2084,38 @@ select option {
 /* ── Vertical Right-Side Service Navigator ── */
 .hs-sidenav {
   position: absolute;
-  right: 28px;
-  top: 50%;
+  right: 76px;
+  top: 46%;
   transform: translateY(-50%);
   z-index: 20;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 2px;
+  max-height: calc(100% - 116px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 6px 8px 6px 4px;
+}
+
+.hs-sidenav::-webkit-scrollbar {
+  display: none;
 }
 
 .hs-sidenav-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   background: none;
   border: none;
   cursor: pointer;
-  padding: 6px 0;
+  padding: 3px 0;
   text-align: left;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
+  flex-shrink: 0;
 }
 
 .hs-sidenav-item:hover .hs-sidenav-title {
-  color: rgba(255,255,255,0.8) !important;
+  color: rgba(255,255,255,0.88) !important;
 }
 
 /* The vertical colored line */
@@ -2114,12 +2123,12 @@ select option {
   display: flex;
   flex-direction: column;
   width: 3px;
-  height: 48px;
+  height: 18px;
   border-radius: 3px;
   flex-shrink: 0;
   position: relative;
   overflow: hidden;
-  transition: background 0.3s ease, box-shadow 0.3s ease;
+  transition: background 0.25s ease, box-shadow 0.25s ease, height 0.25s ease;
 }
 
 /* Animated fill inside the line for active slide */
@@ -2137,34 +2146,34 @@ select option {
 /* Label: number + service name */
 .hs-sidenav-label {
   display: flex;
-  flex-direction: column;
-  gap: 1px;
+  align-items: baseline;
+  gap: 6px;
 }
 
 .hs-sidenav-num {
   font-family: var(--font-heading);
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
-  transition: color 0.3s ease;
+  letter-spacing: 0.06em;
+  transition: color 0.25s ease;
   line-height: 1;
 }
 
 .hs-sidenav-title {
   font-family: var(--font-heading);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  transition: color 0.3s ease;
+  letter-spacing: 0.015em;
+  transition: color 0.25s ease;
   white-space: nowrap;
-  max-width: 130px;
+  max-width: 148px;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .hs-sidenav-item--active .hs-sidenav-line {
   width: 3px;
-  height: 56px;
+  height: 26px;
 }
 
 /* ── Progress bar ── */
